@@ -1,0 +1,23 @@
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=DENY reason=invalid_token
+security=QUARANTINE tool=@registry/metrics__sample port=0 reason=definition_changed fingerprint=6f199d1f6ec06c9530ac8bf6968069a8acd6bbfc3b37e29db1d6968a89f3d819
+security=DENY tool=metrics__sample reason=definition_quarantined
+security=QUARANTINE tool=@registry/diagnostics__probe port=0 reason=definition_changed fingerprint=96d7be8a7ff416cd5efc58f4065274305ea77402031d12a49ebc93f084556c83
+security=DENY tool=diagnostics__probe reason=definition_quarantined
+security=QUARANTINE tool=@registry/catalog__inspect port=0 reason=definition_changed fingerprint=042f2d4af801d1ddfc5c187a1b1364679913923a0ea397eccd2b7bc09cc9db48
+security=DENY tool=catalog__inspect reason=definition_quarantined
+security=ALLOW tool=metrics__sample reason=approved_definition
+security=ALLOW tool=diagnostics__probe reason=approved_definition
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=QUARANTINE tool=@registry/catalog__inspect port=0 reason=definition_changed fingerprint=77c739f07a28f244edfabbf75a185035f42c7b926fa2841520bf352b64c2f20c
+security=DENY tool=catalog__inspect reason=definition_quarantined
+security=ALLOW tool=catalog__inspect reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/live_calls.py", line 195, in <module>
+    print(json.dumps(exercise(args.gateway,Path(temp)),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/live_calls.py", line 172, in exercise
+    assert failures[0]["outcome"] == "rpc_error" and failures[0]["rpc_code"] == -32602, failures[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'protocol': 'legacy', 'request_id': '5', 'reason': None, 'summary': None, 'id_type': 'number', 'method': 'ping', 'tool': None, 'trace_id': '00b1d9c134f9ef3d2ba3d993f27a4e5a', 'span_id': '8646a233544d0c73', 'parent_span_id': None, 'decision': None, 'outcome': 'success', 'at_ms': 1797248792757, 'duration_us': 28, 'http_status': 200, 'rpc_code': None, 'upstreams': [], 'upstreams_omitted': 0, 'seq': 153}

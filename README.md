@@ -1,5 +1,9 @@
 # MCPGuard
 
+**实时调用**　[ZCode 与个人 GLM 接入](docs/zcode-live.md) · [持续服务](docs/live-serve.md) · [实际 CLI 验收和网页截图](results/zcode-20261214/README.md)
+
+在已登记工具的本机 WSL2 源码目录执行 `export PATH="$HOME/node22/bin:$PATH"`、`export BUILD_DIR="$HOME/.cache/mcpguard/zcode-20261214-build"` 和 `make live`。首次安装、只读登录、ZCode 专用工作区及审批过程见上方说明。ZCode 连接数据端 18787，浏览器连接管理端 18788。实时服务等待客户端请求，不运行课程脚本。原有六阶段教学入口仍用 `make demo-v2`。
+
 **课程展示**　[启动与答辩脚本](docs/course-demo.md) · [网络与线程速查](docs/course-network.md) · [本轮验证记录](results/course-20261214/README.md)
 
 **2.4 本地交付** · [快速复核](START_HERE.md) · [发布说明与已知问题](docs/release-2.4.md) · [协议矩阵](docs/protocol.md) · [研究结果](docs/l10-research-findings.md) · [数据索引](docs/r10-data-index.md)

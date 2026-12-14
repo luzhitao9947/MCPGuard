@@ -1,0 +1,18 @@
+security=QUARANTINE tool=@registry/metrics__sample port=0 reason=definition_changed fingerprint=35c61d977e48757c77fded2e2dd2030b569a61c30a4e007797493dcdbf42854c
+security=DENY tool=metrics__sample reason=definition_quarantined
+security=QUARANTINE tool=@registry/diagnostics__probe port=0 reason=definition_changed fingerprint=d5b3bb440aa334d29a7b667142327381b0dc19b38a53edf96f9e55c718b35ec6
+security=DENY tool=diagnostics__probe reason=definition_quarantined
+security=AUDIT tool=@registry/metrics__sample port=0 reason=baseline_approved fingerprint=35c61d977e48757c77fded2e2dd2030b569a61c30a4e007797493dcdbf42854c
+security=AUDIT tool=@registry/diagnostics__probe port=0 reason=baseline_approved fingerprint=d5b3bb440aa334d29a7b667142327381b0dc19b38a53edf96f9e55c718b35ec6
+security=DENY reason=invalid_token
+security=ALLOW tool=metrics__sample reason=approved_definition
+security=ALLOW tool=diagnostics__probe reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=DENY reason=invalid_token
+security=QUARANTINE tool=@registry/diagnostics__probe port=0 reason=definition_changed fingerprint=b7790527931f9dcce8c26ef94bd2e8eff217784aac66a87ecf3556babf7f2603
+security=DENY tool=diagnostics__probe reason=definition_quarantined
+security=DENY tool=diagnostics__probe reason=definition_quarantined
+security=ALLOW tool=diagnostics__probe reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Verified real loopback traffic with scripted modern and legacy clients, separate roles, TLS, denial, approval and restart.

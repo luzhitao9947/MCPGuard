@@ -1,0 +1,35 @@
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=DENY reason=invalid_token
+security=QUARANTINE tool=@registry/diagnostics__probe port=0 reason=definition_changed fingerprint=190875e5601c04270e2a00e97585fe10a74ae8011649d13e94539a5bab8fb8c4
+security=DENY tool=diagnostics__probe reason=definition_quarantined
+security=QUARANTINE tool=@registry/metrics__sample port=0 reason=definition_changed fingerprint=9421d62f37e6b3f419a6a3dad96f7a15cf1e9e4badfb0ba1aeef0d65c9cb07b2
+security=DENY tool=metrics__sample reason=definition_quarantined
+security=QUARANTINE tool=@registry/catalog__inspect port=0 reason=definition_changed fingerprint=b162ac1095a311a3ced47ece2912119185577ef46001f4d55fc259626b3f0e72
+security=DENY tool=catalog__inspect reason=definition_quarantined
+security=ALLOW tool=metrics__sample reason=approved_definition
+security=ALLOW tool=diagnostics__probe reason=approved_definition
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=QUARANTINE tool=@registry/catalog__inspect port=0 reason=definition_changed fingerprint=52eceda2b17b17d139cb35c879c27306eb4aab2bbae645ee9709d7da9c663571
+security=DENY tool=catalog__inspect reason=definition_quarantined
+security=ALLOW tool=catalog__inspect reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=DENY tool=catalog__inspect reason=invalid_tool_arguments
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=DENY reason=invalid_token
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=ALLOW tool=catalog__inspect reason=approved_definition
+request=cancelled count=1 queued=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/live_calls.py", line 265, in <module>
+    print(json.dumps(exercise(args.gateway,Path(temp)),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/live_calls.py", line 254, in exercise
+    terminals = terminal_cases(restarted,admin,catalog)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/live_calls.py", line 92, in terminal_cases
+    assert (upstream["outcome"], upstream["reason"], revoked["outcome"], revoked["decision"], revoked["reason"]) == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'protocol': 'modern', 'request_id': '6', 'reason': None, 'summary': None, 'id_type': 'number', 'method': 'tools/call', 'tool': 'catalog__inspect', 'trace_id': '0b1e3aa9d809088ea23b3d3eba38c17c', 'span_id': '437e1b06d595b644', 'parent_span_id': None, 'decision': 'ALLOW', 'outcome': 'auth_error', 'at_ms': 1797249957149, 'duration_us': 2185, 'http_status': 401, 'rpc_code': -32603, 'upstreams': [{'name': 'catalog', 'method': 'tools/list', 'span_id': '06ad192913b39e34', 'result': 'ok', 'submitted': True, 'http_status': 200, 'duration_us': 838}, {'name': 'catalog', 'method': 'tools/call', 'span_id': '9236a61a3ee23938', 'result': 'ok', 'submitted': True, 'http_status': 401, 'duration_us': 601}], 'upstreams_omitted': 0, 'seq': 7}, {'protocol': 'modern', 'request_id': '7', 'reason': None, 'summary': None, 'id_type': 'number', 'method': 'tools/call', 'tool': 'catalog__inspect', 'trace_id': '02557a5b9c892ceb48911c5de32aff28', 'span_id': '93184a5433b9b2c0', 'parent_span_id': None, 'decision': 'ALLOW', 'outcome': 'http_error', 'at_ms': 1797249957156, 'duration_us': 6647, 'http_status': 403, 'rpc_code': -32603, 'upstreams': [{'name': 'catalog', 'method': 'tools/list', 'span_id': '941ae01bb5b96b8e', 'result': 'ok', 'submitted': True, 'http_status': 200, 'duration_us': 698}, {'name': 'catalog', 'method': 'tools/call', 'span_id': '57d15d238b5cbeb9', 'result': 'cancelled', 'submitted': True, 'http_status': None, 'duration_us': 5085}], 'upstreams_omitted': 0, 'seq': 8})

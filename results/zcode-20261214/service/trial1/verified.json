@@ -1,0 +1,114 @@
+{
+  "scope": "scripted local HTTP, not ZCode",
+  "gateway_sha256": "7dcb917820411c1139428e2c63d1eacf713f84949a458afbb4a890479d8c68a6",
+  "modern": {
+    "epoch": "1c41f3aa99c761872307fdab23256125",
+    "traces": [
+      "912d7b8eb08de7dd4e3ab74e2895ff09",
+      "2ed38f442c2263c4da65ef11a3b7bd5e"
+    ],
+    "direct_upstreams": [
+      401,
+      401
+    ],
+    "reader_at_data": 401,
+    "initial_lists_only": true
+  },
+  "legacy": {
+    "limits": [
+      48,
+      16
+    ],
+    "reader_approve": 403,
+    "approval": {
+      "control_epoch": "4e281d59ad5d330e00b836decfd481d3",
+      "ticket": 1
+    },
+    "probe_calls": [
+      {
+        "protocol": "legacy",
+        "request_id": "before",
+        "reason": "definition_quarantined",
+        "summary": null,
+        "id_type": "string",
+        "decision_tool": "diagnostics__probe",
+        "method": "tools/call",
+        "tool": "diagnostics__probe",
+        "trace_id": "bc7031535114bce784691eff88cbbfee",
+        "span_id": "615546a55a6e77bd",
+        "parent_span_id": null,
+        "decision": "DENY",
+        "outcome": "denied",
+        "at_ms": 1797248658996,
+        "duration_us": 3178,
+        "http_status": 403,
+        "rpc_code": -32603,
+        "upstreams": [
+          {
+            "name": "diagnostics",
+            "method": "tools/list",
+            "span_id": "71c730674040eaff",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 2490
+          }
+        ],
+        "upstreams_omitted": 0,
+        "seq": 5
+      },
+      {
+        "protocol": "legacy",
+        "request_id": "after",
+        "reason": null,
+        "summary": {
+          "tcp_status": "connected",
+          "elapsed_us": 95
+        },
+        "id_type": "string",
+        "method": "tools/call",
+        "tool": "diagnostics__probe",
+        "trace_id": "05a1d9de1188fd877da1fba989997b86",
+        "span_id": "3fd41209b71c0757",
+        "parent_span_id": null,
+        "decision": "ALLOW",
+        "outcome": "success",
+        "at_ms": 1797248659159,
+        "duration_us": 5031,
+        "http_status": 200,
+        "rpc_code": null,
+        "upstreams": [
+          {
+            "name": "diagnostics",
+            "method": "tools/list",
+            "span_id": "e7b9aae45966af43",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 2129
+          },
+          {
+            "name": "diagnostics",
+            "method": "tools/call",
+            "span_id": "0376d9d04ff4cc6c",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 1848
+          }
+        ],
+        "upstreams_omitted": 0,
+        "seq": 6
+      }
+    ],
+    "visible_while_pending": [
+      "metrics__sample"
+    ],
+    "automatic_retries": 0
+  },
+  "restart": {
+    "epoch": "c9c025286a68721741b094601548733a",
+    "pins_preserved": true,
+    "idle_calls": 0
+  }
+}

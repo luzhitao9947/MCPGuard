@@ -1,5 +1,7 @@
 # MCPGuard 2.4 · 本地交付入口
 
+当前分支优先看[ZCode 实时调用](docs/zcode-live.md)和[联调证据](results/zcode-20261214/README.md)。在独立工作区向 ZCode 提出任务。网页按当前网关进程的代际被动读取记录，关闭网页后仍可调用工具。下方六阶段演示和原有研究归档单独保留。
+
 当前课程分支的起点为提交 `cb63c3e`。现场请按[网页演示指南](docs/course-demo.md)启动，在[本次验证记录](results/course-20261214/README.md)查看两轮独立证据。下文的正式 2.4 研究发布及其归档保留当时版本。
 
 请先读[发布说明](docs/release-2.4.md)、[研究结论](docs/l10-research-findings.md)与[协议矩阵](docs/protocol.md)。[交付清单](results/r10-release-20261214/manifest.json)给出实测版本身份和独立归档摘要。[数据索引](docs/r10-data-index.md)区分随源码提供的证据和外部留存。

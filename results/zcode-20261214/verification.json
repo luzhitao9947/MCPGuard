@@ -1,0 +1,107 @@
+{
+  "verified": true,
+  "turns": [
+    {
+      "turn": "task-a",
+      "catalog": {
+        "names": [
+          "metrics__sample",
+          "diagnostics__probe"
+        ],
+        "tool_count": 2
+      },
+      "calls": [
+        {
+          "tool": "metrics__sample",
+          "gateway_trace": "92a39c754557d7cf4813a36c9e8b2916",
+          "actual": {
+            "node": "gateway",
+            "provenance": "observed",
+            "metrics": {
+              "mcpguard_proxy_active_requests": 1,
+              "mcpguard_proxy_queued_requests": 0,
+              "mcpguard_upstream_requests": 1,
+              "mcpguard_reactor_timer_lag_peak_us": 9185
+            },
+            "observed_at_ms": 1797250506899
+          },
+          "cross_clock_delta_ms": 513,
+          "windows_cli_complete_to_dom_ms": 282,
+          "windows_cli_start_to_dom_ms": 306
+        },
+        {
+          "tool": "diagnostics__probe",
+          "gateway_trace": "7de3bdef178de31fba1973b188b2f27b",
+          "actual": {
+            "node": "gateway",
+            "provenance": "observed",
+            "tcp_status": "connected",
+            "elapsed_us": 154,
+            "observed_at_ms": 1797250506915
+          },
+          "cross_clock_delta_ms": 497,
+          "windows_cli_complete_to_dom_ms": 269,
+          "windows_cli_start_to_dom_ms": 279
+        }
+      ]
+    },
+    {
+      "turn": "task-b",
+      "catalog": {
+        "names": [
+          "metrics__sample",
+          "diagnostics__probe"
+        ],
+        "tool_count": 2
+      },
+      "calls": [
+        {
+          "tool": "diagnostics__probe",
+          "gateway_trace": "3cdf2df63b1b8fd7f3701fe591c4e7d1",
+          "actual": {
+            "node": "gateway",
+            "provenance": "observed",
+            "tcp_status": "connected",
+            "elapsed_us": 200,
+            "observed_at_ms": 1797250601697
+          }
+        }
+      ]
+    },
+    {
+      "turn": "hidden",
+      "catalog": {
+        "names": [
+          "metrics__sample"
+        ],
+        "tool_count": 1
+      },
+      "calls": []
+    },
+    {
+      "turn": "retry",
+      "catalog": {
+        "names": [
+          "metrics__sample",
+          "diagnostics__probe"
+        ],
+        "tool_count": 2
+      },
+      "calls": [
+        {
+          "tool": "diagnostics__probe",
+          "gateway_trace": "50192541b69658eb54b9183211485439",
+          "actual": {
+            "node": "gateway",
+            "provenance": "observed",
+            "tcp_status": "connected",
+            "elapsed_us": 104,
+            "observed_at_ms": 1797250801939
+          }
+        }
+      ]
+    }
+  ],
+  "unique_tool_traces": 4,
+  "scope": "One local ZCode CLI session. Different client and gateway trace namespaces. Windows and WSL clocks can differ."
+}

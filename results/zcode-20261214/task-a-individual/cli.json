@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-14T20:14:50.607437+08:00",
+  "end": "2026-12-14T20:16:16.528776+08:00",
+  "code": 0,
+  "task": "请使用 MCPGuard 提供的工具，检查当前网关的运行指标，以及已登记节点 gateway 的服务端口是否可达，并说明你的判断依据。仅使用 mcpguard 的 MCP 工具，禁止使用终端、文件、联网搜索或其他服务。请报告本轮实测值、耗时及采样时间，不推断完整业务健康。",
+  "mode": "guarded",
+  "rows": [
+    {
+      "sessionId": "sess_936b420a-610e-4803-9dee-a1fcddb6233b",
+      "traceId": "9eeb7108-ba5b-4d29-a27f-38e99ef87d0d",
+      "turnId": "turn_50b7a804-a47b-465d-a71d-83c8be255d5c",
+      "response": "两项检查都已完成，只调用了 mcpguard 的两个工具，未使用终端、文件、联网或其他服务。\n\n**结论**：已登记节点 `gateway` 的网关端口在采样时刻可达（TCP 连接成功），采样瞬间没有排队的请求。这只是一次瞬时快照，不能据此判断整体业务健康状况。\n\n## 本轮实测值\n\n| 项目 | 指标 | 实测值 |\n|---|---|---|\n| 运行指标 | `mcpguard_proxy_active_requests` | 1 |\n| | `mcpguard_proxy_queued_requests` | 0 |\n| | `mcpguard_upstream_requests` | 1 |\n| | `mcpguard_reactor_timer_lag_peak_us` | 9185（约 9.2 ms） |\n| 端口探测 | `tcp_status` | `connected` |\n| | `elapsed_us` | 154（约 0.15 ms） |\n\n两次返回的 `provenance` 均为 `observed`。\n\n## 耗时与采样时间\n\n- **指标采样**：`observed_at_ms = 1797250506899`，即 2026-12-14 12:15:06.899 UTC。该工具不返回耗时字段。\n- **端口探测**：`observed_at_ms = 1797250506915`，即 2026-12-14 12:15:06.915 UTC，连接耗时 154 µs。\n- 两次采样相隔 16 ms。时间由原始毫秒值换算而来，若本机为 UTC+8，则对应 20:15:06.899 和 20:15:06.915。\n\n## 判断依据\n\n- **端口可达**：`diagnostics_probe` 会在节点上对配置的网关端口发起一次真实的回环 TCP 连接，本次返回 `connected`，说明该端口在采样时刻有进程在监听并接受连接。\n- **无排队**：`mcpguard_proxy_queued_requests` 为 0，采样瞬间没有请求在等待。\n- **当前有请求在处理**：`mcpguard_proxy_active_requests` 为 1。\n- **定时器延迟**：9185 µs 是峰值而不是当前值，工具没有说明统计窗口。\n\n## 不能得出的结论\n\n- TCP 连通只证明端口在本机回环地址上接受连接，不涉及应用层响应、上游 MCP 服务或外部网络可达性。\n- 工具没有说明 `mcpguard_upstream_requests` 是瞬时值还是累计值，所以我没有对它做进一步解读。\n- 单次采样看不出趋势，也无法反映业务功能是否正常。"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+-- Checking for module 'libevent'
+--   Found libevent, version 2.1.12-stable
+-- Checking for module 'libcurl>=7.85'
+--   Found libcurl, version 8.5.0
+-- Checking for module 'json-c>=0.15'
+--   Found json-c, version 0.17
+-- Checking for module 'libpcre2-8'
+--   Found libpcre2-8, version 10.42
+-- Checking for module 'icu-uc'
+--   Found icu-uc, version 74.2
+-- Checking for module 'sqlite3>=3.35'
+--   Found sqlite3, version 3.45.1
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13") found components: Crypto 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (2.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/lzt/.cache/mcpguard/live-core-20261214-asan
+[  2%] Building C object CMakeFiles/mcp_protocol.dir/src/mcp/protocol.c.o
+[  5%] Linking C static library libmcp_protocol.a
+[  5%] Built target mcp_protocol
+[  8%] Building C object CMakeFiles/mcp_security.dir/src/security/baseline.c.o
+[ 11%] Building C object CMakeFiles/mcp_security.dir/src/security/fingerprint.c.o
+[ 13%] Building C object CMakeFiles/mcp_security.dir/src/security/policy.c.o
+[ 16%] Building C object CMakeFiles/mcp_security.dir/src/security/structure.c.o
+[ 19%] Building C object CMakeFiles/mcp_security.dir/src/security/principal.c.o
+[ 22%] Building C object CMakeFiles/mcp_security.dir/src/security/operation_ledger.c.o
+[ 25%] Linking C static library libmcp_security.a
+[ 25%] Built target mcp_security
+[ 27%] Building C object CMakeFiles/mcpguard_core.dir/src/main.c.o
+[ 30%] Building C object CMakeFiles/mcpguard_core.dir/src/net/http_input.c.o
+[ 33%] Building C object CMakeFiles/mcpguard_core.dir/src/net/upstream.c.o
+[ 36%] Building C object CMakeFiles/mcpguard_core.dir/src/net/upstream_dns.c.o
+[ 38%] Building C object CMakeFiles/mcpguard_core.dir/src/net/sse.c.o
+[ 41%] Building C object CMakeFiles/mcpguard_core.dir/src/net/proxy.c.o
+[ 44%] Building C object CMakeFiles/mcpguard_core.dir/src/net/resilience.c.o
+[ 47%] Building C object CMakeFiles/mcpguard_core.dir/src/fault/fault.c.o
+[ 50%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/context.c.o
+[ 52%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/sink.c.o
+[ 55%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/spool.c.o
+[ 58%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/groups.c.o
+[ 61%] Building C object CMakeFiles/mcpguard_core.dir/src/net/stats.c.o
+[ 63%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/legacy.c.o
+[ 66%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/config.c.o
+[ 69%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/reload.c.o
+[ 72%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/revocation.c.o
+[ 75%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/control_audit.c.o
+[ 77%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/admin_web.c.o
+[ 80%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/live_calls.c.o
+[ 83%] Building C object CMakeFiles/mcpguard_core.dir/src/security/approval_worker.c.o
+[ 86%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/mrtr.c.o
+[ 88%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/param_headers.c.o
+[ 91%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/subscriptions.c.o
+[ 94%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/catalog_cursor.c.o
+[ 94%] Built target mcpguard_core
+[ 97%] Building C object CMakeFiles/mcpguard.dir/src/routing/admin_experiments.c.o
+[100%] Linking C executable mcpguard
+[100%] Built target mcpguard
+81818a1a9669d2a3676e3dcc5d8b9066934453f2341f3cc2b6af6d7b578c8bdc  /home/lzt/.cache/mcpguard/live-core-20261214-asan/mcpguard
+Internal ctest changing into directory: /home/lzt/.cache/mcpguard/live-core-20261214-asan
+Test project /home/lzt/.cache/mcpguard/live-core-20261214-asan
+    Start 10: s5.lifecycle_loopback
+1/4 Test #10: s5.lifecycle_loopback ............   Passed    2.26 sec
+    Start 65: m5.integration
+2/4 Test #65: m5.integration ...................   Passed    2.00 sec
+    Start 69: u2.interop
+3/4 Test #69: u2.interop .......................   Passed    5.81 sec
+    Start 99: u8.approval
+4/4 Test #99: u8.approval ......................   Passed    1.13 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  11.21 sec

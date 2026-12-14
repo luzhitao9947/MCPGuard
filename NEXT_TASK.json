@@ -7,9 +7,9 @@
     "scope": "Local WSL release with separately identified 4h and 8h binaries",
     "archive": "deliverables/MCPGuard-2.3-release.zip"
   },
-  "current_task": "course-demo",
-  "current_work_package": "course-demo",
-  "current_subtask": "Course console and two isolated live browser demonstrations verified.",
+  "current_task": "zcode-live",
+  "current_work_package": "zcode-live",
+  "current_subtask": "ZCode CLI + GLM personal plan and headless MCPGuard monitor verified. GUI demonstration guide prepared.",
   "status": "VERIFIED",
   "verified_tasks": [
     "S1 local bounded spool and delivery",
@@ -107,10 +107,11 @@
     "R9 offline prefix only: 3120 checkpointed, 2080 correct, 520 policy denials, 520 same-peer EOF",
     "R10 offline raw ZIP replay of R1-R8, R9 probe and operator-stop prefix",
     "R10 short-window local qualification; 122 Release and 122 ASan/UBSan including fixture and snapshot rechecks, Web 9, installed, SDK, 2 SPDX inventories and offline analysis",
-    "Course demo: bounded replay readiness, WSL build preflight, real workflow and catalog web controls, two isolated Chrome rounds"
+    "Course demo: bounded replay readiness, WSL build preflight, real workflow and catalog web controls, two isolated Chrome rounds",
+    "ZCode CLI real natural tasks, independent HTTPS observations, bounded live terminal records, explicit approval and fresh retry, browser close and reconnect"
   ],
-  "next_action": "For a new classroom session use the course guide. Do not resume waived research windows.",
-  "next_verification_command": "make demo-v2-check",
+  "next_action": "Run make live, open the Windows MCPGuard-Live workspace in ZCode Desktop, confirm the active individual plan and workspace trust, and send a new task. GUI client operation is user-led, not verified by CLI.",
+  "next_verification_command": "python3 -B results/zcode-20261214/reconcile.py",
   "paired_capacity": {
     "status": "VERIFIED",
     "reason": "Supervisor exit=0 and primary.json validated; adverse pairs must be reported",
@@ -451,7 +452,11 @@
     "docs/course-demo.md",
     "docs/course-network.md",
     "results/course-20261214/README.md",
-    "results/course-20261214/sources.sha256"
+    "results/course-20261214/sources.sha256",
+    "docs/zcode-live.md",
+    "docs/live-serve.md",
+    "results/zcode-20261214/README.md",
+    "results/zcode-20261214/verification.json"
   ],
   "blocked_external": [
     "Docker Compose",
@@ -630,5 +635,32 @@
       }
     ],
     "new_model_runs": 0
+  },
+  "zcode_live": {
+    "base": "deac1173eaa697930c9851be320a88ba83af9bbd",
+    "code": "5845e0e1e71f5e8f3938c5e8dad1ff5d67c7160f",
+    "branch": "live/zcode-20261214",
+    "cli": "0.18.4",
+    "desktop_version": "4.2.0.11320",
+    "desktop_verified": false,
+    "model": "account:bigmodel-individual-coding-plan/GLM-5.4",
+    "transport": "http",
+    "protocol": "2026-07-28",
+    "url": "http://127.0.0.1:18787/mcp",
+    "tools": [
+      "metrics__sample",
+      "diagnostics__probe"
+    ],
+    "turn_calls": [
+      2,
+      1,
+      0,
+      1
+    ],
+    "active_process": false,
+    "revision": 1,
+    "guide": "docs/zcode-live.md",
+    "evidence": "results/zcode-20261214/README.md",
+    "notes": "One incorrect retrospective model assertion about tool availability. The previous catalog had only the metrics tool."
   }
 }

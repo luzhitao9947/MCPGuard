@@ -1,0 +1,65 @@
+[  5%] Built target mcp_protocol
+[ 25%] Built target mcp_security
+[ 27%] Building C object CMakeFiles/mcpguard_core.dir/src/main.c.o
+[ 30%] Building C object CMakeFiles/mcpguard_core.dir/src/net/upstream.c.o
+[ 33%] Building C object CMakeFiles/mcpguard_core.dir/src/net/proxy.c.o
+[ 36%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/reload.c.o
+[ 38%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/live_calls.c.o
+[ 94%] Built target mcpguard_core
+[ 97%] Linking C executable mcpguard
+[100%] Built target mcpguard
+b61c511764f7283d9aca82d11e59d6e8102d5329655cace3b27e624ccab70aab  /home/lzt/.cache/mcpguard/live-core-20261214/mcpguard
+[  5%] Built target mcp_protocol
+[ 25%] Built target mcp_security
+[ 27%] Building C object CMakeFiles/mcpguard_core.dir/src/main.c.o
+[ 30%] Building C object CMakeFiles/mcpguard_core.dir/src/net/upstream.c.o
+[ 33%] Building C object CMakeFiles/mcpguard_core.dir/src/net/proxy.c.o
+[ 36%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/reload.c.o
+[ 38%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/live_calls.c.o
+[ 94%] Built target mcpguard_core
+[ 97%] Linking C executable mcpguard
+[100%] Built target mcpguard
+6316009a24cbd71e84c24adad3d88696257bfcd9694415441eaeb870505cfadf  /home/lzt/.cache/mcpguard/live-core-20261214-asan/mcpguard
+Internal ctest changing into directory: /home/lzt/.cache/mcpguard/live-core-20261214
+Test project /home/lzt/.cache/mcpguard/live-core-20261214
+    Start  13: s6.operation_fence
+1/5 Test  #13: s6.operation_fence ...............***Failed    6.27 sec
+security=QUARANTINE tool=@registry/fixture__append port=0 reason=definition_changed fingerprint=ec88754f7593c041778bf951ed9498b383730e460e64a6000cca7f1908b23385
+security=DENY tool=fixture__append reason=definition_quarantined
+security=ALLOW tool=fixture__append reason=approved_definition
+upstream_transport=Server returned nothing (no headers, no data) received=0
+upstream_tool=fixture__append status=502
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=ALLOW tool=fixture__append reason=approved_definition
+security=ALLOW tool=fixture__append reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=ALLOW tool=fixture__append reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+ERROR: ld.so: object '/home/lzt/.cache/mcpguard/live-core-20261214/libapproval_test_gate.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+security=ALLOW tool=fixture__append reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/s6_operation_fence.py", line 194, in <module>
+    verify(args.gateway.resolve(strict=True), output, args.gate)
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/s6_operation_fence.py", line 159, in verify
+    fd = acquire_gate(fifo)
+         ^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/u3_approval_worker.py", line 65, in acquire_gate
+    raise AssertionError("SQLite write did not arrive at the gate")
+AssertionError: SQLite write did not arrive at the gate
+
+    Start  79: u3.revocation
+2/5 Test  #79: u3.revocation ....................   Passed    1.63 sec
+    Start  99: u8.approval
+3/5 Test  #99: u8.approval ......................   Passed    1.12 sec
+    Start 110: p3.mrtr_registry
+4/5 Test #110: p3.mrtr_registry .................   Passed    2.80 sec
+    Start 113: p5.upstream_bearer
+5/5 Test #113: p5.upstream_bearer ...............   Passed    1.94 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =  13.80 sec
+
+The following tests FAILED:
+	 13 - s6.operation_fence (Failed)

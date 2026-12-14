@@ -1,0 +1,201 @@
+2026-12-14T19:53:05+08:00
+v22.21.1
+10.9.4
+
+> mcpguard-admin@0.1.0 pretest
+> node check-env.mjs
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: restored durable high-water mark is idle and permits new submissions
+ok 1 - restored durable high-water mark is idle and permits new submissions
+  ---
+  duration_ms: 0.608151
+  type: 'test'
+  ...
+# Subtest: ignore all state fetches started before the receipt was read
+ok 2 - ignore all state fetches started before the receipt was read
+  ---
+  duration_ms: 0.119512
+  type: 'test'
+  ...
+# Subtest: match ticket and epoch before reporting the control result
+ok 3 - match ticket and epoch before reporting the control result
+  ---
+  duration_ms: 0.134152
+  type: 'test'
+  ...
+# Subtest: legacy gateways fall back to the counter comparison and label missing epoch evidence
+ok 4 - legacy gateways fall back to the counter comparison and label missing epoch evidence
+  ---
+  duration_ms: 0.216725
+  type: 'test'
+  ...
+# Subtest: a durable publication audit does not claim application by the running gateway
+ok 5 - a durable publication audit does not claim application by the running gateway
+  ---
+  duration_ms: 0.1068
+  type: 'test'
+  ...
+# Subtest: each stage links its own job and trace, then carries the pending fingerprint to recovery
+ok 6 - each stage links its own job and trace, then carries the pending fingerprint to recovery
+  ---
+  duration_ms: 2.67346
+  type: 'test'
+  ...
+# Subtest: discard stale session, job, result, stage, unfinished task and malformed output
+ok 7 - discard stale session, job, result, stage, unfinished task and malformed output
+  ---
+  duration_ms: 0.415509
+  type: 'test'
+  ...
+# Subtest: matching fingerprints alone cannot bind an earlier session or different step
+ok 8 - matching fingerprints alone cannot bind an earlier session or different step
+  ---
+  duration_ms: 0.258716
+  type: 'test'
+  ...
+# Subtest: trace from a different probe, a previous job or without parent evidence cannot be attached
+ok 9 - trace from a different probe, a previous job or without parent evidence cannot be attached
+  ---
+  duration_ms: 0.318856
+  type: 'test'
+  ...
+# Subtest: HTTP 200 requires a matching RPC, successful tool result, real call and approved version
+ok 10 - HTTP 200 requires a matching RPC, successful tool result, real call and approved version
+  ---
+  duration_ms: 0.166141
+  type: 'test'
+  ...
+# Subtest: authentication errors and uncorroborated HTTP 403 do not prove definition quarantine
+ok 11 - authentication errors and uncorroborated HTTP 403 do not prove definition quarantine
+  ---
+  duration_ms: 0.114458
+  type: 'test'
+  ...
+# Subtest: HTTP 503 must be linked to an applied preset rule for this request
+ok 12 - HTTP 503 must be linked to an applied preset rule for this request
+  ---
+  duration_ms: 0.711009
+  type: 'test'
+  ...
+# Subtest: diagnosis requires successful final attempts, fixture logs and observed TCP connectivity
+ok 13 - diagnosis requires successful final attempts, fixture logs and observed TCP connectivity
+  ---
+  duration_ms: 0.460386
+  type: 'test'
+  ...
+# Subtest: missing data cannot produce a verified but empty diagnostic card
+ok 14 - missing data cannot produce a verified but empty diagnostic card
+  ---
+  duration_ms: 0.285777
+  type: 'test'
+  ...
+# Subtest: reader preserves failed attempts and can still observe a valid retry
+ok 15 - reader preserves failed attempts and can still observe a valid retry
+  ---
+  duration_ms: 0.381766
+  type: 'test'
+  ...
+# Subtest: chart uses recorded denominators and preserves zero outcomes
+ok 16 - chart uses recorded denominators and preserves zero outcomes
+  ---
+  duration_ms: 2.194293
+  type: 'test'
+  ...
+# Subtest: performance keeps the measured values on a common axis
+ok 17 - performance keeps the measured values on a common axis
+  ---
+  duration_ms: 0.283235
+  type: 'test'
+  ...
+# Subtest: reopen without a cursor and read all retained pages, then advance within capacity
+ok 18 - reopen without a cursor and read all retained pages, then advance within capacity
+  ---
+  duration_ms: 2.840041
+  type: 'test'
+  ...
+# Subtest: reconnected consumer detects overwritten entries without inventing missing identities
+ok 19 - reconnected consumer detects overwritten entries without inventing missing identities
+  ---
+  duration_ms: 0.36781
+  type: 'test'
+  ...
+# Subtest: late poll and reset cannot overwrite or join a newer gateway epoch
+ok 20 - late poll and reset cannot overwrite or join a newer gateway epoch
+  ---
+  duration_ms: 0.271302
+  type: 'test'
+  ...
+# Subtest: reject out-of-order pages, missing records, bad cursors and implausible drop counts
+ok 21 - reject out-of-order pages, missing records, bad cursors and implausible drop counts
+  ---
+  duration_ms: 0.564614
+  type: 'test'
+  ...
+# Subtest: distinguish a filtered catalog from denial, HTTP errors, authentication and tool errors
+ok 22 - distinguish a filtered catalog from denial, HTTP errors, authentication and tool errors
+  ---
+  duration_ms: 0.262898
+  type: 'test'
+  ...
+# Subtest: definition diff is shown only when approved and pending digests both match snapshots
+ok 23 - definition diff is shown only when approved and pending digests both match snapshots
+  ---
+  duration_ms: 0.436355
+  type: 'test'
+  ...
+# Subtest: keeps recorded relation types and leaves unresolved edges out of the graph
+ok 24 - keeps recorded relation types and leaves unresolved edges out of the graph
+  ---
+  duration_ms: 2.035305
+  type: 'test'
+  ...
+# Subtest: bounds the rendered graph without silently dropping the omission counts
+ok 25 - bounds the rendered graph without silently dropping the omission counts
+  ---
+  duration_ms: 2.080141
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.697749
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build --outDir /tmp/tmp.sVSKqmdT9O
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 589 modules transformed.
+
+(!) outDir /tmp/tmp.sVSKqmdT9O is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../../../../tmp/tmp.sVSKqmdT9O/index.html         0.38 kB │ gzip:   0.27 kB
+../../../../../tmp/tmp.sVSKqmdT9O/assets/main.css   17.34 kB │ gzip:   4.92 kB
+../../../../../tmp/tmp.sVSKqmdT9O/assets/main.js   703.18 kB │ gzip: 234.21 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 12.69s
+Type-only adjustment, independently rebuilt assets match all three dist files.
+2026-12-14T19:53:26+08:00

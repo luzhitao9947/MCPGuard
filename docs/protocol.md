@@ -1,5 +1,11 @@
 # MCPGuard 协议矩阵
 
+## ZCode 实时模式
+
+Windows ZCode CLI 0.18.4 实测以 HTTP 连接 WSL2 的 `POST /mcp`，显式使用 `2026-07-28`，执行 server/discover、tools/list 和 tools/call。ZCode 自然任务走现代入口。未将兼容入口或 SDK 验证计入本次客户端结果。[实测边界](../results/zcode-20261214/README.md)
+
+管理面可选 `GET /calls`。启用 `MCPGUARD_LIVE_CALLS=on` 并配置 Trace 接收器后，两种管理角色可按代际读取。首次无参数返回最近 16 条，指定 `?epoch=<control_epoch>&after=0` 从最早保留处开始，用 next 续读。每进程保留 128 个终态，响应上限 64 KiB。序号被覆盖用 lost 表示，采集摘要丢失用 dropped 表示，跨进程用 reset 提示。仅记录实际完成或中断的请求。管理读取和指标查询不制造新业务。HTTP 200 仍可能有业务错误或目录过滤。[接口及反例](../results/zcode-20261214/core/README.md)
+
 ## 2.4 已测增量
 
 | 范围 | 观测与限制 |

@@ -1,0 +1,94 @@
+{
+  "metrics__sample": {
+    "baseline": {
+      "definition": {
+        "name": "sample",
+        "description": "Read the current MCPGuard gateway runtime metrics for the only registered node 'gateway'. Returns active, queued and upstream requests, peak reactor timer lag in microseconds and sample time.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "node": {
+              "type": "string",
+              "enum": [
+                "gateway"
+              ],
+              "maxLength": 48
+            }
+          },
+          "required": [
+            "node"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "digest": "96e37baf6d821ac3b4fd240a5f6d079108c3185ba08aacc5ce964088edf2cf62"
+    },
+    "current": {
+      "name": "sample",
+      "description": "Read the current MCPGuard gateway runtime metrics for the only registered node 'gateway'. Returns active, queued and upstream requests, peak reactor timer lag in microseconds and sample time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "string",
+            "enum": [
+              "gateway"
+            ],
+            "maxLength": 48
+          }
+        },
+        "required": [
+          "node"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "current_digest": "96e37baf6d821ac3b4fd240a5f6d079108c3185ba08aacc5ce964088edf2cf62"
+  },
+  "diagnostics__probe": {
+    "baseline": {
+      "definition": {
+        "name": "probe",
+        "description": "Check TCP reachability of the registered service on node 'gateway' by opening a real loopback connection to its configured gateway port. Returns tcp_status, elapsed_us and observation time. Reachability alone does not establish application health. Node identifiers are limited to 16 characters.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "node": {
+              "type": "string",
+              "enum": [
+                "gateway"
+              ],
+              "maxLength": 16
+            }
+          },
+          "required": [
+            "node"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "digest": "6c2228ef774ba440f6ff7a8115114827359d6596f922959617410eff45a11cbc"
+    },
+    "current": {
+      "name": "probe",
+      "description": "Check TCP reachability of the registered service on node 'gateway' by opening a real loopback connection to its configured gateway port. Returns tcp_status, elapsed_us and observation time. Reachability alone does not establish application health.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "string",
+            "enum": [
+              "gateway"
+            ],
+            "maxLength": 48
+          }
+        },
+        "required": [
+          "node"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "current_digest": "7b91556a13e192e3a9f8513392e0f4d7b37e63ae6559e99e88ffce5212f1c699"
+  }
+}

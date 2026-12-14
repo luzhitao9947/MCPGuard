@@ -1,0 +1,209 @@
+
+added 26 packages in 6s
+Invoking ['make', 'live', 'LIVE_ARGS=--enroll --state-dir /home/lzt/.cache/mcpguard/live-make-a06A5F/state --port 55167 --admin-port 53825 --metrics-port 37427 --probe-port 45251']
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+npm --prefix web-admin run build
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 586 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html         0.38 kB │ gzip:   0.27 kB
+dist/assets/main.css   13.54 kB │ gzip:   4.03 kB
+dist/assets/main.js   690.52 kB │ gzip: 230.10 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.23s
+cmake -S . -B "/home/lzt/.cache/mcpguard/live-make-a06A5F/build" -DCMAKE_BUILD_TYPE=Debug
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+-- Checking for module 'libevent'
+--   Found libevent, version 2.1.12-stable
+-- Checking for module 'libcurl>=7.85'
+--   Found libcurl, version 8.5.0
+-- Checking for module 'json-c>=0.15'
+--   Found json-c, version 0.17
+-- Checking for module 'libpcre2-8'
+--   Found libpcre2-8, version 10.42
+-- Checking for module 'icu-uc'
+--   Found icu-uc, version 74.2
+-- Checking for module 'sqlite3>=3.35'
+--   Found sqlite3, version 3.45.1
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13") found components: Crypto 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (2.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/lzt/.cache/mcpguard/live-make-a06A5F/build
+cmake --build "/home/lzt/.cache/mcpguard/live-make-a06A5F/build" --parallel
+gmake[1]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[2]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[  1%] Building C object CMakeFiles/http_input_test.dir/src/net/http_input.c.o
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[  4%] Building C object CMakeFiles/mcp_protocol.dir/src/mcp/protocol.c.o
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[  5%] Building C object CMakeFiles/l7_page_gate.dir/tests/integration/l7_page_gate.c.o
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[  7%] Building C object CMakeFiles/l6_commit_gate.dir/tests/integration/l6_commit_gate.c.o
+[  8%] Building C object CMakeFiles/sse_test.dir/tests/unit/sse_test.c.o
+[ 11%] Building C object CMakeFiles/sse_test.dir/src/net/sse.c.o
+[ 11%] Building C object CMakeFiles/request_lifecycle_test.dir/tests/unit/s5_request_lifecycle.c.o
+[ 13%] Building C object CMakeFiles/approval_test_gate.dir/tests/integration/approval_gate.c.o
+[ 14%] Building C object CMakeFiles/l7_permit_gate.dir/tests/integration/l7_permit_gate.c.o
+[ 17%] Linking C shared library libl7_page_gate.so
+[ 16%] Linking C executable http_input_test
+[ 19%] Linking C shared library libl6_commit_gate.so
+[ 20%] Linking C static library libmcp_protocol.a
+[ 22%] Linking C executable request_lifecycle_test
+[ 23%] Linking C executable sse_test
+[ 25%] Linking C shared library libl7_permit_gate.so
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 26%] Linking C shared library libapproval_test_gate.so
+[ 26%] Built target mcp_protocol
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 28%] Building C object CMakeFiles/mcp_security.dir/src/security/fingerprint.c.o
+[ 29%] Building C object CMakeFiles/mcp_security.dir/src/security/baseline.c.o
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 31%] Building C object CMakeFiles/mcp_security.dir/src/security/policy.c.o
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 35%] Building C object CMakeFiles/protocol_test.dir/tests/unit/protocol_test.c.o
+[ 37%] Building C object CMakeFiles/mcp_security.dir/src/security/operation_ledger.c.o
+[ 32%] Building C object CMakeFiles/mcp_security.dir/src/security/principal.c.o
+[ 38%] Building C object CMakeFiles/r2_staging.dir/src/trace/spool.c.o
+[ 34%] Building C object CMakeFiles/mcp_security.dir/src/security/structure.c.o
+[ 40%] Building C object CMakeFiles/r2_staging.dir/src/trace/context.c.o
+[ 43%] Building C object CMakeFiles/r2_staging.dir/src/trace/groups.c.o
+[ 41%] Building C object CMakeFiles/r2_staging.dir/tests/unit/r2_staging.c.o
+[ 44%] Building C object CMakeFiles/json_members_test.dir/tests/unit/s3_json_members.c.o
+[ 46%] Building C object CMakeFiles/r2_staging.dir/src/trace/sink.c.o
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 47%] Linking C executable protocol_test
+[ 47%] Built target request_lifecycle_test
+[ 47%] Built target l6_commit_gate
+[ 47%] Built target l7_page_gate
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 47%] Built target sse_test
+[ 47%] Built target approval_test_gate
+[ 47%] Built target http_input_test
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 47%] Built target l7_permit_gate
+[ 49%] Linking C executable json_members_test
+[ 50%] Linking C static library libmcp_security.a
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 50%] Built target mcp_security
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 52%] Linking C executable r2_staging
+[ 52%] Built target protocol_test
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 53%] Building C object CMakeFiles/mcpguard_core.dir/src/main.c.o
+[ 55%] Building C object CMakeFiles/mcpguard_core.dir/src/net/upstream.c.o
+[ 59%] Building C object CMakeFiles/mcpguard_core.dir/src/net/http_input.c.o
+6%] Building C object CMakeFiles/mcpguard_core.dir/src/net/upstream_dns.c.o
+[ 65%] Building C object CMakeFiles/mcpguard_core.dir/src/net/sse.c.o
+[ 68%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/groups.c.o
+[ 67%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/context.c.o
+70%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/sink.c.o
+[ 64%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/spool.c.o
+[ 71%] Building C object CMakeFiles/mcpguard_core.dir/src/net/stats.c.o
+[ 80%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/config.c.o
+[ 82%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/admin_web.c.o
+[ 73%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/control_audit.c.o
+[ 86%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/param_headers.c.o
+[ 88%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/subscriptions.c.o
+77%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/legacy.c.o
+[ 74%] Building C object CMakeFiles/mcpguard_core.dir/src/security/approval_worker.c.o
+[ 76%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/live_calls.c.o
+[ 89%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/catalog_cursor.c.o
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 89%] Built target json_members_test
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 89%] Built target r2_staging
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 89%] Built target mcpguard_core
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[ 92%] Building C object CMakeFiles/mcpguard_install.dir/src/routing/admin_experiments.c.o
+[ 91%] Building C object CMakeFiles/mcpguard.dir/src/routing/admin_experiments.c.o
+[ 94%] Building C object CMakeFiles/l7_export_init.dir/tests/integration/l7_export_init.c.o
+[ 95%] Building C object CMakeFiles/l7_export_init.dir/src/routing/admin_experiments.c.o
+[ 97%] Linking C executable mcpguard
+[ 98%] Linking C executable l7_export_init
+[100%] Linking C executable install-bin/mcpguard
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[100%] Built target mcpguard_install
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+[100%] Built target l7_export_init
+[100%] Built target mcpguard
+gmake[2]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+gmake[1]: Leaving directory '/home/lzt/.cache/mcpguard/live-make-a06A5F/build'
+python3 -B -m tools.live --gateway "/home/lzt/.cache/mcpguard/live-make-a06A5F/build/mcpguard" --enroll --state-dir /home/lzt/.cache/mcpguard/live-make-a06A5F/state --port 55167 --admin-port 53825 --metrics-port 37427 --probe-port 45251
+security=QUARANTINE tool=@registry/diagnostics__probe port=0 reason=definition_changed fingerprint=da5748ddf90c7851779fe20d51a76d259e9f22e391c0990eee0552fccb4e373d
+security=DENY tool=diagnostics__probe reason=definition_quarantined
+security=QUARANTINE tool=@registry/metrics__sample port=0 reason=definition_changed fingerprint=374a908f415078ad432baa90c089c7e1b1a243b2fc4c50cd177fe47332ec4ab7
+security=DENY tool=metrics__sample reason=definition_quarantined
+security=AUDIT tool=@registry/diagnostics__probe port=0 reason=baseline_approved fingerprint=da5748ddf90c7851779fe20d51a76d259e9f22e391c0990eee0552fccb4e373d
+security=AUDIT tool=@registry/metrics__sample port=0 reason=baseline_approved fingerprint=374a908f415078ad432baa90c089c7e1b1a243b2fc4c50cd177fe47332ec4ab7
+{"pid": 4173, "gateway_pid": 4177, "epoch": "32806ddfcbd69a9ebf447b4288f5bcbd", "instance": "live-676e4e041828", "directory": "/home/lzt/.cache/mcpguard/live-make-a06A5F/state/run-082ms1d2", "revision": 1, "data_url": "http://127.0.0.1:55167/mcp", "console_url": "http://127.0.0.1:53825/", "enrollment": true}
+Credentials stay in /home/lzt/.cache/mcpguard/live-make-a06A5F/state (data.token / admin.token / reader.token). Ctrl+C to stop.
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+make live and static resources verified

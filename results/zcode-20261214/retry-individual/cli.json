@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-14T20:19:33.236221+08:00",
+  "end": "2026-12-14T20:20:17.043089+08:00",
+  "code": 0,
+  "task": "现在请用 MCPGuard 对已登记节点 gateway 做一次新的端口可达性检查。只给出本次真实结果、耗时和服务返回的毫秒时间戳，不使用历史值或其他工具。",
+  "mode": "guarded",
+  "rows": [
+    {
+      "sessionId": "sess_936b420a-610e-4803-9dee-a1fcddb6233b",
+      "traceId": "1e9fad99-cf3b-45d5-84b0-0fbc215d04a7",
+      "turnId": "turn_5d5daede-0622-4435-8527-6cb84d92215d",
+      "response": "本次真实结果（刚调用 `diagnostics_probe`，节点 `gateway`）：\n\n- **结果**：`tcp_status` = `connected`，端口可达（`provenance` = `observed`）。\n- **耗时**：`elapsed_us` = 104，即 104 µs。\n- **服务返回的毫秒时间戳**：`observed_at_ms` = 1797250801939（即 2026-12-14 12:20:01.939 UTC）。\n\n更正上一轮：我说本轮没有端口探测工具，这是错的。`diagnostics_probe` 当时就在可用工具里，我应该直接调用并报告实测结果，而不是回答无法检查。"
+    }
+  ]
+}

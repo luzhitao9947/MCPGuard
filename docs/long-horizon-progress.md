@@ -287,3 +287,11 @@ R1 在原资格网关和独立本机测试进程中实测，Release、ASan/UBSan
 - f9a21e6 在 React 控制台显示六阶段演示。WSL 执行 npm --prefix web-admin ci、test、run build 和 make demo-v2-check。最终前端 19/19。Chrome 两轮真实会话分别为 run-fwafvws3、run-2mmyklec，均核验 200 → 403 → 200 → 503 → 200、九项控制提交、角色权限及断线恢复。最后一次重建与浏览器返回三项静态资源摘要一致。首次环境和集成问题及修复见本次记录。
 
 演示进程均已退出。再次使用请从普通用户 WSL 终端按指南运行 make demo-v2。历史长窗保持停止，未运行模型或新增长期实验。
+
+## 2026-12-14 · ZCode CLI 个人套餐与被动实时调用 VERIFIED
+
+基于 deac117 的 live/zcode-20261214 分支。ef58817 增加终态观察环、明确错误来源与指纹变化，74dbc4d 提供持续运行及 ZCode 原生工作区接入，5845e0e 增加实时调用首页和浏览器测试。旧课程演示单独保留。见[本机接入与 GUI 演示](zcode-live.md)、[C 及 Web 验收](../results/zcode-20261214/README.md)。
+
+Windows ZCode CLI 0.18.4 通过智谱个人 Coding Plan 使用 GLM-5.4，现代 HTTP 2026-07-28 直接连接 127.0.0.1:18787/mcp。四轮实际工具执行数分别为 2、1、0、1。第二轮关闭网页，第三轮定义变化导致目录隐藏，第四轮管理端确认后发起新调用。模型在最后一轮对上一轮可用工具的回顾与真实目录矛盾，原文已保留。独立脚本、Sanitizer 和 25 项前端单测分列，未使用历史或其他模型记录替代客户端结果。
+
+运行 python3 -B results/zcode-20261214/reconcile.py 可复核。当前临时进程已退出，第一版指纹和 ZCode 专用工作区已保留。后续 make live 后由用户在 ZCode GUI 打开 MCPGuard-Live 演示。按要求未操作 ZCode GUI，未启动长窗。

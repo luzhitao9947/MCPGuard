@@ -1,0 +1,21 @@
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=DENY reason=invalid_token
+security=QUARANTINE tool=@registry/diagnostics__probe port=0 reason=definition_changed fingerprint=9e395b4c0f9ad5e306407214393c7ae67709366ba4ad5eb9d9414f9c4f07dc55
+security=DENY tool=diagnostics__probe reason=definition_quarantined
+security=QUARANTINE tool=@registry/metrics__sample port=0 reason=definition_changed fingerprint=bf059fa370594ee59909d0e8f633080ec6887b7cd4d7e556ecec0aa38941cca7
+security=DENY tool=metrics__sample reason=definition_quarantined
+security=QUARANTINE tool=@registry/catalog__inspect port=0 reason=definition_changed fingerprint=c750cc03e4e04874ac5bafa6258b0d5b5a5568cdd405dd5d634246881c8329cb
+security=DENY tool=catalog__inspect reason=definition_quarantined
+security=ALLOW tool=metrics__sample reason=approved_definition
+security=ALLOW tool=diagnostics__probe reason=approved_definition
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=QUARANTINE tool=@registry/catalog__inspect port=0 reason=definition_changed fingerprint=bd71e116e43e26873f4134bbb410a87897b082c23f83476079749311f8fdf409
+security=DENY tool=catalog__inspect reason=definition_quarantined
+security=ALLOW tool=catalog__inspect reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=ALLOW tool=catalog__inspect reason=approved_definition
+security=DENY tool=catalog__inspect reason=invalid_tool_arguments
+security=ALLOW tool=catalog__inspect reason=approved_definition
+request=cancelled count=1 queued=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0

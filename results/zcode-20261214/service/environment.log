@@ -1,0 +1,10 @@
+Installer shell syntax checked
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+Python 3.12.3
+cmake -S . -B "/home/lzt/.cache/mcpguard/live-core-20261214" -DCMAKE_BUILD_TYPE=Debug
+cmake --build "/home/lzt/.cache/mcpguard/live-core-20261214" --parallel
+python3 -B -m tools.live --gateway "/home/lzt/.cache/mcpguard/live-core-20261214/mcpguard" --enroll
+ff167e3868d7413dc9f8dffc95f6cf392d73a92fdab6294aee42efa21a30c606  Makefile
+57feea9df3616153b1b91d4e2a0e07a597febeef2e86105c6f226f42685a0835  deploy/install-deps.sh
+86c0e83768606b1943b95a4219b1b90f4391a5167a3d39e1c4e29e3589bc0285  tools/live.py
+d1b7b217abf40b0cc2e93a03bef7076a699a9b413c5fa8f0325c4f77d1ba3029  tests/integration/live_service.py
