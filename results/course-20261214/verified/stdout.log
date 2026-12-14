@@ -1,0 +1,245 @@
+v22.21.1
+10.9.4
+9fd4c163a49e9e6496d108cac9f3e0f6d9a45eddf9ccfc02350c74b4c82447b6  web-admin/package-lock.json
+
+> mcpguard-admin@0.1.0 pretest
+> node check-env.mjs
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: restored durable high-water mark is idle and permits new submissions
+ok 1 - restored durable high-water mark is idle and permits new submissions
+  ---
+  duration_ms: 0.555578
+  type: 'test'
+  ...
+# Subtest: ignore all state fetches started before the receipt was read
+ok 2 - ignore all state fetches started before the receipt was read
+  ---
+  duration_ms: 0.077668
+  type: 'test'
+  ...
+# Subtest: match ticket and epoch before reporting the control result
+ok 3 - match ticket and epoch before reporting the control result
+  ---
+  duration_ms: 0.163552
+  type: 'test'
+  ...
+# Subtest: legacy gateways fall back to the counter comparison and label missing epoch evidence
+ok 4 - legacy gateways fall back to the counter comparison and label missing epoch evidence
+  ---
+  duration_ms: 0.155125
+  type: 'test'
+  ...
+# Subtest: a durable publication audit does not claim application by the running gateway
+ok 5 - a durable publication audit does not claim application by the running gateway
+  ---
+  duration_ms: 0.11569
+  type: 'test'
+  ...
+# Subtest: each stage links its own job and trace, then carries the pending fingerprint to recovery
+ok 6 - each stage links its own job and trace, then carries the pending fingerprint to recovery
+  ---
+  duration_ms: 1.670718
+  type: 'test'
+  ...
+# Subtest: discard stale session, job, result, stage, unfinished task and malformed output
+ok 7 - discard stale session, job, result, stage, unfinished task and malformed output
+  ---
+  duration_ms: 0.721673
+  type: 'test'
+  ...
+# Subtest: matching fingerprints alone cannot bind an earlier session or different step
+ok 8 - matching fingerprints alone cannot bind an earlier session or different step
+  ---
+  duration_ms: 0.205208
+  type: 'test'
+  ...
+# Subtest: trace from a different probe, a previous job or without parent evidence cannot be attached
+ok 9 - trace from a different probe, a previous job or without parent evidence cannot be attached
+  ---
+  duration_ms: 0.260761
+  type: 'test'
+  ...
+# Subtest: HTTP 200 requires a matching RPC, successful tool result, real call and approved version
+ok 10 - HTTP 200 requires a matching RPC, successful tool result, real call and approved version
+  ---
+  duration_ms: 0.149573
+  type: 'test'
+  ...
+# Subtest: authentication errors and uncorroborated HTTP 403 do not prove definition quarantine
+ok 11 - authentication errors and uncorroborated HTTP 403 do not prove definition quarantine
+  ---
+  duration_ms: 0.123946
+  type: 'test'
+  ...
+# Subtest: HTTP 503 must be linked to an applied preset rule for this request
+ok 12 - HTTP 503 must be linked to an applied preset rule for this request
+  ---
+  duration_ms: 1.015058
+  type: 'test'
+  ...
+# Subtest: diagnosis requires successful final attempts, fixture logs and observed TCP connectivity
+ok 13 - diagnosis requires successful final attempts, fixture logs and observed TCP connectivity
+  ---
+  duration_ms: 0.402905
+  type: 'test'
+  ...
+# Subtest: missing data cannot produce a verified but empty diagnostic card
+ok 14 - missing data cannot produce a verified but empty diagnostic card
+  ---
+  duration_ms: 0.281301
+  type: 'test'
+  ...
+# Subtest: reader preserves failed attempts and can still observe a valid retry
+ok 15 - reader preserves failed attempts and can still observe a valid retry
+  ---
+  duration_ms: 0.347231
+  type: 'test'
+  ...
+# Subtest: chart uses recorded denominators and preserves zero outcomes
+ok 16 - chart uses recorded denominators and preserves zero outcomes
+  ---
+  duration_ms: 2.049965
+  type: 'test'
+  ...
+# Subtest: performance keeps the measured values on a common axis
+ok 17 - performance keeps the measured values on a common axis
+  ---
+  duration_ms: 0.253867
+  type: 'test'
+  ...
+# Subtest: keeps recorded relation types and leaves unresolved edges out of the graph
+ok 18 - keeps recorded relation types and leaves unresolved edges out of the graph
+  ---
+  duration_ms: 1.998781
+  type: 'test'
+  ...
+# Subtest: bounds the rendered graph without silently dropping the omission counts
+ok 19 - bounds the rendered graph without silently dropping the omission counts
+  ---
+  duration_ms: 1.725687
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 177.787147
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 586 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html         0.38 kB │ gzip:   0.27 kB
+dist/assets/main.css   13.54 kB │ gzip:   4.03 kB
+dist/assets/main.js   690.52 kB │ gzip: 230.10 kB
+✓ built in 4.82s
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+npm --prefix web-admin run build
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 586 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html         0.38 kB │ gzip:   0.27 kB
+dist/assets/main.css   13.54 kB │ gzip:   4.03 kB
+dist/assets/main.js   690.52 kB │ gzip: 230.10 kB
+✓ built in 4.91s
+cmake -S . -B "/home/lzt/.cache/mcpguard/course-20261214-build" -DCMAKE_BUILD_TYPE=Debug
+-- Configuring done (0.9s)
+-- Generating done (1.4s)
+-- Build files have been written to: /home/lzt/.cache/mcpguard/course-20261214-build
+cmake --build "/home/lzt/.cache/mcpguard/course-20261214-build" --parallel
+gmake[1]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[2]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+[  6%] Built target l7_page_gate
+[  6%] Built target l6_commit_gate
+[ 19%] Built target mcp_protocol
+[ 19%] Built target l7_permit_gate
+[ 19%] Built target approval_test_gate
+[ 19%] Built target request_lifecycle_test
+[ 22%] Built target sse_test
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+[ 27%] Built target http_input_test
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+[ 30%] Built target protocol_test
+[ 33%] Built target json_members_test
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+[ 42%] Built target r2_staging
+[ 53%] Built target mcp_security
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+[ 89%] Built target mcpguard_core
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Entering directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[3]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+[ 92%] Built target mcpguard
+[ 95%] Built target mcpguard_install
+[100%] Built target l7_export_init
+gmake[2]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+gmake[1]: Leaving directory '/home/lzt/.cache/mcpguard/course-20261214-build'
+python3 -B -m tools.demo_v2 --gateway "/home/lzt/.cache/mcpguard/course-20261214-build/mcpguard" --check
+Demo evidence /home/lzt/.cache/mcpguard/demo/run-yhrenqyr
+course 1 200
+course 2 403
+course 3 200
+course 4 503
+course 5 200
+{"catalog_http_sequence": [200, 403, 200, 503, 200], "job_id": 1, "job_state": "SUCCEEDED", "trace_spans": 25, "control_epoch": "85ded453cde4db277586f6d886a772ab", "controls": [4, 6, 8], "calls": [{"status": 200, "trace_id": "b3b8a38aa684cd9e40d25b2e868fe635", "approved": "b2d68f87acbb1d09322169bee443a4b13095fa2edc5b07f98f9031d0a3271a64", "pending": null, "job": 2}, {"status": 403, "trace_id": "5ccebb0c2906ed40abed1d926247fa80", "approved": "b2d68f87acbb1d09322169bee443a4b13095fa2edc5b07f98f9031d0a3271a64", "pending": "834e68b9cc510ead68e65f038945351a99efa87bdc38907ec28cec93c04b6d34", "job": 3}, {"status": 200, "trace_id": "a280250809caf67c8468eec8c4129cab", "approved": "834e68b9cc510ead68e65f038945351a99efa87bdc38907ec28cec93c04b6d34", "pending": null, "job": 5}, {"status": 503, "trace_id": "ae87cc0a7f725bf99daed6cf70caff2e", "approved": "834e68b9cc510ead68e65f038945351a99efa87bdc38907ec28cec93c04b6d34", "pending": null, "job": 7}, {"status": 200, "trace_id": "c94dfbef7b84cd5f0ecc180bdd7ef426", "approved": "834e68b9cc510ead68e65f038945351a99efa87bdc38907ec28cec93c04b6d34", "pending": null, "job": 9}]}
+d21f1fbe7c349b594f04990db85a53b9df3da06dde1c9781599822ad48d27f97  /home/lzt/.cache/mcpguard/course-20261214-build/mcpguard
+9fd4c163a49e9e6496d108cac9f3e0f6d9a45eddf9ccfc02350c74b4c82447b6  web-admin/package-lock.json
+98517d790429653a15a87f13e1b0c4c7eb3fdb47cc055fa7e8bef00464e66b42  web-admin/dist/index.html
+92b44354d30982f4aae9334e29f7c16a522372d541b3b89583bc5c51b578c4df  web-admin/dist/assets/main.js
+c3ced8866247ec75fe38958ba9ccb87665c0e93903b43b74b9c697add54d7260  web-admin/dist/assets/main.css
+Preloaded assets, read-only roles, Host and same-origin management passed

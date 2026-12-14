@@ -1,0 +1,75 @@
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 pretest
+> node check-env.mjs
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: restored durable high-water mark is idle and permits new submissions
+ok 1 - restored durable high-water mark is idle and permits new submissions
+  ---
+  duration_ms: 0.623804
+  type: 'test'
+  ...
+# Subtest: ignore all state fetches started before the receipt was read
+ok 2 - ignore all state fetches started before the receipt was read
+  ---
+  duration_ms: 0.092982
+  type: 'test'
+  ...
+# Subtest: match ticket and epoch before reporting the control result
+ok 3 - match ticket and epoch before reporting the control result
+  ---
+  duration_ms: 0.656041
+  type: 'test'
+  ...
+# Subtest: legacy gateways fall back to the counter comparison and label missing epoch evidence
+ok 4 - legacy gateways fall back to the counter comparison and label missing epoch evidence
+  ---
+  duration_ms: 0.242255
+  type: 'test'
+  ...
+# Subtest: a durable publication audit does not claim application by the running gateway
+ok 5 - a durable publication audit does not claim application by the running gateway
+  ---
+  duration_ms: 0.081518
+  type: 'test'
+  ...
+# Subtest: chart uses recorded denominators and preserves zero outcomes
+ok 6 - chart uses recorded denominators and preserves zero outcomes
+  ---
+  duration_ms: 2.305507
+  type: 'test'
+  ...
+# Subtest: performance keeps the measured values on a common axis
+ok 7 - performance keeps the measured values on a common axis
+  ---
+  duration_ms: 0.217631
+  type: 'test'
+  ...
+# Subtest: keeps recorded relation types and leaves unresolved edges out of the graph
+ok 8 - keeps recorded relation types and leaves unresolved edges out of the graph
+  ---
+  duration_ms: 2.483066
+  type: 'test'
+  ...
+# Subtest: bounds the rendered graph without silently dropping the omission counts
+ok 9 - bounds the rendered graph without silently dropping the omission counts
+  ---
+  duration_ms: 2.412603
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.460815
+exit 0

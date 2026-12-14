@@ -43,17 +43,7 @@ sequenceDiagram
 
 ## 答辩演示顺序
 
-在项目根目录的 Ubuntu 24.04 WSL2 shell 使用现有构建。首次部署执行 `bash deploy/install-deps.sh`。没有前端依赖时先执行 `npm --prefix web-admin ci --legacy-peer-deps`，随后启动完整演示。
-
-```bash
-export BUILD_DIR="$HOME/.cache/mcpguard/build"
-make demo-v2
-```
-
-1. 通过终端打印的管理员地址和令牌打开控制台。查看注册上游，启动「确定性 Agent 诊断」，读取真实任务结果及 Trace。
-2. 使用终端打印的 `Run directory` 作为 `DEMO_DIR`。在第二个 WSL 终端执行 `printf 'schema\n' > "$DEMO_DIR/catalog.txt"` 切换夹具定义，再运行 `python3 -B -m tools.demo_v2 --probe "$DEMO_DIR"` 观察 HTTP 403。然后从控制台批准 `catalog__inspect` 的待审指纹，重新探测得到 200。夹具定义切换和探测由本机终端执行。
-3. 在控制台发布候选配置，固定探测返回 HTTP 503。点击「停止故障注入」后再次探测，返回 200。管理角色、实验结果和预置动作见 [Web ADR](v2-web-control-adr.md)。
-4. 展示真实模型、传输诊断和配对结果。受控链路仿真按 [隔离网络 ADR](v2-network-lab-adr.md) 单独执行。`python3 -B -m tools.demo_v2 --gateway "$BUILD_DIR/mcpguard" --check` 可检查完整 HTTP 序列和实时 Agent 任务。验收记录显示 `200 → 403 → 200 → 503 → 200` 以及一个成功任务和 25 个 Trace 跨度。[端到端演示证据](../results/v2-demo-verified-20261203/report.json)
+当前版本的[启动说明与六分钟脚本](course-demo.md)使用网页完成诊断、固定探测、定义变更、人工审批、故障发布和停止。无需在第二个终端修改夹具文件。每轮重新启动 `make demo-v2`，保留原目录。自动预检 `make demo-v2-check` 与现场人工审批分别记录。原有 [2.0 演示记录](../results/v2-demo-verified-20261203/report.json)仅表示当时版本。
 
 ## C 代码讲解位置
 
@@ -69,4 +59,4 @@ make demo-v2
 
 C 构建依赖 libevent、libcurl、json-c、PCRE2、ICU、SQLite 和 OpenSSL。前端使用锁定依赖，交付包附带构建产物和相应许可声明。实模使用本机已有的 node-llama-cpp 和 Qwen GGUF。[系统版本及许可材料](v2-dependencies.md)
 
-云端实模需要用户已有的已授权端点、模型名和环境变量凭据。默认确定性演示可无 API Key 运行。当前结论适用于这些回环负载、保留集和单模型夹具。更长的稳定性评估、观测诊断泛化及跨环境模型实验仍需独立证据。工作树是无 Git 元数据的目录副本。继续开发以 [最后一次开发记录](v2-progress.md) 和实际文件为准。
+云端实模需要用户已有的已授权端点、模型名和环境变量凭据。默认确定性演示可无 API Key 运行。当前结论适用于这些回环负载、保留集和单模型夹具。更长的稳定性评估、观测诊断泛化及跨环境模型实验仍需独立证据。本节原始数据对应 2.0 交付。当前工作以 [最新进度](long-horizon-progress.md) 和实际文件为准。

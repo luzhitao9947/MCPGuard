@@ -1,0 +1,185 @@
+Original UI fixture cb63c3ef919958a5c23c7a41351daf8365346221 plus this round's package scripts, runtime check and Makefile
+68759dff1f1ee886eef1e7fed2ef5071e0c0bdc17c1fbca4f05f80124cb9decb  Makefile
+34a83bcdee7ba9d2638ba9c19e8a523ec656ea22de0dd9de17a79ba01d81a20a  web-admin/package.json
+9fd4c163a49e9e6496d108cac9f3e0f6d9a45eddf9ccfc02350c74b4c82447b6  web-admin/package-lock.json
+008c89963ce9f92e2b0c76e11821125c07358f2e956862b6285f9eb5dc3ca8bd  web-admin/check-env.mjs
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+---- missing-node
+找不到 node 或 npm。请在 WSL 中启用 Node 22.21.1（含 npm），再执行 make web-check。详见 docs/course-environment.md。
+make: *** [Makefile:23: web-check] Error 1
+---- missing-npm
+找不到 node 或 npm。请在 WSL 中启用 Node 22.21.1（含 npm），再执行 make web-check。详见 docs/course-environment.md。
+make: *** [Makefile:23: web-check] Error 1
+---- npm6-stub
+无法确认 npm 兼容版本 3 锁文件，当前版本为 6.14.18。
+请在 WSL 启用 Node 22.21.1 和 npm 10.9.4，再从仓库根目录执行 make web-check。见 docs/course-environment.md。
+make: *** [Makefile:24: web-check] Error 1
+---- no-ts
+Node v22.21.1 不能直接导入 controlReceipt.ts。请检查类型剥离设置和文件内容。
+Unknown file extension ".ts" for /tmp/tmp.oTVOSQ2zK4/web-admin/src/controlReceipt.ts
+请在 WSL 启用 Node 22.21.1 和 npm 10.9.4，再从仓库根目录执行 make web-check。见 docs/course-environment.md。
+make: *** [Makefile:24: web-check] Error 1
+---- missing-deps
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+npm --prefix web-admin run build
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+缺少 TypeScript 或 Vite。请从仓库根目录执行 npm --prefix web-admin ci（需包含开发依赖），再执行 make web-build。
+make: *** [Makefile:28: web-build] Error 1
+---- npm ci, test, build in isolated web-admin
+
+added 26 packages in 3s
+
+> mcpguard-admin@0.1.0 pretest
+> node check-env.mjs
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: restored durable high-water mark is idle and permits new submissions
+ok 1 - restored durable high-water mark is idle and permits new submissions
+  ---
+  duration_ms: 0.438125
+  type: 'test'
+  ...
+# Subtest: ignore all state fetches started before the receipt was read
+ok 2 - ignore all state fetches started before the receipt was read
+  ---
+  duration_ms: 0.072707
+  type: 'test'
+  ...
+# Subtest: match ticket and epoch before reporting the control result
+ok 3 - match ticket and epoch before reporting the control result
+  ---
+  duration_ms: 0.081093
+  type: 'test'
+  ...
+# Subtest: legacy gateways fall back to the counter comparison and label missing epoch evidence
+ok 4 - legacy gateways fall back to the counter comparison and label missing epoch evidence
+  ---
+  duration_ms: 0.114803
+  type: 'test'
+  ...
+# Subtest: a durable publication audit does not claim application by the running gateway
+ok 5 - a durable publication audit does not claim application by the running gateway
+  ---
+  duration_ms: 0.06471
+  type: 'test'
+  ...
+# Subtest: chart uses recorded denominators and preserves zero outcomes
+ok 6 - chart uses recorded denominators and preserves zero outcomes
+  ---
+  duration_ms: 1.867714
+  type: 'test'
+  ...
+# Subtest: performance keeps the measured values on a common axis
+ok 7 - performance keeps the measured values on a common axis
+  ---
+  duration_ms: 0.23072
+  type: 'test'
+  ...
+# Subtest: keeps recorded relation types and leaves unresolved edges out of the graph
+ok 8 - keeps recorded relation types and leaves unresolved edges out of the graph
+  ---
+  duration_ms: 1.732987
+  type: 'test'
+  ...
+# Subtest: bounds the rendered graph without silently dropping the omission counts
+ok 9 - bounds the rendered graph without silently dropping the omission counts
+  ---
+  duration_ms: 1.46055
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.523922
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 583 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html         0.38 kB │ gzip:   0.27 kB
+dist/assets/main.css    4.05 kB │ gzip:   1.50 kB
+dist/assets/main.js   670.31 kB │ gzip: 222.54 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.09s
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+npm --prefix web-admin run build
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 583 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html         0.39 kB │ gzip:   0.27 kB
+dist/assets/main.css    4.05 kB │ gzip:   1.50 kB
+dist/assets/main.js   670.31 kB │ gzip: 222.54 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.89s
+Updated markup reached dist despite existing bundle.
+---- broken-demo
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+npm --prefix web-admin run build
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+src/invalid.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.
+make: *** [Makefile:28: web-build] Error 2
+---- broken-check
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+npm --prefix web-admin run build
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+src/invalid.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.
+make: *** [Makefile:28: web-build] Error 2
+9fd4c163a49e9e6496d108cac9f3e0f6d9a45eddf9ccfc02350c74b4c82447b6  web-admin/package-lock.json
+Verified preflight failures, current assets and no gateway launch on build error.

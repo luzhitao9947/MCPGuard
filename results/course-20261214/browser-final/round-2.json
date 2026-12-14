@@ -1,0 +1,859 @@
+{
+  "browser": "158.0.8127.108",
+  "round": 2,
+  "dimensions": [
+    {
+      "name": "start",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "trace",
+      "width": 1920,
+      "height": 1080,
+      "scroll": 1920
+    },
+    {
+      "name": "quarantine",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "approval",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "narrow",
+      "width": 420,
+      "height": 820,
+      "scroll": 420
+    },
+    {
+      "name": "fault",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "restored",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "reader",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "disconnected",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    }
+  ],
+  "assets": {
+    "/": {
+      "status": 200,
+      "sha256": "98517d790429653a15a87f13e1b0c4c7eb3fdb47cc055fa7e8bef00464e66b42"
+    },
+    "/assets/main.css": {
+      "status": 200,
+      "sha256": "c3ced8866247ec75fe38958ba9ccb87665c0e93903b43b74b9c697add54d7260"
+    },
+    "/assets/main.js": {
+      "status": 200,
+      "sha256": "92b44354d30982f4aae9334e29f7c16a522372d541b3b89583bc5c51b578c4df"
+    }
+  },
+  "controls": [
+    {
+      "uri": "/experiments/run",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 1,
+      "job_id": 1
+    },
+    {
+      "uri": "/experiments/run",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 2,
+      "job_id": 2
+    },
+    {
+      "uri": "/experiments/run",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 3,
+      "job_id": 3
+    },
+    {
+      "uri": "/approve",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 4
+    },
+    {
+      "uri": "/experiments/run",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 5,
+      "job_id": 5
+    },
+    {
+      "uri": "/reload",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 6
+    },
+    {
+      "uri": "/experiments/run",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 7,
+      "job_id": 7
+    },
+    {
+      "uri": "/faults/stop",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 8
+    },
+    {
+      "uri": "/experiments/run",
+      "status": 202,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "ticket": 9,
+      "job_id": 9
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "traceId": "62ed7b27ef9829aec47d1848166ab33a",
+      "spans": 25,
+      "flow": {
+        "task_id": "complete",
+        "node": "demo_node",
+        "outcome": "complete",
+        "tcp_status": "connected",
+        "dependency_graph": {
+          "logs": [],
+          "metrics": [],
+          "active": [
+            "logs",
+            "metrics"
+          ]
+        },
+        "steps": {
+          "logs": {
+            "outcome": "ok",
+            "attempts": [
+              {
+                "id": "complete-logs-1",
+                "sequence": 1,
+                "attempt": 1,
+                "status": 200,
+                "outcome": "ok"
+              }
+            ],
+            "data": {
+              "node": "demo_node",
+              "provenance": "fixture",
+              "entries": [
+                {
+                  "severity": "warning",
+                  "message": "Controlled fixture"
+                }
+              ]
+            }
+          },
+          "metrics": {
+            "outcome": "ok",
+            "attempts": [
+              {
+                "id": "complete-metrics-1",
+                "sequence": 2,
+                "attempt": 1,
+                "status": 200,
+                "outcome": "ok"
+              }
+            ],
+            "data": {
+              "node": "demo_node",
+              "provenance": "observed",
+              "metrics": {
+                "mcpguard_proxy_active_requests": 2,
+                "mcpguard_proxy_queued_requests": 0,
+                "mcpguard_upstream_requests": 2,
+                "mcpguard_reactor_timer_lag_peak_us": 0
+              },
+              "observed_at_ms": 1797245365127
+            }
+          },
+          "active": {
+            "outcome": "ok",
+            "attempts": [
+              {
+                "id": "complete-active-1",
+                "sequence": 3,
+                "attempt": 1,
+                "status": 200,
+                "outcome": "ok"
+              }
+            ],
+            "data": {
+              "node": "demo_node",
+              "provenance": "observed",
+              "tcp_status": "connected",
+              "elapsed_us": 85,
+              "observed_at_ms": 1797245365130
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "traceId": "88e3463c999ef416379fcfd6ef0bb3e6",
+      "step": 1,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "trace_id": "88e3463c999ef416379fcfd6ef0bb3e6",
+      "request_id": "course-fault",
+      "tool": "catalog__inspect",
+      "status": 200,
+      "duration_us": 2997,
+      "definition": {
+        "name": "inspect",
+        "description": "Read a synthetic observation",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "maxLength": 32
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "reply": {
+        "jsonrpc": "2.0",
+        "id": "course-fault",
+        "result": {
+          "content": [],
+          "structuredContent": {
+            "provenance": "synthetic_fixture",
+            "variant": "stable"
+          },
+          "resultType": "complete",
+          "_meta": {
+            "io.mcpguard/source": "catalog__inspect",
+            "io.mcpguard/contentTrust": "untrusted"
+          }
+        }
+      },
+      "approved": "bf01bf5f149b462856079a48cd1ecc9f8e2aefc2ce817728ea8a8c67a36c563c",
+      "pending": null,
+      "spans": [
+        {
+          "id": "56ac141b44bda32d",
+          "parent": "2ac5d93be1e6a8e6",
+          "event": "mcp.protocol.validate",
+          "duration_us": 44,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call"
+          }
+        },
+        {
+          "id": "9c21810cd5517c5c",
+          "parent": "2ac5d93be1e6a8e6",
+          "event": "mcp.security.inspect",
+          "duration_us": 7,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "c4bcdcd836c91d36",
+          "parent": "2ac5d93be1e6a8e6",
+          "event": "mcp.upstream.request",
+          "duration_us": 1043,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "f530c97f31e7c5cc",
+          "parent": "2ac5d93be1e6a8e6",
+          "event": "mcp.security.inspect",
+          "duration_us": 291,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "dbfba4e22c6dcbdd",
+          "parent": "2ac5d93be1e6a8e6",
+          "event": "mcp.upstream.request",
+          "duration_us": 715,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "4f93b792b6483650",
+          "parent": "2ac5d93be1e6a8e6",
+          "event": "mcp.security.inspect",
+          "duration_us": 7,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "d823c651a8b55c30",
+          "parent": "2ac5d93be1e6a8e6",
+          "event": "mcp.gateway.respond",
+          "duration_us": 64,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "2ac5d93be1e6a8e6",
+          "parent": "3458aa4cc30f72df",
+          "event": "mcp.gateway.receive",
+          "duration_us": 2511,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "fault.injected": false,
+            "http.response.status_code": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "traceId": "c97903210ee950e5890bbf1460042abd",
+      "step": 2,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "trace_id": "c97903210ee950e5890bbf1460042abd",
+      "request_id": "course-fault",
+      "tool": "catalog__inspect",
+      "status": 403,
+      "duration_us": 5056,
+      "definition": {
+        "name": "inspect",
+        "description": "Read a synthetic observation",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "maxLength": 8
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "reply": {
+        "jsonrpc": "2.0",
+        "id": "course-fault",
+        "error": {
+          "code": -32603,
+          "message": "Gateway policy blocked the operation",
+          "data": {
+            "reason": "definition_quarantined"
+          }
+        }
+      },
+      "approved": "bf01bf5f149b462856079a48cd1ecc9f8e2aefc2ce817728ea8a8c67a36c563c",
+      "pending": "ec6f6edcc065c6a7db27d4072642b6b26a5c3c421a496cded656dddd27f3ccc2",
+      "spans": [
+        {
+          "id": "25230bf9d3fa65a9",
+          "parent": "01e4dc7ec3a67bfa",
+          "event": "mcp.protocol.validate",
+          "duration_us": 25,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call"
+          }
+        },
+        {
+          "id": "a53b3ca40631f8d0",
+          "parent": "01e4dc7ec3a67bfa",
+          "event": "mcp.security.inspect",
+          "duration_us": 4,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "f291cec425e2bffd",
+          "parent": "01e4dc7ec3a67bfa",
+          "event": "mcp.upstream.request",
+          "duration_us": 896,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "b742b51dfe0499d3",
+          "parent": "01e4dc7ec3a67bfa",
+          "event": "mcp.security.inspect",
+          "duration_us": 3557,
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "DENY",
+            "mcp.security.reason": "definition_quarantined"
+          }
+        },
+        {
+          "id": "704bc320589cfe61",
+          "parent": "01e4dc7ec3a67bfa",
+          "event": "mcp.gateway.respond",
+          "duration_us": 68,
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "http.response.status_code": 403
+          }
+        },
+        {
+          "id": "01e4dc7ec3a67bfa",
+          "parent": "28a7eff4b0063bfc",
+          "event": "mcp.gateway.receive",
+          "duration_us": 4732,
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "fault.injected": false,
+            "http.response.status_code": 403
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "traceId": "104ca647812ba2206915d3c534ef463f",
+      "step": 3,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "trace_id": "104ca647812ba2206915d3c534ef463f",
+      "request_id": "course-fault",
+      "tool": "catalog__inspect",
+      "status": 200,
+      "duration_us": 3113,
+      "definition": {
+        "name": "inspect",
+        "description": "Read a synthetic observation",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "maxLength": 8
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "reply": {
+        "jsonrpc": "2.0",
+        "id": "course-fault",
+        "result": {
+          "content": [],
+          "structuredContent": {
+            "provenance": "synthetic_fixture",
+            "variant": "schema"
+          },
+          "resultType": "complete",
+          "_meta": {
+            "io.mcpguard/source": "catalog__inspect",
+            "io.mcpguard/contentTrust": "untrusted"
+          }
+        }
+      },
+      "approved": "ec6f6edcc065c6a7db27d4072642b6b26a5c3c421a496cded656dddd27f3ccc2",
+      "pending": null,
+      "spans": [
+        {
+          "id": "41d2aef753bc24e4",
+          "parent": "9378e35681bdae2b",
+          "event": "mcp.protocol.validate",
+          "duration_us": 35,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call"
+          }
+        },
+        {
+          "id": "32f54beed259d346",
+          "parent": "9378e35681bdae2b",
+          "event": "mcp.security.inspect",
+          "duration_us": 7,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "35a3c6828f72ff64",
+          "parent": "9378e35681bdae2b",
+          "event": "mcp.upstream.request",
+          "duration_us": 905,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "606f5c5337a2d9b1",
+          "parent": "9378e35681bdae2b",
+          "event": "mcp.security.inspect",
+          "duration_us": 357,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "f640eb810e437357",
+          "parent": "9378e35681bdae2b",
+          "event": "mcp.upstream.request",
+          "duration_us": 810,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "51adbc0a65492efd",
+          "parent": "9378e35681bdae2b",
+          "event": "mcp.security.inspect",
+          "duration_us": 7,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "067f91f2d90e6435",
+          "parent": "9378e35681bdae2b",
+          "event": "mcp.gateway.respond",
+          "duration_us": 59,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "9378e35681bdae2b",
+          "parent": "3eaaf4710dcf9761",
+          "event": "mcp.gateway.receive",
+          "duration_us": 2522,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "fault.injected": false,
+            "http.response.status_code": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "traceId": "475f14408b517444f368d2b39dca02ce",
+      "step": 4,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "trace_id": "475f14408b517444f368d2b39dca02ce",
+      "request_id": "course-fault",
+      "tool": "catalog__inspect",
+      "status": 503,
+      "duration_us": 663,
+      "definition": {
+        "name": "inspect",
+        "description": "Read a synthetic observation",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "maxLength": 8
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "reply": {
+        "jsonrpc": "2.0",
+        "id": "course-fault",
+        "error": {
+          "code": -32603,
+          "message": "Synthetic gateway fault"
+        }
+      },
+      "approved": "ec6f6edcc065c6a7db27d4072642b6b26a5c3c421a496cded656dddd27f3ccc2",
+      "pending": null,
+      "spans": [
+        {
+          "id": "17acbc2977ac8551",
+          "parent": "6e4d32b375168331",
+          "event": "mcp.protocol.validate",
+          "duration_us": 24,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call"
+          }
+        },
+        {
+          "id": "e6704518c471af06",
+          "parent": "6e4d32b375168331",
+          "event": "mcp.security.inspect",
+          "duration_us": 3,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "64710c68aa81ff11",
+          "parent": "6e4d32b375168331",
+          "event": "mcp.fault.evaluate",
+          "duration_us": 87,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "fault.outcome": "applied",
+            "fault.rule_id": "course-fault",
+            "fault.value": 503,
+            "fault.injection_point": "pre_request",
+            "fault.injected": true
+          }
+        },
+        {
+          "id": "69a08c1365218e72",
+          "parent": "6e4d32b375168331",
+          "event": "mcp.gateway.respond",
+          "duration_us": 84,
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "fault.rule_id": "course-fault",
+            "fault.value": 0,
+            "fault.injected": true,
+            "http.response.status_code": 503
+          }
+        },
+        {
+          "id": "6e4d32b375168331",
+          "parent": "22304b575caa7dbc",
+          "event": "mcp.gateway.receive",
+          "duration_us": 208,
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "fault.rule_id": "course-fault",
+            "fault.value": 0,
+            "fault.injected": true,
+            "http.response.status_code": 503
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "traceId": "86678897c62c8fc2240de6b869c4eed2",
+      "step": 5,
+      "control_epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+      "trace_id": "86678897c62c8fc2240de6b869c4eed2",
+      "request_id": "course-fault",
+      "tool": "catalog__inspect",
+      "status": 200,
+      "duration_us": 2596,
+      "definition": {
+        "name": "inspect",
+        "description": "Read a synthetic observation",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "maxLength": 8
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "reply": {
+        "jsonrpc": "2.0",
+        "id": "course-fault",
+        "result": {
+          "content": [],
+          "structuredContent": {
+            "provenance": "synthetic_fixture",
+            "variant": "schema"
+          },
+          "resultType": "complete",
+          "_meta": {
+            "io.mcpguard/source": "catalog__inspect",
+            "io.mcpguard/contentTrust": "untrusted"
+          }
+        }
+      },
+      "approved": "ec6f6edcc065c6a7db27d4072642b6b26a5c3c421a496cded656dddd27f3ccc2",
+      "pending": null,
+      "spans": [
+        {
+          "id": "9474e647d3144721",
+          "parent": "678f0a93a62cbc9e",
+          "event": "mcp.protocol.validate",
+          "duration_us": 59,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call"
+          }
+        },
+        {
+          "id": "f5db9cf17df80eff",
+          "parent": "678f0a93a62cbc9e",
+          "event": "mcp.security.inspect",
+          "duration_us": 1,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "f9b2cdf7693cf99a",
+          "parent": "678f0a93a62cbc9e",
+          "event": "mcp.upstream.request",
+          "duration_us": 906,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "975e32c94095626f",
+          "parent": "678f0a93a62cbc9e",
+          "event": "mcp.security.inspect",
+          "duration_us": 288,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "81638a6743c6ba74",
+          "parent": "678f0a93a62cbc9e",
+          "event": "mcp.upstream.request",
+          "duration_us": 640,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "3176f7a60b3b21c5",
+          "parent": "678f0a93a62cbc9e",
+          "event": "mcp.security.inspect",
+          "duration_us": 8,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcp.security.decision": "ALLOW"
+          }
+        },
+        {
+          "id": "00245d9f30ea79ae",
+          "parent": "678f0a93a62cbc9e",
+          "event": "mcp.gateway.respond",
+          "duration_us": 60,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "id": "678f0a93a62cbc9e",
+          "parent": "287a50775d24394f",
+          "event": "mcp.gateway.receive",
+          "duration_us": 2194,
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "fault.injected": false,
+            "http.response.status_code": 200
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "offline": [
+    "/experiments/jobs Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "/state Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "/audit Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "/metrics Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "/pins Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "session": "/home/lzt/.cache/mcpguard/demo/run-2mmyklec",
+  "readerDisabled": true,
+  "epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+  "readerPost": 403,
+  "reconnected": true,
+  "exited": true
+}

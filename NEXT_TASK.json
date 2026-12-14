@@ -7,9 +7,9 @@
     "scope": "Local WSL release with separately identified 4h and 8h binaries",
     "archive": "deliverables/MCPGuard-2.3-release.zip"
   },
-  "current_task": "R10",
-  "current_work_package": "R10",
-  "current_subtask": "2.4 local delivery, short-window scope. Long windows stopped by user, no active measurement.",
+  "current_task": "course-demo",
+  "current_work_package": "course-demo",
+  "current_subtask": "Course console and two isolated live browser demonstrations verified.",
   "status": "VERIFIED",
   "verified_tasks": [
     "S1 local bounded spool and delivery",
@@ -106,10 +106,11 @@
     "R9 12s and 60s probes plus preflight on the new gateway",
     "R9 offline prefix only: 3120 checkpointed, 2080 correct, 520 policy denials, 520 same-peer EOF",
     "R10 offline raw ZIP replay of R1-R8, R9 probe and operator-stop prefix",
-    "R10 short-window local qualification; 122 Release and 122 ASan/UBSan including fixture and snapshot rechecks, Web 9, installed, SDK, 2 SPDX inventories and offline analysis"
+    "R10 short-window local qualification; 122 Release and 122 ASan/UBSan including fixture and snapshot rechecks, Web 9, installed, SDK, 2 SPDX inventories and offline analysis",
+    "Course demo: bounded replay readiness, WSL build preflight, real workflow and catalog web controls, two isolated Chrome rounds"
   ],
-  "next_action": "No pending authorized measurement. Use the local ZIP checksums and offline replay. Do not resume waived windows. Remote publication was not performed.",
-  "next_verification_command": "python3 -B -m tools.r10_replay",
+  "next_action": "For a new classroom session use the course guide. Do not resume waived research windows.",
+  "next_verification_command": "make demo-v2-check",
   "paired_capacity": {
     "status": "VERIFIED",
     "reason": "Supervisor exit=0 and primary.json validated; adverse pairs must be reported",
@@ -446,7 +447,11 @@
     "results/r10-release-20261214/manifest.json",
     "results/r10-release-20261214/checks.json",
     "docs/release-2.4.md",
-    "docs/r10-data-index.md"
+    "docs/r10-data-index.md",
+    "docs/course-demo.md",
+    "docs/course-network.md",
+    "results/course-20261214/README.md",
+    "results/course-20261214/sources.sha256"
   ],
   "blocked_external": [
     "Docker Compose",
@@ -588,5 +593,42 @@
     "stopped_prefix": "results/r9-formal-20261214/prefix.json",
     "archive": "MCPGuard-2.4-local.zip",
     "published": false
+  },
+  "course_demo": {
+    "base": "cb63c3ef919958a5c23c7a41351daf8365346221",
+    "code": "f9a21e6c1004f01d81e20439ac1e55a162129fe0",
+    "branch": "course/console-demo-20261214",
+    "guide": "docs/course-demo.md",
+    "evidence": "results/course-20261214/README.md",
+    "web_tests": 19,
+    "l3_tests": 3,
+    "control_tests": 5,
+    "browser_rounds": [
+      {
+        "epoch": "799c938828d21baf876d03ba3ee77ed1",
+        "directory": "run-fwafvws3",
+        "http": [
+          200,
+          403,
+          200,
+          503,
+          200
+        ],
+        "unexpected_errors": 0
+      },
+      {
+        "epoch": "2b2da6eaf98e9649d2d1463b5cf1f6c2",
+        "directory": "run-2mmyklec",
+        "http": [
+          200,
+          403,
+          200,
+          503,
+          200
+        ],
+        "unexpected_errors": 0
+      }
+    ],
+    "new_model_runs": 0
   }
 }

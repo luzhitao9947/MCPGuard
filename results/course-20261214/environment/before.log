@@ -1,0 +1,99 @@
+2026-12-14T18:30:36+08:00
+/mnt/e/Ecode/MCPGuard-GitHub
+v22.21.1
+10.9.4
+9fd4c163a49e9e6496d108cac9f3e0f6d9a45eddf9ccfc02350c74b4c82447b6  web-admin/package-lock.json
+npm --prefix web-admin ci
+
+added 26 packages in 11s
+npm --prefix web-admin test
+
+> mcpguard-admin@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: restored durable high-water mark is idle and permits new submissions
+ok 1 - restored durable high-water mark is idle and permits new submissions
+  ---
+  duration_ms: 0.514411
+  type: 'test'
+  ...
+# Subtest: ignore all state fetches started before the receipt was read
+ok 2 - ignore all state fetches started before the receipt was read
+  ---
+  duration_ms: 0.097153
+  type: 'test'
+  ...
+# Subtest: match ticket and epoch before reporting the control result
+ok 3 - match ticket and epoch before reporting the control result
+  ---
+  duration_ms: 0.092486
+  type: 'test'
+  ...
+# Subtest: legacy gateways fall back to the counter comparison and label missing epoch evidence
+ok 4 - legacy gateways fall back to the counter comparison and label missing epoch evidence
+  ---
+  duration_ms: 0.141551
+  type: 'test'
+  ...
+# Subtest: a durable publication audit does not claim application by the running gateway
+ok 5 - a durable publication audit does not claim application by the running gateway
+  ---
+  duration_ms: 0.073956
+  type: 'test'
+  ...
+# Subtest: chart uses recorded denominators and preserves zero outcomes
+ok 6 - chart uses recorded denominators and preserves zero outcomes
+  ---
+  duration_ms: 1.66099
+  type: 'test'
+  ...
+# Subtest: performance keeps the measured values on a common axis
+ok 7 - performance keeps the measured values on a common axis
+  ---
+  duration_ms: 0.190919
+  type: 'test'
+  ...
+# Subtest: keeps recorded relation types and leaves unresolved edges out of the graph
+ok 8 - keeps recorded relation types and leaves unresolved edges out of the graph
+  ---
+  duration_ms: 2.72413
+  type: 'test'
+  ...
+# Subtest: bounds the rendered graph without silently dropping the omission counts
+ok 9 - bounds the rendered graph without silently dropping the omission counts
+  ---
+  duration_ms: 2.064359
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 148.487931
+npm --prefix web-admin run build
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 583 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html         0.38 kB │ gzip:   0.27 kB
+dist/assets/main.css    4.05 kB │ gzip:   1.50 kB
+dist/assets/main.js   670.31 kB │ gzip: 222.54 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.87s
+9fd4c163a49e9e6496d108cac9f3e0f6d9a45eddf9ccfc02350c74b4c82447b6  web-admin/package-lock.json
+2026-12-14T18:30:55+08:00
+exit 0

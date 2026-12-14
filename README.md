@@ -1,5 +1,7 @@
 # MCPGuard
 
+**课程展示**　[启动与答辩脚本](docs/course-demo.md) · [网络与线程速查](docs/course-network.md) · [本轮验证记录](results/course-20261214/README.md)
+
 **2.4 本地交付** · [快速复核](START_HERE.md) · [发布说明与已知问题](docs/release-2.4.md) · [协议矩阵](docs/protocol.md) · [研究结果](docs/l10-research-findings.md) · [数据索引](docs/r10-data-index.md)
 
 本次增加可选的自适应目录分支准入、关键跨度生成计量和 OTLP 正文限额。默认仍使用 FIFO 与同步导出。数据库升级前请阅读[版本 4 遥测库迁移说明](docs/r2-accounting.md)。本次发布按用户要求使用短窗验收，未取得新版本四小时耐久结论。
@@ -42,9 +44,23 @@ cmake --install "$BUILD_DIR"
 
 安装的入口为 `$HOME/.local/mcpguard/bin/mcpguard`。仅部署数据面及基础管理时可使用 `cmake --install "$BUILD_DIR" --component Runtime`。启用管理实验另需安装 `Experiments` 组件。发行打包可用 `DESTDIR` 暂存文件，运行前部署到配置时指定的前缀。管理实验继续要求非 root 账号及独立私有结果目录。
 
-## 2.0 本机课程演示
+## 课程答辩与网页演示
 
-在 WSL2 运行 `make demo-v2 BUILD_DIR="$HOME/.cache/mcpguard/build"`。已有前端构建直接复用。首次构建前端需要在 `web-admin` 安装锁定依赖 `npm ci --legacy-peer-deps`。启动命令会运行 C 网关、独立 MCP 上游和一次确定性 Agent 诊断，并在终端输出管理地址、两种本机令牌和独立的证据目录。管理端可以启动真实的工作流实验并读取 Trace。运行和停止预置故障、工具指纹漂移及审批的演示顺序见 [2.0 课程交付](docs/v2-delivery.md)。
+从[六分钟答辩脚本](docs/course-demo.md)开始。[前端环境](docs/course-environment.md)和[网络、线程与 Agent 接入](docs/course-network.md)可用于准备提问。[本轮验证](results/course-20261214/README.md)记录两次浏览器操作，独立于历史 2.4 发布。
+
+在 WSL2 的 Ubuntu 24.04 仓库根目录使用普通用户。首次执行 `bash deploy/install-deps.sh`，另行准备 Linux Node.js 22.21.1 与 npm 10.9.4。本机 Node 位于 `$HOME/node22/bin`。
+
+~~~bash
+export PATH="$HOME/node22/bin:$PATH"
+export BUILD_DIR="$HOME/.cache/mcpguard/course-build"
+make web-check
+npm --prefix web-admin ci
+npm --prefix web-admin test
+npm --prefix web-admin run build
+make demo-v2
+~~~
+
+再次演示时设置上述环境变量并运行 `make demo-v2` 即可。启动器重新构建页面，输出新的 Console 地址和两种管理凭据。投影时隐藏终端。用 Administrator 连接后进入「场景演示」，按页面次序操作。使用 Reader 可以回看证据。结束时按 Ctrl+C，等服务退出再开始下一轮。只做独立预检用 `make demo-v2-check`。
 
 ## 文档
 

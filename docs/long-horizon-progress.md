@@ -277,3 +277,13 @@ R1 在原资格网关和独立本机测试进程中实测，Release、ASan/UBSan
 使用 `python3 -B -m tools.r10_archive` 的 raw、build、sums、source 和 bundle 子命令整理分层归档。当前无活动进程，不重启长窗。下一步仅作解压后的离线复核。旧版本、外部历史数据和远端标签保持原样。
 
 独立解压检查发现首次打包将 Web 步骤和测试日志留在源码层，单独读取二进制层时缺步骤文件。保留最初试包，修订 tools/r10_archive.py 在二进制层同时收齐步骤和日志。最终解压校验使用 docs/r10-unpack.md 所列命令，外部回执位于组合 ZIP 同目录的 MCPGuard-2.4-verification.txt。
+
+## 2026-12-14 课程设计收尾 · VERIFIED
+
+以 cb63c3e 为起点，工作分支 course/console-demo-20261214。[操作与答辩](course-demo.md) · [证据与已知限制](../results/course-20261214/README.md)。最近代码提交 f9a21e6。本次交付独立于历史研究包。
+
+- 5e81433 修正 L3 的完整同次轮询条件并固定历史源码版本，3 个定向单测、两份原二进制的真实重放与历史摘要反例通过。补充 Node/npm 前置检查并修正 R8 指定工具及顺序的表述。
+- c84370d 在受控实验队列中增加显式开启的固定探测，沿用管理鉴权、指纹审批与控制线程。5 项 CTest、实际管理资源和独立失败、取消、超时回收检查通过。
+- f9a21e6 在 React 控制台显示六阶段演示。WSL 执行 npm --prefix web-admin ci、test、run build 和 make demo-v2-check。最终前端 19/19。Chrome 两轮真实会话分别为 run-fwafvws3、run-2mmyklec，均核验 200 → 403 → 200 → 503 → 200、九项控制提交、角色权限及断线恢复。最后一次重建与浏览器返回三项静态资源摘要一致。首次环境和集成问题及修复见本次记录。
+
+演示进程均已退出。再次使用请从普通用户 WSL 终端按指南运行 make demo-v2。历史长窗保持停止，未运行模型或新增长期实验。

@@ -1,0 +1,23 @@
+{
+  "commit": "cb63c3ef919958a5c23c7a41351daf8365346221",
+  "commands": [
+    {
+      "source_choice": "git",
+      "exit": 0,
+      "observation": "receipt matches archived checks.json"
+    },
+    {
+      "source_choice": "archive",
+      "exit": 0,
+      "observation": "receipt matches archived checks.json"
+    },
+    {
+      "source_choice": "wrong_version",
+      "exit": 1,
+      "observation": "ValueError: R10 replay script mismatch. Use --source-root with the 2.4 source ZIP."
+    }
+  ],
+  "old_sha256": "74bae75f3993d9133a0be652a976a94888a481227c7171390bd156cecedb8849",
+  "new_sha256": "c9ff8411ba41e49365237472167183af13c37d3ec475e6d58ec67b94a1f042c8",
+  "checker_sha256": "dd190a41026bdda18ae3d7518809cf5d4ea58d58c1f42562356aad530c0c07e9"
+}
