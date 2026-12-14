@@ -265,16 +265,8 @@ static bool load_sections(sqlite3_stmt *lookup, const char *digest, struct pin_s
     return ok;
 }
 
-static void add_section_diff(json_object *row, sqlite3_stmt *lookup, sqlite3_stmt *entry)
+static void compare_sections(json_object *row, sqlite3_stmt *lookup, const char *old, const char *next)
 {
-    const char *old = (const char *)sqlite3_column_text(entry, 3);
-    const char *next = (const char *)sqlite3_column_text(entry, 5);
-    if (!old) {
-        old = (const char *)sqlite3_column_text(entry, 2);
-    }
-    if (!next) {
-        next = (const char *)sqlite3_column_text(entry, 4);
-    }
     struct pin_sections before, after;
     if (!load_sections(lookup, old, &before) || !load_sections(lookup, next, &after)) {
         json_object_object_add(row, "changed_sections", NULL);
@@ -327,7 +319,10 @@ json_object *security_pin_history(const char *database, const char *tool, unsign
                 const char *text = (const char *)sqlite3_column_text(stmt, i + 1);
                 json_object_object_add(row, fields[i], text ? json_object_new_string(text) : NULL);
             }
-            add_section_diff(row, lookup, stmt);
+            const char *old = (const char *)sqlite3_column_text(stmt, 3);
+            const char *next = (const char *)sqlite3_column_text(stmt, 5);
+            compare_sections(row, lookup, old ? old : (const char *)sqlite3_column_text(stmt, 2),
+                             next ? next : (const char *)sqlite3_column_text(stmt, 4));
             if (json_object_array_add(history, row) != 0) {
                 json_object_put(row);
                 status = SQLITE_NOMEM;
@@ -354,6 +349,8 @@ json_object *baseline_registered_pins(const char *filename, const struct route_c
     }
     sqlite3_stmt *stmt = NULL;
     json_object *rows = json_object_new_array();
+    sqlite3_stmt *lookup = NULL;
+    sqlite3_prepare_v2(db, "SELECT sections FROM tool_pin_sections_v1 WHERE digest=?1", -1, &lookup, NULL);
     bool ok = rows && sqlite3_prepare_v2(db, "SELECT approved,pending FROM tool_pins_v1 WHERE tool=?1 AND port=0",
                                          -1, &stmt, NULL) == SQLITE_OK;
     for (size_t i = 0; ok && i < MCP_UPSTREAMS_MAX; i++) {
@@ -378,6 +375,9 @@ json_object *baseline_registered_pins(const char *filename, const struct route_c
                 const char *pending = (const char *)sqlite3_column_text(stmt, 1);
                 json_object_object_add(item, "approved", approved ? json_object_new_string(approved) : NULL);
                 json_object_object_add(item, "pending", pending ? json_object_new_string(pending) : NULL);
+                if (approved && pending) {
+                    compare_sections(item, lookup, approved, pending);
+                }
                 if (json_object_array_add(rows, item) != 0) {
                     json_object_put(item);
                     ok = false;
@@ -388,6 +388,7 @@ json_object *baseline_registered_pins(const char *filename, const struct route_c
             sqlite3_reset(stmt);
         }
     }
+    sqlite3_finalize(lookup);
     sqlite3_finalize(stmt);
     sqlite3_close(db);
     if (!ok) {

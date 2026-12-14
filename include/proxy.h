@@ -54,6 +54,7 @@ struct proxy {
     bool mrtr_can_input;
     const char *param_header_tool;
     struct telemetry *telemetry;
+    struct live_calls *live;
     struct net_stats stats;
     struct catalog_cache catalog[MCP_UPSTREAMS_MAX];
     struct revocations revoked;

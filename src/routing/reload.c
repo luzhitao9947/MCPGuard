@@ -2,6 +2,7 @@
 #include "route_reload.h"
 #include "admin_experiments.h"
 #include "admin_web.h"
+#include "live_calls.h"
 #include "baseline.h"
 #include "control_audit.h"
 #include "security.h"
@@ -901,6 +902,10 @@ static void serve_admin(struct evhttp_request *request, void *context)
         evhttp_send_reply(request, matches ? 204 : 409, NULL, NULL);
         return;
     }
+    if (proxy->live && (!strcmp(uri, "/calls") || !strncmp(uri, "/calls?", 7))) {
+        live_reply(request, proxy->live, control->control_epoch);
+        return;
+    }
     if (control->experiments && (!strcmp(uri, "/experiments") || !strncmp(uri, "/experiments/", 13))) {
         serve_experiments(control, request, administrator);
         return;
@@ -991,6 +996,8 @@ static void serve_admin(struct evhttp_request *request, void *context)
         const struct route_config *config = control->proxy->routing;
         json_object_object_add(body, "role", json_object_new_string(administrator ? "administrator" : "reader"));
         json_object_object_add(body, "evidence_available", json_object_new_boolean(control->evidence != NULL));
+        json_object_object_add(body, "live_calls", json_object_new_boolean(proxy->live != NULL));
+        json_object_object_add(body, "experiments_available", json_object_new_boolean(control->experiments != NULL));
         if (control->proxy->instance_id) {
             json_object_object_add(body, "instance_id", json_object_new_string(control->proxy->instance_id));
         }
@@ -1034,6 +1041,12 @@ static void serve_admin(struct evhttp_request *request, void *context)
 bool route_admin_listen(struct route_reload *control, unsigned port, const char *token,
                         const char *read_token, const char *web_root, const char *evidence_root)
 {
+    const char *live = getenv("MCPGUARD_LIVE_CALLS");
+    if (live && !strcmp(live, "on") &&
+        (!control->proxy->telemetry || !(control->proxy->live = live_calls_open()))) {
+        fputs("Live observations require a configured trace log or OTLP sink\n", stderr);
+        return false;
+    }
     if (web_root && !(control->web = admin_web_load(web_root))) {
         return false;
     }

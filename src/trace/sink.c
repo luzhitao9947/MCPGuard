@@ -1103,6 +1103,7 @@ void telemetry_record(struct telemetry *sink, json_object *a, const struct trace
         size_t end = (sink->first + sink->count) % QUEUE_SIZE;
         sink->queue[end] = (struct record){*trace, a, name, kind, failed, duration_ns, ordinal, terminal, critical,
                                            managed ? trace_now().mono_ns : 0};
+        sink->queue[end].trace.live = NULL;  /* Never hand reactor-owned observations to the sink. */
         sink->count++;
         if (managed) {
             atomic_fetch_add_explicit(&sink->spool_accepted, 1, memory_order_relaxed);

@@ -5,6 +5,7 @@
 #include "mrtr.h"
 #include "param_headers.h"
 #include "proxy.h"
+#include "live_calls.h"
 #include "request_lifecycle.h"
 #include "operation_ledger.h"
 #include "security.h"
@@ -326,6 +327,7 @@ static void release_request(struct proxy_request *request)
 static void trace_policy(struct proxy *proxy, const struct trace *parent, struct trace_clock start,
                          const char *reason, const char *upstream)
 {
+    live_policy(parent, reason);
     if (reason) {
         proxy->stats.security_denied++;
     } else {
@@ -337,6 +339,14 @@ static void trace_policy(struct proxy *proxy, const struct trace *parent, struct
             .decision = reason ? "DENY" : "ALLOW", .reason = reason, .upstream = upstream,
             .failed = reason != NULL});
     }
+}
+
+/* Only annotate rejections created here. Upstream error fields are untrusted
+ * and must not be interpreted as gateway decisions, even if their text matches. */
+static json_object *local_rejection(const struct proxy_request *request, const char *reason)
+{
+    live_policy(&request->trace, reason);
+    return security_error(request->id, reason);
 }
 
 static void note_response(struct proxy_request *request, int status, size_t bytes, json_object *message)
@@ -352,6 +362,7 @@ static void note_response(struct proxy_request *request, int status, size_t byte
     request->response.http_status = status;
     request->response.bytes += bytes;
     request->response.rpc_code = trace_error_code(message);
+    live_response(&request->trace, message);
     json_object *result = mcp_field(message, "result", json_type_object);
     request->response.failed |= status >= 400 || request->response.rpc_code != 0 ||
         json_object_get_boolean(mcp_field(result, "isError", json_type_boolean));
@@ -453,6 +464,7 @@ static void finish_request_trace(struct proxy_request *request, bool interrupted
         struct trace response = trace_child(&request->trace, request->response_start);
         trace_finish(&response, "mcp.gateway.respond", 1, details);
     }
+    live_finish(&request->trace, &details);
     trace_finish(&request->trace, "mcp.gateway.receive", 2, details);
 }
 
@@ -1583,12 +1595,12 @@ static void submit_branch(struct branch *branch, const char *method, const char 
         if (blocked) {
             request->state = DRAINING;
             audit_block(request->selected_tool->public_name, blocked);
-            send_traced_json(request, 503, security_error(request->id, blocked));
+            send_traced_json(request, 503, local_rejection(request, blocked));
             return;
         }
         if (request->mrtr_round && (now >= request->mrtr_expires || request->snapshot != proxy->snapshot ||
             revocation_contains(&proxy->revoked, request->selected_tool->public_name))) {
-            handlers.done(branch, 403, security_error(request->id, "mrtr_state_unavailable"), false);
+            handlers.done(branch, 403, local_rejection(request, "mrtr_state_unavailable"), false);
             return;
         }
         handlers.allow_state_continuation = request->mrtr_rule != NULL;
@@ -1603,7 +1615,7 @@ static void submit_branch(struct branch *branch, const char *method, const char 
     if (handlers.allow_state_continuation) {
         request->mrtr_ticket = mrtr_reserve(proxy->mrtr, request->mrtr_rule, now, request->mrtr_actor);
         if (!request->mrtr_ticket) {
-            handlers.done(branch, 403, security_error(request->id, "mrtr_state_unavailable"), false);
+            handlers.done(branch, 403, local_rejection(request, "mrtr_state_unavailable"), false);
             return;
         }
     }
@@ -1735,7 +1747,7 @@ static void operation_recorded(void *context, const char *const *reasons)
     int status = !strcmp(reasons[0], "operation_already_recorded") || !strcmp(reasons[0], "operation_scope_conflict") ?
         409 : 503;
     request->state = DRAINING;
-    send_traced_json(request, status, security_error(request->id, reasons[0]));
+    send_traced_json(request, status, local_rejection(request, reasons[0]));
 }
 
 static void finish_call_check(struct branch *branch, const char *reason)
@@ -1785,12 +1797,12 @@ static void finish_call_check(struct branch *branch, const char *reason)
             send_traced_json(request, 400, mcp_error(request->id, -32602, "A valid operation ID is required", NULL));
         } else if (request->mrtr_rule || mirror_parameters(branch, selected->public_name)) {
             request->state = DRAINING;
-            send_traced_json(request, 403, security_error(request->id, "operation_combination_unsupported"));
+            send_traced_json(request, 403, local_rejection(request, "operation_combination_unsupported"));
         } else if (!prepare_operation(branch, args, id) ||
             !(branch->approval = approval_submit_operation(request->proxy->approvals, &request->operation,
                                                             operation_recorded, branch))) {
             request->state = DRAINING;
-            send_traced_json(request, 503, security_error(request->id, "operation_ledger_unavailable"));
+            send_traced_json(request, 503, local_rejection(request, "operation_ledger_unavailable"));
         }
         return;
     }
@@ -1944,7 +1956,7 @@ void proxy_revoke(struct proxy *proxy, const struct revocations *revoked)
             } else {
                 stop_work(request);
                 request->state = DRAINING;
-                send_traced_json(request, 403, security_error(request->id, "tool_revoked"));
+                send_traced_json(request, 403, local_rejection(request, "tool_revoked"));
             }
         }
         request = next;

@@ -16,6 +16,7 @@ struct trace_clock {
 
 struct trace {
     struct telemetry *sink;
+    struct live_call *live;
     const struct security_principal *principal;
     struct trace_clock start;
     uint64_t group_id;

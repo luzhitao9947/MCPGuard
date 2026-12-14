@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "legacy.h"
 #include "upstream.h"
+#include "live_calls.h"
 #include "upstream_dns.h"
 #include "param_headers.h"
 #include "security.h"
@@ -185,6 +186,7 @@ static void finish_upstream_trace(struct upstream_task *task, bool failed, json_
     const char *version = http_version == CURL_HTTP_VERSION_2_0 ? "2" :
         http_version == CURL_HTTP_VERSION_1_1 ? "1.1" : http_version == CURL_HTTP_VERSION_1_0 ? "1.0" :
         http_version == CURL_HTTP_VERSION_3 ? "3" : NULL;
+    live_upstream(&task->trace, task->upstream, (int)status, transport_result(task), task->submitted);
     trace_finish(&task->trace, "mcp.upstream.request", 3, (struct trace_details){
         .upstream = task->upstream, .http_status = (int)status, .rpc_code = rpc,
         .first_byte_us = first > 0 ? (uint64_t)first : 0, .upstream_timeout_ms = task->timeout_ms,
@@ -762,6 +764,7 @@ static bool schedule_legacy_delete(struct upstream_task *task)
         return false;
     }
     /* The pool owns this best-effort cleanup independently of the request. */
+    task->trace.live = NULL;
     task->handlers = (struct upstream_handlers){0};
     task->fault = (struct transport_fault){0};
     task->context = NULL;
@@ -863,6 +866,7 @@ struct upstream_task *upstream_submit(struct upstream_pool *pool, unsigned port,
     if (!address) {
         struct trace trace = trace_child(parent, trace_now());
         trace.method = !strcmp(method, "tools/list") ? "tools/list" : "tools/call";
+        live_upstream(&trace, binding->server, 0, "dns_no_current_address", false);
         trace_finish(&trace, "mcp.upstream.request", 3, (struct trace_details){
             .upstream = binding->server, .transport_result = "dns_no_current_address",
             .transport_phase = "dns_admission", .curl_code = -1, .failed = true});

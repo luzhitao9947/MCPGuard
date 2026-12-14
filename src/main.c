@@ -1,6 +1,7 @@
 #include "fault.h"
 #include "catalog_cursor.h"
 #include "legacy.h"
+#include "live_calls.h"
 #include "approval_worker.h"
 #include "http_input.h"
 #include "proxy.h"
@@ -137,6 +138,7 @@ static void serve_request(struct evhttp_request *http, struct proxy *proxy, stru
     const struct principal_store *principals = proxy->snapshot ? proxy->snapshot->principals : NULL;
     bool authorized = security_authenticate(proxy->security, principals, authorization, legacy, &trace->principal);
     if (!authorized) {
+        live_invalid_token(trace);
         fputs("security=DENY reason=invalid_token\n", stderr);
         struct trace auth = trace_child(trace, trace->start);
         trace_finish(&auth, "mcp.security.inspect", 1, (struct trace_details){
@@ -199,7 +201,8 @@ static void serve_request(struct evhttp_request *http, struct proxy *proxy, stru
         .allow_input_responses = !legacy && proxy->mrtr_can_input
     };
     const char *session = NULL;
-    if (legacy && !legacy_post(proxy, http, root, &metadata, &session)) {
+    live_identify(trace, root, authorization);
+    if (legacy && !legacy_post(proxy, http, root, &metadata, &session, &trace->local_rpc_error)) {
         json_object_put(root);
         return;
     }
@@ -217,7 +220,7 @@ static void serve_request(struct evhttp_request *http, struct proxy *proxy, stru
             break;
         }
     }
-    if (!code && rpc.name) {
+    if (rpc.name && (!code || (trace->live && rpc.method && !strcmp(rpc.method, "tools/call")))) {
         trace->tool = proxy_tool_name(proxy, rpc.name);
     }
     trace->local_rpc_error = code;
@@ -247,6 +250,7 @@ static void serve_request(struct evhttp_request *http, struct proxy *proxy, stru
     } else if (!legacy && proxy->subscriptions && !strcmp(rpc.method, "subscriptions/listen")) {
         if (trace->principal && !trace->principal->subscriptions) {
             trace->local_rpc_error = -32603;
+            live_policy(trace, "subscription_not_authorized");
             send_json(http, 403, security_error(rpc.id, "subscription_not_authorized"));
         } else {
             subscriptions_start(proxy->subscriptions, http, &rpc, authorization,
@@ -266,6 +270,7 @@ static void serve_request(struct evhttp_request *http, struct proxy *proxy, stru
             json_object *page = catalog_next_page(proxy->catalog_cursors, rpc.params, rpc.id,
                                                   trace->principal, trace_now().mono_ns);
             if (page) {
+                live_response(trace, page);
                 send_json(http, 200, page);
             } else {
                 trace->local_rpc_error = -32602;
@@ -305,12 +310,19 @@ static void serve(struct evhttp_request *http, void *context)
     memcpy(trace.fault_rule_version, proxy->routing->fault_rule_version, sizeof(trace.fault_rule_version));
     set_response_trace(http, &trace);
     bool forwarded = false;
+    const char *uri = evhttp_request_get_uri(http);
+    if (proxy->live && evhttp_request_get_command(http) == EVHTTP_REQ_POST &&
+        (!strcmp(uri, "/mcp") || (proxy->legacy && !strcmp(uri, LEGACY_PATH)))) {
+        live_begin(proxy->live, &trace, !strcmp(uri, LEGACY_PATH));
+    }
     serve_request(http, proxy, &trace, &forwarded, incoming);
     if (!forwarded) {
         int status = evhttp_request_get_response_code(http);
-        trace_finish(&trace, "mcp.gateway.receive", 2, (struct trace_details){
+        struct trace_details details = {
             .http_status = status, .rpc_code = trace.local_rpc_error,
-            .failed = status >= 400 || trace.local_rpc_error != 0});
+            .failed = status >= 400 || trace.local_rpc_error != 0};
+        live_finish(&trace, &details);
+        trace_finish(&trace, "mcp.gateway.receive", 2, details);
     }
 }
 
@@ -500,6 +512,7 @@ int main(int argc, char **argv)
     }
     route_reload_close(reload);
     proxy_shutdown(&proxy);
+    live_calls_close(proxy.live);
     approval_worker_close(proxy.approvals);
     telemetry_close(proxy.telemetry);
     fault_free(proxy.faults);

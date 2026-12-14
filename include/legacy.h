@@ -21,7 +21,7 @@ struct legacy *legacy_new(unsigned ttl_seconds);
 void legacy_free(struct legacy *adapter);
 void legacy_http(struct proxy *proxy, struct evhttp_request *http);
 bool legacy_post(struct proxy *proxy, struct evhttp_request *http, json_object *root,
-                 struct mcp_headers *normalized, const char **session_id);
+                 struct mcp_headers *normalized, const char **session_id, int64_t *rpc_error);
 void legacy_shape_response(struct evhttp_request *http, json_object *message);
 void legacy_tag_event(struct legacy *adapter, const char *session_id, struct legacy_stream *stream,
                       struct evbuffer *event);

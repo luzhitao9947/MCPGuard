@@ -34,6 +34,7 @@ endif()
 target_link_libraries(mcp_security PUBLIC mcp_protocol PRIVATE PkgConfig::PCRE2 PkgConfig::ICU PkgConfig::SQLITE)
 add_library(mcpguard_core OBJECT src/main.c src/net/http_input.c src/net/upstream.c src/net/upstream_dns.c src/net/sse.c src/net/proxy.c src/net/resilience.c src/fault/fault.c
     src/trace/context.c src/trace/sink.c src/trace/spool.c src/trace/groups.c src/net/stats.c src/mcp/legacy.c src/routing/config.c src/routing/reload.c src/routing/revocation.c src/routing/control_audit.c src/routing/admin_web.c
+    src/routing/live_calls.c
     src/security/approval_worker.c src/mcp/mrtr.c src/mcp/param_headers.c src/mcp/subscriptions.c src/mcp/catalog_cursor.c)
 target_link_libraries(mcpguard_core PUBLIC mcp_security PkgConfig::EVENT PkgConfig::CURL PkgConfig::SQLITE Threads::Threads)
 add_executable(mcpguard src/routing/admin_experiments.c)
@@ -387,6 +388,9 @@ if(BUILD_TESTING)
     add_test(NAME u8.approval COMMAND ${Python3_EXECUTABLE}
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/u8_approval.py" $<TARGET_FILE:mcpguard>)
     set_tests_properties(u8.approval PROPERTIES TIMEOUT 45 ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
+    add_test(NAME live.calls COMMAND ${Python3_EXECUTABLE} -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/live_calls.py" $<TARGET_FILE:mcpguard>)
+    set_tests_properties(live.calls PROPERTIES TIMEOUT 65 ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
     add_test(NAME u8.experiments COMMAND ${Python3_EXECUTABLE}
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/u8_experiments.py" $<TARGET_FILE:mcpguard>)
     set_tests_properties(u8.experiments PROPERTIES TIMEOUT 85 ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")

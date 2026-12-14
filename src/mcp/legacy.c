@@ -129,7 +129,15 @@ static json_object *valid_id(json_object *root, const char *key)
     return id ? id : mcp_string(root, key, 256) ? mcp_field(root, key, json_type_string) : NULL;
 }
 
-static void initialize(struct proxy *proxy, struct evhttp_request *http, json_object *id, json_object *params)
+static void reply_error(struct evhttp_request *http, int status, json_object *id, int code,
+                        const char *message, int64_t *rpc_error)
+{
+    *rpc_error = code;
+    send_json(http, status, mcp_error(id, code, message, NULL));
+}
+
+static void initialize(struct proxy *proxy, struct evhttp_request *http, json_object *id, json_object *params,
+                       int64_t *rpc_error)
 {
     struct evkeyvalq *headers = evhttp_request_get_input_headers(http);
     json_object *client = mcp_field(params, "clientInfo", json_type_object);
@@ -137,17 +145,17 @@ static void initialize(struct proxy *proxy, struct evhttp_request *http, json_ob
     if (!id || !offered || !*offered || !mcp_field(params, "capabilities", json_type_object) ||
         !mcp_string(client, "name", 128) || !mcp_string(client, "version", 64) ||
         evhttp_find_header(headers, "Mcp-Session-Id")) {
-        send_json(http, 400, mcp_error(id, -32602, "Invalid legacy initialize", NULL));
+        reply_error(http, 400, id, -32602, "Invalid legacy initialize", rpc_error);
         return;
     }
     const char *version = evhttp_find_header(headers, "MCP-Protocol-Version");
     if (version && strcmp(version, LEGACY_VERSION)) {
-        send_json(http, 400, mcp_error(id, -32602, "Unsupported legacy protocol header", NULL));
+        reply_error(http, 400, id, -32602, "Unsupported legacy protocol header", rpc_error);
         return;
     }
     struct session *s = new_session(proxy->legacy, trace_now().mono_ns);
     if (!s) {
-        send_json(http, 503, mcp_error(id, -32603, "Legacy session unavailable", NULL));
+        reply_error(http, 503, id, -32603, "Legacy session unavailable", rpc_error);
         return;
     }
     if (evhttp_add_header(evhttp_request_get_output_headers(http), "Mcp-Session-Id", s->id) != 0) {
@@ -167,7 +175,7 @@ static void initialize(struct proxy *proxy, struct evhttp_request *http, json_ob
 }
 
 bool legacy_post(struct proxy *proxy, struct evhttp_request *http, json_object *root,
-                 struct mcp_headers *normalized, const char **session_id)
+                 struct mcp_headers *normalized, const char **session_id, int64_t *rpc_error)
 {
     const char *version = mcp_string(root, "jsonrpc", 3);
     const char *method = mcp_string(root, "method", 64);
@@ -179,11 +187,11 @@ bool legacy_post(struct proxy *proxy, struct evhttp_request *http, json_object *
         json_object_object_get_ex(root, "error", &value) ||
         (json_object_object_get_ex(root, "params", &value) && !params) ||
         (json_object_object_get_ex(root, "id", &value) && !id)) {
-        send_json(http, 400, mcp_error(id, -32600, "Invalid legacy request", NULL));
+        reply_error(http, 400, id, -32600, "Invalid legacy request", rpc_error);
         return false;
     }
     if (!strcmp(method, "initialize")) {
-        initialize(proxy, http, id, params);
+        initialize(proxy, http, id, params, rpc_error);
         return false;
     }
     struct session *s = require_session(proxy, http);
@@ -197,7 +205,7 @@ bool legacy_post(struct proxy *proxy, struct evhttp_request *http, json_object *
         return false;
     }
     if (!s->ready) {
-        send_json(http, 400, mcp_error(id, -32600, "Legacy session is not initialized", NULL));
+        reply_error(http, 400, id, -32600, "Legacy session is not initialized", rpc_error);
         return false;
     }
     if (!id && !strcmp(method, "notifications/cancelled")) {
@@ -215,11 +223,11 @@ bool legacy_post(struct proxy *proxy, struct evhttp_request *http, json_object *
         return false;
     }
     if (strcmp(method, "tools/list") && strcmp(method, "tools/call") && strcmp(method, "ping")) {
-        send_json(http, 200, mcp_error(id, -32601, "Unsupported legacy method", NULL));
+        reply_error(http, 200, id, -32601, "Unsupported legacy method", rpc_error);
         return false;
     }
     if (proxy_legacy_active(proxy, s->id, id)) {
-        send_json(http, 400, mcp_error(id, -32600, "Request ID already active in session", NULL));
+        reply_error(http, 400, id, -32600, "Request ID already active in session", rpc_error);
         return false;
     }
     if (!params) {
@@ -227,13 +235,13 @@ bool legacy_post(struct proxy *proxy, struct evhttp_request *http, json_object *
         json_object_object_add(root, "params", params);
     }
     if (json_object_object_get_ex(params, "task", &value)) {
-        send_json(http, 200, mcp_error(id, -32602, "Task augmentation is unavailable", NULL));
+        reply_error(http, 200, id, -32602, "Task augmentation is unavailable", rpc_error);
         return false;
     }
     json_object *meta = mcp_field(params, "_meta", json_type_object);
     if (!meta) {
         if (json_object_object_get_ex(params, "_meta", &value)) {
-            send_json(http, 200, mcp_error(id, -32602, "Invalid legacy metadata", NULL));
+            reply_error(http, 200, id, -32602, "Invalid legacy metadata", rpc_error);
             return false;
         }
         meta = json_object_new_object();
