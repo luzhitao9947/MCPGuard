@@ -14,3 +14,4 @@ else
     sudo apt-get update
     sudo apt-get install -y --no-install-recommends "${packages[@]}"
 fi
+printf '%s\n' '网关依赖已安装。网页演示另需 WSL 版 Node 和 npm。请执行 make web-check，首次使用再执行 npm --prefix web-admin ci。见 docs/course-environment.md。'

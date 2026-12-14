@@ -4,12 +4,35 @@ import json
 from pathlib import Path
 import re
 import argparse
+import subprocess
 
 from tools.r10_accounting_check import check
 from tools.r10_replay import CANDIDATE, read
 
 
-def evidence(d, web):
+RECHECK_COMMIT = "cb63c3ef919958a5c23c7a41351daf8365346221"
+
+
+def verify_recheck_source(recheck, source_root):
+    expected, name = (recheck / "test.sha256").read_text().strip().split("  ", 1)
+    assert name == "tests/integration/l3_spool_stages.py"
+    root = Path(__file__).resolve().parents[1]
+    if source_root is not None:
+        data = (source_root / name).read_bytes()
+    elif (root / ".git").exists():
+        # Check the exact historical blob even if the current branch has changed the test.
+        try:
+            data = subprocess.check_output(["git", "cat-file", "blob", f"{RECHECK_COMMIT}:{name}"],
+                                           cwd=root, timeout=10)
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError("Missing R10 commit. Use --source-root with the 2.4 source ZIP.") from exc
+    else:
+        data = (root / name).read_bytes()
+    if sha256(data).hexdigest() != expected:
+        raise ValueError("R10 replay script mismatch. Use --source-root with the 2.4 source ZIP.")
+
+
+def evidence(d, web, source_root=None):
     def log(name):
         return (d / (name + ".log")).read_text(encoding="utf8")
     steps = [r.split("\t") for r in (d / "steps.tsv").read_text().splitlines()]
@@ -26,17 +49,16 @@ def evidence(d, web):
     assert len(set(binaries.values())) == 3 and binaries["Release/mcpguard"] == CANDIDATE
     report = {"binaries": binaries, "tests": {}, "writer_lock": {}, "dependencies": {},
               "first_run_nonzero": initial_failures, "qualified_after_data_recheck": []}
+    recheck = d / "replay-recheck"
+    if recheck.exists():
+        verify_recheck_source(recheck, source_root)
     paths = []
     for mode in ("Release", "Debug"):
         results = log(mode + "-tests")
         passed = re.findall(r"Test\s+#\d+:\s+(\S+)\s+\.+\s+Passed", results)
         original_count = len(passed)
-        if (d / "replay-recheck").exists():
-            recheck = d / "replay-recheck"
+        if recheck.exists():
             assert (recheck / "exit.txt").read_text().strip() == "0"
-            h, name = (recheck / "test.sha256").read_text().strip().split("  ", 1)
-            assert name == "tests/integration/l3_spool_stages.py"
-            assert sha256((Path(__file__).resolve().parents[1] / name).read_bytes()).hexdigest() == h
             replay_log = (recheck / (mode + ".log")).read_text()
             assert "100% tests passed, 0 tests failed out of 1" in replay_log
             assert "l3.spool_stages" in replay_log
@@ -129,5 +151,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("gate", type=Path)
     cli.add_argument("web", type=Path)
+    cli.add_argument("--source-root", type=Path, help="original extracted MCPGuard 2.4 source tree")
     args = cli.parse_args()
-    print(json.dumps(evidence(args.gate, args.web), indent=2))
+    print(json.dumps(evidence(args.gate, args.web, args.source_root), indent=2))

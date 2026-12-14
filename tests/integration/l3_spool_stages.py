@@ -33,14 +33,30 @@ def stages(snapshot):
     return {key[len(PREFIX):]: value for key, value in snapshot.items() if key.startswith(PREFIX)}
 
 
-def replay_snapshot(port):
-    # partial_batches is published before the stage counters. Wait for both parts
-    # of the first receipt, then check exact membership against the SQLite rows.
-    snapshot = metrics(port)
-    if (snapshot[PREFIX + "partial_batches_total"] == 1
-            and snapshot[PREFIX + "replayed_bytes_total"] > 0
-            and snapshot[PREFIX + "partial_confirmed_spans_total"] > 0):
-        return snapshot
+def replay_snapshot(port, expected_bytes, seconds=4):
+    # The worker publishes these counters individually. Require all of the
+    # replay and receipt invariants in one poll, never a union of several polls.
+    expected = {PREFIX + key: value for key, value in {
+        "partial_batches_total": 1, "partial_confirmed_spans_total": 11,
+        "replayed_groups_total": 3, "replayed_spans_total": 12,
+        "claimed_groups_total": 3, "claimed_spans_total": 12,
+        "replayed_bytes_total": expected_bytes, "claimed_bytes_total": expected_bytes,
+        "generated_spans_total": 0,
+    }.items()}
+    expected["mcpguard_telemetry_export_spans_delivered_total"] = 11
+    last = {}
+
+    def ready():
+        nonlocal last
+        snapshot = metrics(port)
+        last = {key: snapshot.get(key) for key in expected}
+        if last == expected:
+            return snapshot
+
+    try:
+        return wait(ready, seconds=seconds)
+    except AssertionError as exc:
+        raise AssertionError(f"Replay poll failed ({exc}), expected {expected}, last poll {last}") from exc
 
 
 def run(binary, root, output):
@@ -86,10 +102,13 @@ def run(binary, root, output):
 
         receiver.mode = "partial"
         with gateway_process(str(binary), docs, env=env) as port:
-            resumed = wait(lambda: replay_snapshot(port))
+            expected_bytes = sum(row[2] for row in first_rows if row[0] == 0)
+            assert expected_bytes > 0
+            resumed = replay_snapshot(port, expected_bytes)
             assert resumed[PREFIX + "replayed_groups_total"] == 3
             assert resumed[PREFIX + "replayed_spans_total"] == 12
-            assert resumed[PREFIX + "claimed_bytes_total"] == sum(row[2] for row in first_rows if row[0] == 0)
+            assert resumed[PREFIX + "partial_confirmed_spans_total"] == 11
+            assert resumed[PREFIX + "claimed_bytes_total"] == expected_bytes
             assert resumed[PREFIX + "replayed_bytes_total"] == resumed[PREFIX + "claimed_bytes_total"]
             assert resumed[PREFIX + "generated_spans_total"] == 0
             assert resumed["mcpguard_telemetry_export_spans_delivered_total"] == 11

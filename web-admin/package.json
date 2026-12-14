@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prebuild": "node check-env.mjs --build",
     "build": "tsc --noEmit && vite build",
+    "pretest": "node check-env.mjs",
     "test": "node --test"
   },
   "dependencies": {

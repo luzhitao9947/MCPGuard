@@ -23,3 +23,14 @@ python3 -B -m tools.r10_check ../binaries/qualification ../binaries/web-admin
 ~~~
 
 仅有源码包时可运行 `python3 -B -m tools.r10_replay`。它核对逐表结果与短窗收据。有原始包时加 `--raw`，程序会进一步逐请求核对派发、回执、故障恢复和客户端取消。两条路径均不重新投放流量、不调用模型。用户已取消耐久测试，四小时窗口仅核验停止前最后一个完整检查点内的 3,120 个请求。没有四小时终态。
+
+## 在后续课程演示分支复核历史门禁
+
+R10 的 `replay-recheck/test.sha256` 指向提交 `cb63c3ef919958a5c23c7a41351daf8365346221` 保存的 L3 脚本。本分支改进了等待条件。当前版 `tools.r10_check` 在 Git 工作区按该提交读取原始文件，并按冻结清单验摘要。若浅克隆缺少该对象，或在 Git 之外运行，可显式指定上面解压出的 2.4 源码根目录。在当前分支仓库根目录执行以下命令，`bundle` 为三个子包分别解压后的父目录。
+
+~~~sh
+python3 -B -m tools.r10_check "$bundle/binaries/qualification" "$bundle/binaries/web-admin" \
+    --source-root "$bundle/source"
+~~~
+
+显式传入其他版本脚本时，校验会拒绝摘要不匹配的输入。课程演示分支的新增验证与历史门禁分列在[本次记录](../results/course-20261214/l3/README.md)中。
