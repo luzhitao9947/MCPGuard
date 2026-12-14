@@ -1,0 +1,144 @@
+--- tests/integration/l4_revocation_gaps.py
++++ capture-only.py
+@@ -169,50 +169,19 @@
+                 terminal = metrics(port)
+                 write(out / "terminal.json", terminal)
+                 write(out / "receipts.json", receiver.posts)
+-
+-
+-def reconcile(out, plan, ids):
+-    events = json.loads((out / "events.json").read_text())
+-    terminal = json.loads((out / "terminal.json").read_text())
+-    posts = json.loads((out / "receipts.json").read_text())
+-    enrollment = events["enrollment"]
+-    before, rotated, final = (events[key] for key in ("before", "rotated", "revoked"))
+-    assert before["authorization_generation"] != rotated["authorization_generation"] == final["authorization_generation"]
+-    assert before["revocation_generation"] == rotated["revocation_generation"] != final["revocation_generation"]
+-    assert rotated["result"] == final["result"] == "published"
+-    assert before["revoked_tools"] == rotated["revoked_tools"] == 0 and final["revoked_tools"] == 1
+-    ports = {up["id"]: up["port"] for up in before["upstreams"]}
+-    svc, aux = ports["svc"], ports["aux"]
+-    assert enrollment not in plan and [frame["trace"] for frame in events["calls"]] == ids
+-    for frame in events["calls"]:
+-        case = plan[frame["trace"]][0]
+-        assert frame["tool"] == ("aux__search" if case == "other_tool" else "svc__search")
+-        if case == "inflight_rotation":
+-            assert frame["started_ns"] < events["reload_ns"] <= frame["finished_ns"]
+-            assert frame["status"] == 403 and frame["reason"] == "principal_authorization_revoked"
+-        elif case == "tool_revocation":
+-            assert frame["started_ns"] >= events["revoke_ns"]
+-            assert frame["status"] == 403 and frame["reason"] == "tool_revoked"
+-        elif case == "expired_credential":
+-            assert frame["status"] == 401
+-        else:
+-            assert frame["status"] == 200 and frame["hit"] == "DOC-001"
+-    assert Counter((peer["trace"], peer["port"]) for peer in events["peer"]) == Counter(
++    assert Counter((peer["trace"], peer["port"]) for peer in Peer.calls) == Counter(
+         (trace, aux if case == "other_tool" else svc) for trace, (case, _) in plan.items()
+         if case in ("replacement_credential", "other_tool", "inflight_rotation"))
+-    assert Counter((p["trace"], p["status"]) for p in posts) == Counter(
++    assert Counter((p["trace"], p["status"]) for p in receiver.posts) == Counter(
+         [(enrollment, 200)] + [(trace, status) for trace, (_, status) in plan.items()])
+-    assert all({span["traceId"] for span in p["spans"]} == {p["trace"]} for p in posts)
+-    posted = [(span["traceId"], span["spanId"]) for p in posts for span in p["spans"]]
++    posted = [(span["traceId"], span["spanId"]) for p in receiver.posts for span in p["spans"]]
+     audit = [(row["trace_id"], row["span_id"]) for row in read_rows([out / "audit.jsonl"])]
+     assert len(set(posted)) == len(posted) and sorted(posted) == sorted(audit)
+-    assert not any(terminal[key] for key in ZERO_AT_DRAIN)
+-    assert terminal["mcpguard_telemetry_spool_unknown_batches_total"] == sum(p["status"] == 503 for p in posts)
+-    refused = sum(len(p["spans"]) for p in posts if p["status"] == 503)
++    refused = sum(len(p["spans"]) for p in receiver.posts if p["status"] == 503)
+     assert refused == terminal["mcpguard_telemetry_failed_batch_spans_total"]
+     assert len(posted) - refused == terminal["mcpguard_telemetry_export_spans_delivered_total"]
+-    assert sum(p["bytes"] for p in posts) == terminal["mcpguard_telemetry_spool_export_body_bytes_total"]
+-    return [p for p in posts if p["trace"] != enrollment]
++    assert sum(p["bytes"] for p in receiver.posts) == terminal["mcpguard_telemetry_spool_export_body_bytes_total"]
++    return [p for p in receiver.posts if p["trace"] != enrollment]
+ 
+ 
+ def classify(isolated, out, posts, random):
+@@ -226,7 +195,7 @@
+                 continue
+             row = {key: span[key] for key in ("traceId", "spanId", "parentSpanId", "name") if key in span}
+             row["status"] = {"code": span["status"]["code"]}
+-            row["attributes"] = [attr for attr in span.get("attributes", []) if attr["key"] in FIELDS and
++            row["attributes"] = [attr for attr in span["attributes"] if attr["key"] in FIELDS and
+                 (attr["key"] != "mcp.security.reason" or attr["value"].get("stringValue") == "invalid_token")]
+             rows.append(row)
+         groups.append({"accepted": True, "spans": rows})
+@@ -241,7 +210,7 @@
+     result = subprocess.check_output([sys.executable, "-B", "-m", "tools.o7_spool", path.name],
+                                      cwd=isolated, env={}, text=True, timeout=10)
+     elapsed = monotonic_ns() - start
+-    shutil.move(path, out / "blind.json")
++    path.rename(out / "blind.json")
+     predictions = json.loads(result)
+     write(out / "predictions.json", predictions)
+     return predictions, elapsed
+@@ -254,7 +223,7 @@
+             "false_healthy": sum(p["status"] == "HEALTHY" and bool(truth[p["trace_id"]]) for p in predictions)}
+ 
+ 
+-def run(binary, design_dir, out, native, collected=None):
++def run(binary, design_dir, out, native):
+     spec = design_dir / "preregistered.json"
+     design = json.loads(spec.read_text(encoding="utf-8"))
+     commit = json.loads((design_dir / "commitment.json").read_text(encoding="utf-8-sig"))
+@@ -267,33 +236,17 @@
+         assert digest(path) == commit[key + "_sha256"]
+         shutil.copyfile(path, isolated / "tools" / path.name)
+     random = Random(design["seed"])
+-    pairs = [(case, status) for case in design["cases"] for status in (200, 503)]
+-    blocks = [[pair for pair in pairs if pair[0] in names] for names in
++    plan = {uuid4().hex: (case, status) for case in design["cases"] for status in (200, 503)}
++    truth = {trace: design["cases"][case] for trace, (case, _) in plan.items()}
++    blocks = [[trace for trace, (case, _) in plan.items() if case in names] for names in
+               (("inflight_rotation",), ("expired_credential", "replacement_credential"), ("tool_revocation", "other_tool"))]
+     for block in blocks:
+         random.shuffle(block)
+-    order = [pair for block in blocks for pair in block]
+-    if collected:
+-        # Recover the original opaque IDs by submission order alone. Never use diagnoses to infer assignments.
+-        events = json.loads((collected / design["arms"][0] / "events.json").read_text())
+-        ids = [row["trace"] for row in events["calls"]]
+-    else:
+-        ids = [uuid4().hex for _ in order]
+-    plan = dict(zip(ids, order, strict=True))
+-    assert len(plan) == len(pairs)
+-    traces = {pair: trace for trace, pair in plan.items()}
+-    blocks = [[traces[pair] for pair in block] for block in blocks]
+-    truth = {trace: design["cases"][case] for trace, (case, _) in plan.items()}
+     report = {}
+     for profile in design["arms"]:
+         (out / profile).mkdir()
+         (native / profile).mkdir()
+-        if collected:
+-            for file in ("audit.jsonl", "terminal.json", "events.json", "receipts.json"):
+-                shutil.copyfile(collected / profile / file, out / profile / file)
+-        else:
+-            collect(binary, native / profile, out / profile, design, profile, plan, blocks)
+-        posts = reconcile(out / profile, plan, ids)
++        posts = collect(binary, native / profile, out / profile, design, profile, plan, blocks)
+         predictions, elapsed = classify(isolated, out / profile, posts, random)
+         assert {p["trace_id"] for p in predictions} <= {p["trace"] for p in posts if p["status"] == 200}
+         report[profile] = {"all": evaluate(predictions, truth), "cli_ns": elapsed,
+@@ -306,7 +259,7 @@
+             report[profile][str(status)] = stats
+     write(out / "truth.json", {"plan": plan, "blocks": blocks, "labels": truth})
+     write(out / "report.json", report)
+-    write(out / "manifest.json", {**commit, "runner_sha256": digest(Path(__file__)), "offline": bool(collected),
++    write(out / "manifest.json", {**commit, "runner_sha256": digest(Path(__file__)),
+           "sha256": {str(item.relative_to(out)): digest(item) for item in out.rglob("*") if item.is_file()}})
+     print(json.dumps(report))
+ 
+@@ -316,9 +269,7 @@
+     parser.add_argument("gateway", type=Path)
+     parser.add_argument("design", type=Path)
+     parser.add_argument("output", type=Path)
+-    parser.add_argument("--collected", type=Path, help="Only score the two previously collected arms")
+     args = parser.parse_args()
+     args.output.mkdir()
+     with tempfile.TemporaryDirectory(prefix="l4-revoke-") as directory:
+-        run(args.gateway.resolve(strict=True), args.design.resolve(strict=True), args.output.resolve(),
+-            Path(directory), args.collected)
++        run(args.gateway.resolve(strict=True), args.design.resolve(strict=True), args.output.resolve(), Path(directory))

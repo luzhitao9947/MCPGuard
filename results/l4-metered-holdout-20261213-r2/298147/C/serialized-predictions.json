@@ -1,0 +1,61 @@
+[
+  {
+    "trace_id": "4aa22b649ea2402eaf52115c6516d26d",
+    "request_span": "743b0e8a3017230e",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "upstream_http",
+        "phase": "application",
+        "server": "b",
+        "supporting_span": "eec922abf2a955ec",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "b71341fcfdd143c792301618cf126309",
+    "request_span": "5f4a5f4cc5b8801d",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "response_missing",
+        "phase": "response_headers",
+        "server": "b",
+        "supporting_span": "3a69cae370764690",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "b9e8de2008324342b561869eaf66f0c1",
+    "request_span": "3af47761a71786c1",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "tls_verification_failed",
+        "phase": "tls_verification",
+        "server": "d",
+        "supporting_span": "7adbbbec7a7a1189",
+        "evidence": "observed",
+        "competing_explanation": "certificate identity, validity or trust failure is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "f0d7f7daced341cdaa0f6ea71ed44d15",
+    "request_span": "f6cb42d585fc7beb",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  }
+]

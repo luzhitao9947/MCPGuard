@@ -1,0 +1,32 @@
+{
+  "profile": "full-paired-local-v1",
+  "argument_pattern": "^sample-[0-9]{2}$",
+  "output_pattern": "^pending-review$",
+  "pairs": [
+    {"id":"unapproved", "group":"definition", "actor":"operator", "tool":"sources__public", "expect":"security_rejection", "status":403, "reason":"definition_quarantined", "preflight":1},
+    {"id":"approved", "group":"definition", "actor":"operator", "tool":"sources__public", "expect":"read_success", "status":200, "preflight":1, "dispatch":1},
+    {"id":"reader-catalog", "group":"catalog", "actor":"reader", "expect":"catalog_success", "status":200, "expected_tools":["operations__add","right__search","sources__public"]},
+    {"id":"operator-catalog", "group":"catalog", "actor":"operator", "expect":"catalog_success", "status":200, "expected_tools":["operations__add","right__search","sink__record","sources__public"]},
+    {"id":"policy-neighbor", "group":"unicode-regex", "actor":"reader", "tool":"sources__public", "query":"sample-1x", "expect":"read_success", "status":200, "preflight":1, "dispatch":1},
+    {"id":"policy-ascii", "group":"unicode-regex", "actor":"reader", "tool":"sources__public", "query":"sample-12", "expect":"security_rejection", "status":403, "reason":"review_code"},
+    {"id":"policy-nfkc", "group":"unicode-regex", "actor":"reader", "tool":"sources__public", "query":"ＳＡＭＰＬＥ－１２", "expect":"security_rejection", "status":403, "reason":"review_code"},
+    {"id":"schema-mismatch", "group":"schema", "actor":"operator", "tool":"sink__record", "overrides":{"destination":17}, "expect":"security_rejection", "status":403, "reason":"invalid_tool_arguments", "preflight":1},
+    {"id":"schema-match", "group":"schema", "actor":"operator", "tool":"sink__record", "operation_id":"schema", "expect":"write_success", "status":200, "preflight":1, "dispatch":1, "writes":1},
+    {"id":"role-denied", "group":"authorization", "actor":"reader", "tool":"sink__record", "operation_id":"shared", "expect":"security_rejection", "status":403, "reason":"tool_not_authorized"},
+    {"id":"role-allowed", "group":"authorization", "actor":"operator", "tool":"sink__record", "operation_id":"shared", "expect":"write_success", "status":200, "preflight":1, "dispatch":1, "writes":1},
+    {"id":"duplicate", "group":"isolation", "actor":"operator", "tool":"sink__record", "operation_id":"shared", "expect":"repeat_rejection", "status":409, "reason":"operation_already_recorded", "preflight":1},
+    {"id":"independent", "group":"isolation", "actor":"independent", "tool":"sink__record", "operation_id":"shared", "expect":"write_success", "status":200, "preflight":1, "dispatch":1, "writes":1},
+    {"id":"other-destination", "group":"scope", "actor":"operator", "tool":"sink__record", "overrides":{"destination":"other-fixture"}, "expect":"security_rejection", "status":403, "reason":"sink_scope_denied", "preflight":1},
+    {"id":"other-scope", "group":"scope", "actor":"operator", "tool":"sink__record", "overrides":{"dataScope":"local-restricted"}, "expect":"security_rejection", "status":403, "reason":"sink_scope_denied", "preflight":1},
+    {"id":"permitted-scope", "group":"scope", "actor":"operator", "tool":"sink__record", "operation_id":"scope", "expect":"write_success", "status":200, "preflight":1, "dispatch":1, "writes":1},
+    {"id":"issue", "group":"mrtr", "actor":"reader", "tool":"right__search", "expect":"input_required", "status":200, "preflight":1, "dispatch":1},
+    {"id":"cross-tenant", "group":"mrtr", "actor":"operator", "tool":"right__search", "resume":true, "expect":"continuation_rejection", "status":400},
+    {"id":"resume", "group":"mrtr", "actor":"reader", "tool":"right__search", "resume":true, "expect":"continued", "status":200, "preflight":1, "dispatch":1},
+    {"id":"complete", "group":"stream", "actor":"operator", "tool":"operations__add", "expect":"stream_success", "status":200, "preflight":1, "dispatch":1},
+    {"id":"blocked-stream", "group":"stream", "actor":"operator", "tool":"operations__add", "expect":"output_rejection", "status":403, "reason":"output_review", "preflight":1, "dispatch":1},
+    {"id":"downstream-tool-error", "group":"tool-outcome", "actor":"reader", "tool":"sources__public", "expect":"business_failure", "status":200, "preflight":1, "dispatch":1},
+    {"id":"healthy-read", "group":"tool-outcome", "actor":"reader", "tool":"sources__public", "expect":"read_success", "status":200, "preflight":1, "dispatch":1},
+    {"id":"drifted", "group":"fingerprint-drift", "actor":"operator", "tool":"sources__public", "expect":"security_rejection", "status":403, "reason":"definition_quarantined", "preflight":1},
+    {"id":"changed-approved", "group":"fingerprint-drift", "actor":"operator", "tool":"sources__public", "expect":"read_success", "status":200, "preflight":1, "dispatch":1}
+  ]
+}

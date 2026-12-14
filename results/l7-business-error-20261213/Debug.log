@@ -1,0 +1,7 @@
+security=QUARANTINE tool=@registry/writer__append port=0 reason=definition_changed fingerprint=036c73eff508e334609046f673890f0d62b3ebf67beaeb0df57b0eae94a64a2f
+security=DENY tool=writer__append reason=definition_quarantined
+security=ALLOW tool=writer__append reason=approved_definition
+security=ALLOW tool=writer__append reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+{"terminal_states": [4, 4], "replay_statuses": [409, 409], "actual_writes": [["after-effect", 1]], "actual_dispatches": ["after-effect", "without-effect"], "identical_negative_tool_results": true, "trace_ids": {"after-effect": "2003bcbc9ee7405b80e2bfb3232dfe4d", "repeat": "2877211437a545769e65448ed24101ff", "without-effect": "87e8ae0986dd4b32a3eeb3e92a2dae04", "after-restart": "09b3a888cec54885845537a82b625798"}}

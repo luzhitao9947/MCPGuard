@@ -1,0 +1,17 @@
+security=QUARANTINE tool=@registry/plain__search port=0 reason=definition_changed fingerprint=2f17b63c4281bb1738bdc7ef330489a47ed6d7317ce34d9c60fd70fda232c897
+security=DENY tool=plain__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/left__search port=0 reason=definition_changed fingerprint=21ed434a59f671b34e3417152ab6f688743352fd6ddca0551d34673006dfe6ad
+security=DENY tool=left__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/right__search port=0 reason=definition_changed fingerprint=307155b07b4749d2d52415bbd223829c3ecde2c662ca687167499e0ac21ff2df
+security=DENY tool=right__search reason=definition_quarantined
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=plain__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=DENY tool=left__search reason=catalog_unavailable
+upstream_tool=left__search status=502
+security=ALLOW tool=right__search reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0

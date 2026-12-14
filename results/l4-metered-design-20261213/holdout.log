@@ -1,0 +1,38 @@
+upstream_transport=SSL peer certificate or SSH remote key was not OK received=0
+upstream_tool=d__search status=502
+upstream_transport=Server returned nothing (no headers, no data) received=0
+upstream_tool=b__search status=502
+upstream_transport=SSL peer certificate or SSH remote key was not OK received=0
+upstream_tool=d__search status=502
+upstream_tool=a__search status=502
+upstream_transport=Couldn't connect to server received=0
+upstream_tool=e__search status=502
+security=DENY reason=invalid_token
+upstream_tool=a status=502
+upstream_transport=Couldn't connect to server received=0
+upstream_tool=e status=502
+upstream_transport=SSL peer certificate or SSH remote key was not OK received=0
+upstream_tool=d status=502
+upstream_transport=Couldn't connect to server received=0
+upstream_tool=e__search status=502
+upstream_tool=a status=502
+upstream_transport=Couldn't connect to server received=0
+upstream_tool=e status=502
+upstream_transport=SSL peer certificate or SSH remote key was not OK received=0
+upstream_tool=d status=502
+security=DENY reason=invalid_token
+upstream_tool=a__search status=502
+upstream_transport=Server returned nothing (no headers, no data) received=0
+upstream_tool=b__search status=502
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/l4_metered.py", line 270, in <module>
+    findings = [window(binary, output / str(seed), root / str(seed), seed, ports, ca[0], resolver, args.trial)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/l4_metered.py", line 233, in window
+    reports = {arm: measure(binary, directory / arm, root, arm, env, names, resolver, cases, truth) for arm in order}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/l4_metered.py", line 178, in measure
+    assert len(spans) == len({(s["traceId"], s["spanId"]) for s in spans}) == final["mcpguard_telemetry_export_spans_delivered_total"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,354 @@
+[
+  {
+    "trace_id": "0bba120cc7dd4251931cce97b9eefcd3",
+    "request_span": "8010d58f53da3d31",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "tls_verification_failed",
+        "phase": "tls_verification",
+        "server": "d",
+        "supporting_span": "d383fd10ad98ed70",
+        "evidence": "observed",
+        "competing_explanation": "certificate identity, validity or trust failure is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "3bb2a2db99564df38c94eea8deeefbde",
+    "request_span": "bb3887a801369823",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "authentication_denied",
+        "phase": "authorization",
+        "server": "gateway",
+        "supporting_span": "aa4726e15c7778c1",
+        "evidence": "observed",
+        "competing_explanation": null
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "4aa22b649ea2402eaf52115c6516d26d",
+    "request_span": "8bc652685335cae0",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "upstream_http",
+        "phase": "application",
+        "server": "b",
+        "supporting_span": "932a604f1f263ee5",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "4d3ee4ae6b4f46c1ad082da840d6777a",
+    "request_span": "1a573b7b250e6dc6",
+    "status": "COMPOUND",
+    "candidates": [
+      {
+        "boundary": "dns_no_current_address",
+        "phase": "dns_admission",
+        "server": "a",
+        "supporting_span": "36d6bef9952bbbb5",
+        "evidence": "observed",
+        "competing_explanation": "resolver or routing policy unavailable"
+      },
+      {
+        "boundary": "upstream_http",
+        "phase": "application",
+        "server": "b",
+        "supporting_span": "8cb87670d30468a5",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      },
+      {
+        "boundary": "tls_verification_failed",
+        "phase": "tls_verification",
+        "server": "d",
+        "supporting_span": "c4aafdacb07dcc1c",
+        "evidence": "observed",
+        "competing_explanation": "certificate identity, validity or trust failure is unresolved"
+      },
+      {
+        "boundary": "connect_failure",
+        "phase": "connect",
+        "server": "e",
+        "supporting_span": "203d837492a2be13",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "58716f07aa19453c9ad1d64b58d5ed0b",
+    "request_span": "a51b9bfccdc2319e",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "dns_no_current_address",
+        "phase": "dns_admission",
+        "server": "a",
+        "supporting_span": "835dff61edabee55",
+        "evidence": "observed",
+        "competing_explanation": "resolver or routing policy unavailable"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "59c2de1106e54db593d632086fbb8f91",
+    "request_span": "d489bf7cff4f3cbe",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "authentication_denied",
+        "phase": "authorization",
+        "server": "gateway",
+        "supporting_span": "dfbf9d77a4e3d8d5",
+        "evidence": "observed",
+        "competing_explanation": null
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "6781fc87cfa143649cc03c2fb3c7bcb7",
+    "request_span": "9bc13fee3589f98b",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "response_missing",
+        "phase": "response_headers",
+        "server": "b",
+        "supporting_span": "9f5b50dd7c363796",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "7258dbb5ba44441190bff9a0d1c6ca9d",
+    "request_span": "4224bae6223a30f1",
+    "status": "COMPOUND",
+    "candidates": [
+      {
+        "boundary": "dns_no_current_address",
+        "phase": "dns_admission",
+        "server": "a",
+        "supporting_span": "84f93526b1101bcb",
+        "evidence": "observed",
+        "competing_explanation": "resolver or routing policy unavailable"
+      },
+      {
+        "boundary": "upstream_http",
+        "phase": "application",
+        "server": "b",
+        "supporting_span": "733e419a726899d4",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      },
+      {
+        "boundary": "tls_verification_failed",
+        "phase": "tls_verification",
+        "server": "d",
+        "supporting_span": "fcd925ca259a896b",
+        "evidence": "observed",
+        "competing_explanation": "certificate identity, validity or trust failure is unresolved"
+      },
+      {
+        "boundary": "connect_failure",
+        "phase": "connect",
+        "server": "e",
+        "supporting_span": "6f2b30a7bb59a382",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "75a8e09ac2b144c29c8590fe24c42cc9",
+    "request_span": "1d0b39e42da5a177",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "upstream_http",
+        "phase": "application",
+        "server": "b",
+        "supporting_span": "59065fe0e25e1538",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "8e0100d9f6e64511b36baef18cd6f8dd",
+    "request_span": "f470c3418c5f0a60",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "connect_failure",
+        "phase": "connect",
+        "server": "e",
+        "supporting_span": "5f5e59138aec2e0e",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "a6d09a541ec84aa7838d258c9f0b4e95",
+    "request_span": "a35fd7259b1e5fc9",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "a81660807b4b408ea8c29ef7ccc90ba8",
+    "request_span": "244d79f9d2a66da9",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "acd3bfb731ac4b02917a96ce794967b2",
+    "request_span": "8c26c539455c8a14",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "tool_error",
+        "phase": "application",
+        "server": "b",
+        "supporting_span": "499bc450e6fd1ff3",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "b71341fcfdd143c792301618cf126309",
+    "request_span": "594a300ccd1a1369",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "response_missing",
+        "phase": "response_headers",
+        "server": "b",
+        "supporting_span": "79d47f14df6e2865",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "b9a2a32752994e8ab8bf5a722d9a3543",
+    "request_span": "9116f15596fa62f8",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "b9e8de2008324342b561869eaf66f0c1",
+    "request_span": "fc8a1eb1824e65be",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "tls_verification_failed",
+        "phase": "tls_verification",
+        "server": "d",
+        "supporting_span": "46c3e0a0040befaf",
+        "evidence": "observed",
+        "competing_explanation": "certificate identity, validity or trust failure is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "e7afffbebfb345b38ee46747f4c192d4",
+    "request_span": "519f2569c42e4260",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "tool_error",
+        "phase": "application",
+        "server": "b",
+        "supporting_span": "544e84739caf5e2a",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "ef5819168ad147eca916c87e1bcf5f27",
+    "request_span": "a97302a9f01d04b9",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "dns_no_current_address",
+        "phase": "dns_admission",
+        "server": "a",
+        "supporting_span": "df754adfcb38c578",
+        "evidence": "observed",
+        "competing_explanation": "resolver or routing policy unavailable"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "f0d7f7daced341cdaa0f6ea71ed44d15",
+    "request_span": "f96518688ab69c8b",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "f746d3511a5d4b9ea58e5ae23330e058",
+    "request_span": "2c6d22d9b62e152e",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "connect_failure",
+        "phase": "connect",
+        "server": "e",
+        "supporting_span": "673aefb5c47c86db",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  }
+]

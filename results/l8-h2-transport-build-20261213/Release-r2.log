@@ -1,0 +1,8 @@
+security=QUARANTINE tool=@registry/negotiated__search port=0 reason=definition_changed fingerprint=36e2c1ff3adc22267b52f2aa8fd59f408c643dcb7fe17a0c2a3166b0877be0b5
+security=DENY tool=negotiated__search reason=definition_quarantined
+security=ALLOW tool=negotiated__search reason=approved_definition
+security=ALLOW tool=negotiated__search reason=approved_definition
+request=cancelled
+security=ALLOW tool=negotiated__search reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+{"gateway_sha256": "c3c76742aebc007cabf9c802e103db59d190b1bc9e20f8af1f81491800fc221c", "h2_library": "4.3.0", "negotiated": "h2", "cancelled_request": "339778e7ca1946a297c668fb19a7e87f", "client_close_ns": 88940857, "observed_reset": {"type": "reset", "stream": 5, "client_port": 38648, "elapsed_ns": 440386455, "identity": "cancel", "error_code": 5, "remote": true, "in_flight": 0}, "reset_within_150ms": false, "reset_observed_after_survivor_before_reuse": true, "reset_observed_before_gateway_shutdown": true, "reset_code_cancel": false, "surviving_result": {"resultType": "complete", "content": [], "structuredContent": {"reply_to": "survivor"}, "_meta": {"io.mcpguard/source": "negotiated__search", "io.mcpguard/contentTrust": "untrusted"}}, "reused_connection_result": {"resultType": "complete", "content": [], "structuredContent": {"reply_to": "reuse"}, "_meta": {"io.mcpguard/source": "negotiated__search", "io.mcpguard/contentTrust": "untrusted"}}, "outstanding_at_peer_close": []}

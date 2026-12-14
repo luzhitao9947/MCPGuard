@@ -1,0 +1,70 @@
+[
+  {
+    "trace_id": "6c66deb9b92a47d3ac5460e8b7fd13c0",
+    "request_span": "38bfab2cf51a1db0",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "upstream_http",
+        "phase": "application",
+        "server": "a",
+        "supporting_span": "81f8221bbd28ee98",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "a7b7c16ffaa34da289f2cbe443844e63",
+    "request_span": "0e2866d554d309bf",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "tool_error",
+        "phase": "application",
+        "server": "a",
+        "supporting_span": "68f6c9e321ee81ba",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "d1e98bfdde4546b4be8db99e5f5b9f40",
+    "request_span": "3f81a1fd603e1b17",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "dns_no_current_address",
+        "phase": "dns_admission",
+        "server": "d",
+        "supporting_span": "917cb72a66ab26a0",
+        "evidence": "observed",
+        "competing_explanation": "resolver or routing policy unavailable"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "e46a44d7692b46b2ad5a36e5770d7ce0",
+    "request_span": "f423320dbb3ea208",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "connect_failure",
+        "phase": "connect",
+        "server": "b",
+        "supporting_span": "a33407d7103b6bca",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  }
+]

@@ -1,0 +1,278 @@
+{
+  "checked_files": 662,
+  "registered": {
+    "criterion_met": null,
+    "median_changes": {
+      "groups": 0.41015625,
+      "goodput": 0.0,
+      "p99": 0.0037012052653117022,
+      "critical": null
+    },
+    "group_bootstrap_95": [
+      0.4036458333333333,
+      0.4283854166666667
+    ]
+  },
+  "post_hoc_bounds": [
+    {
+      "window": 0,
+      "low": 0.6190476190476191,
+      "high": 0.9590093936806149
+    },
+    {
+      "window": 1,
+      "low": 0.65625,
+      "high": 0.9629941126997477
+    },
+    {
+      "window": 2,
+      "low": 0.7164179104477613,
+      "high": 0.9655485040797824
+    },
+    {
+      "window": 3,
+      "low": 0.7692307692307692,
+      "high": 0.9626436781609196
+    },
+    {
+      "window": 4,
+      "low": 0.7515923566878981,
+      "high": 0.9620622568093385
+    },
+    {
+      "window": 5,
+      "low": 0.7333333333333334,
+      "high": 0.9680284191829485
+    }
+  ],
+  "median_difference_bounds": [
+    0.7248756218905473,
+    0.9628188954303336
+  ],
+  "by_condition": {
+    "slow": {
+      "reference": {
+        "complete_groups": 54.0,
+        "generated": 3136.0,
+        "buffered": 419.5,
+        "confirmed": 419.5,
+        "unobserved": 896.0,
+        "critical_low": 0.03348477902072254,
+        "critical_high": 0.2581728734659331,
+        "goodput": 38.5,
+        "p99_us": 309878.04000000004,
+        "cpu_ticks": 60.5,
+        "peak_rss_kib": 20558.0,
+        "reactor_lag_us": 5762.0,
+        "disk_peak": 277032.0,
+        "unknown": 0.0,
+        "wire_bytes": 215109.0,
+        "drain_ns": 27163961076.5
+      },
+      "sync": {
+        "complete_groups": 55.5,
+        "generated": 3134.5,
+        "buffered": 433.0,
+        "confirmed": 433.0,
+        "unobserved": 980.0,
+        "critical_low": 0.03718110456966639,
+        "critical_high": 0.2751243781094527,
+        "goodput": 38.5,
+        "p99_us": 309703.08499999996,
+        "cpu_ticks": 60.0,
+        "peak_rss_kib": 20518.0,
+        "reactor_lag_us": 5315.5,
+        "disk_peak": 274984.0,
+        "unknown": 0.0,
+        "wire_bytes": 221545.5,
+        "drain_ns": 27162030581.0
+      },
+      "async": {
+        "complete_groups": 215.0,
+        "generated": 3135.0,
+        "buffered": 2031.0,
+        "confirmed": 1727.0,
+        "unobserved": 0.0,
+        "critical_low": 1.0,
+        "critical_high": 1.0,
+        "goodput": 38.5,
+        "p99_us": 309599.565,
+        "cpu_ticks": 99.0,
+        "peak_rss_kib": 19622.0,
+        "reactor_lag_us": 4881.0,
+        "disk_peak": 660068.0,
+        "unknown": 0.0,
+        "wire_bytes": 872402.5,
+        "drain_ns": 11444570060.0
+      }
+    },
+    "healthy": {
+      "reference": {
+        "complete_groups": 378.5,
+        "generated": 3136.0,
+        "buffered": 3090.5,
+        "confirmed": 3090.5,
+        "unobserved": 33.0,
+        "critical_low": 0.8842105263157894,
+        "critical_high": 1.0,
+        "goodput": 38.5,
+        "p99_us": 291050.235,
+        "cpu_ticks": 129.0,
+        "peak_rss_kib": 19586.0,
+        "reactor_lag_us": 4670.5,
+        "disk_peak": 666192.0,
+        "unknown": 0.0,
+        "wire_bytes": 1540890.0,
+        "drain_ns": 14829125846.0
+      },
+      "sync": {
+        "complete_groups": 384.0,
+        "generated": 3136.5,
+        "buffered": 3136.5,
+        "confirmed": 3136.5,
+        "unobserved": 0.0,
+        "critical_low": 1.0,
+        "critical_high": 1.0,
+        "goodput": 38.5,
+        "p99_us": 288781.81,
+        "cpu_ticks": 126.0,
+        "peak_rss_kib": 19570.0,
+        "reactor_lag_us": 5802.5,
+        "disk_peak": 672352.0,
+        "unknown": 0.0,
+        "wire_bytes": 1563509.5,
+        "drain_ns": 3127264696.5
+      },
+      "async": {
+        "complete_groups": 384.0,
+        "generated": 3137.0,
+        "buffered": 3137.0,
+        "confirmed": 3137.0,
+        "unobserved": 0.0,
+        "critical_low": 1.0,
+        "critical_high": 1.0,
+        "goodput": 38.5,
+        "p99_us": 291062.53,
+        "cpu_ticks": 131.0,
+        "peak_rss_kib": 19666.0,
+        "reactor_lag_us": 4803.5,
+        "disk_peak": 668256.0,
+        "unknown": 0.0,
+        "wire_bytes": 1563638.0,
+        "drain_ns": 2923564849.5
+      }
+    },
+    "intermittent": {
+      "reference": {
+        "complete_groups": 215.0,
+        "generated": 3101.5,
+        "buffered": 2485.5,
+        "confirmed": 1711.0,
+        "unobserved": 0.0,
+        "critical_low": 0.7753289473684211,
+        "critical_high": 0.7753289473684211,
+        "goodput": 37.9375,
+        "p99_us": 286778.69,
+        "cpu_ticks": 109.5,
+        "peak_rss_kib": 19424.0,
+        "reactor_lag_us": 5394.0,
+        "disk_peak": 662104.0,
+        "unknown": 71.5,
+        "wire_bytes": 1146885.5,
+        "drain_ns": 6393353399.0
+      },
+      "sync": {
+        "complete_groups": 215.0,
+        "generated": 3102.5,
+        "buffered": 2477.5,
+        "confirmed": 1704.5,
+        "unobserved": 0.0,
+        "critical_low": 0.8762061403508772,
+        "critical_high": 0.8762061403508772,
+        "goodput": 37.9375,
+        "p99_us": 284957.62,
+        "cpu_ticks": 109.0,
+        "peak_rss_kib": 19464.0,
+        "reactor_lag_us": 4334.0,
+        "disk_peak": 668256.0,
+        "unknown": 71.5,
+        "wire_bytes": 1146933.5,
+        "drain_ns": 6411519570.0
+      },
+      "async": {
+        "complete_groups": 215.0,
+        "generated": 3100.5,
+        "buffered": 2479.0,
+        "confirmed": 1707.0,
+        "unobserved": 0.0,
+        "critical_low": 0.787828947368421,
+        "critical_high": 0.787828947368421,
+        "goodput": 37.9375,
+        "p99_us": 282444.63,
+        "cpu_ticks": 110.5,
+        "peak_rss_kib": 19616.0,
+        "reactor_lag_us": 4786.5,
+        "disk_peak": 662108.0,
+        "unknown": 71.0,
+        "wire_bytes": 1144222.0,
+        "drain_ns": 6360077368.5
+      }
+    },
+    "outage": {
+      "reference": {
+        "complete_groups": 222.5,
+        "generated": 3133.0,
+        "buffered": 2108.5,
+        "confirmed": 1791.5,
+        "unobserved": 0.0,
+        "critical_low": 0.9342105263157894,
+        "critical_high": 0.9342105263157894,
+        "goodput": 38.5,
+        "p99_us": 251107.615,
+        "cpu_ticks": 102.5,
+        "peak_rss_kib": 19370.0,
+        "reactor_lag_us": 4543.0,
+        "disk_peak": 658000.0,
+        "unknown": 6.0,
+        "wire_bytes": 923708.0,
+        "drain_ns": 3875610278.0
+      },
+      "sync": {
+        "complete_groups": 224.5,
+        "generated": 3133.5,
+        "buffered": 2120.5,
+        "confirmed": 1808.0,
+        "unobserved": 0.0,
+        "critical_low": 0.9342105263157895,
+        "critical_high": 0.9342105263157895,
+        "goodput": 38.5,
+        "p99_us": 251285.33000000002,
+        "cpu_ticks": 102.0,
+        "peak_rss_kib": 19352.0,
+        "reactor_lag_us": 5350.0,
+        "disk_peak": 660056.0,
+        "unknown": 6.0,
+        "wire_bytes": 932160.0,
+        "drain_ns": 3615964577.0
+      },
+      "async": {
+        "complete_groups": 223.5,
+        "generated": 3131.0,
+        "buffered": 2112.5,
+        "confirmed": 1798.0,
+        "unobserved": 0.0,
+        "critical_low": 0.9407894736842105,
+        "critical_high": 0.9407894736842105,
+        "goodput": 38.5,
+        "p99_us": 251986.03499999997,
+        "cpu_ticks": 101.0,
+        "peak_rss_kib": 19526.0,
+        "reactor_lag_us": 5003.5,
+        "disk_peak": 651852.0,
+        "unknown": 6.0,
+        "wire_bytes": 927759.0,
+        "drain_ns": 4104651226.0
+      }
+    }
+  }
+}

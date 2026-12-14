@@ -1,0 +1,411 @@
+[
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "traceId": "5858a476c944427bb45210f930948554",
+        "spanId": "484181bd1a9c6c42",
+        "parentSpanId": "4e823b38f84aec8b",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 0
+        },
+        "attributes": []
+      },
+      {
+        "traceId": "5858a476c944427bb45210f930948554",
+        "spanId": "9bff49b3ef1b01f3",
+        "parentSpanId": "4e823b38f84aec8b",
+        "name": "mcp.upstream.request",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "aux"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "5858a476c944427bb45210f930948554",
+        "spanId": "6c5902799f94a8f6",
+        "parentSpanId": "4e823b38f84aec8b",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 0
+        },
+        "attributes": []
+      },
+      {
+        "traceId": "5858a476c944427bb45210f930948554",
+        "spanId": "d57ef89dc03aea2f",
+        "parentSpanId": "4e823b38f84aec8b",
+        "name": "mcp.upstream.request",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "aux"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "5858a476c944427bb45210f930948554",
+        "spanId": "ef3d3f644fbefd7b",
+        "parentSpanId": "4e823b38f84aec8b",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 0
+        },
+        "attributes": []
+      },
+      {
+        "traceId": "5858a476c944427bb45210f930948554",
+        "spanId": "4e823b38f84aec8b",
+        "parentSpanId": "1234567890abcdef",
+        "name": "mcp.gateway.receive",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "traceId": "a04ba18f6aa04d38a94a490879609332",
+        "spanId": "d6c4df59520612ec",
+        "parentSpanId": "2e3c296f7999df7c",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.security.decision",
+            "value": {
+              "stringValue": "DENY"
+            }
+          },
+          {
+            "key": "mcp.security.reason",
+            "value": {
+              "stringValue": "invalid_token"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "a04ba18f6aa04d38a94a490879609332",
+        "spanId": "2e3c296f7999df7c",
+        "parentSpanId": "1234567890abcdef",
+        "name": "mcp.gateway.receive",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "401"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "traceId": "efe7c158ffd14dbab4f69e6fcb5d528d",
+        "spanId": "f9dcef64f0e3fae4",
+        "parentSpanId": "53c14e9d9f3495e3",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.security.decision",
+            "value": {
+              "stringValue": "DENY"
+            }
+          },
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "svc"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "efe7c158ffd14dbab4f69e6fcb5d528d",
+        "spanId": "53c14e9d9f3495e3",
+        "parentSpanId": "1234567890abcdef",
+        "name": "mcp.gateway.receive",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "403"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "traceId": "0c6e5f7df1114ad6ba71315d3944d192",
+        "spanId": "c2829fedb6a11644",
+        "parentSpanId": "96be44636bc53c24",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 0
+        },
+        "attributes": []
+      },
+      {
+        "traceId": "0c6e5f7df1114ad6ba71315d3944d192",
+        "spanId": "303aed0bf50a4128",
+        "parentSpanId": "96be44636bc53c24",
+        "name": "mcp.upstream.request",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "svc"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "0c6e5f7df1114ad6ba71315d3944d192",
+        "spanId": "9abd9952109fcc33",
+        "parentSpanId": "96be44636bc53c24",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 0
+        },
+        "attributes": []
+      },
+      {
+        "traceId": "0c6e5f7df1114ad6ba71315d3944d192",
+        "spanId": "4c7457c159a2e109",
+        "parentSpanId": "96be44636bc53c24",
+        "name": "mcp.upstream.request",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "svc"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "0c6e5f7df1114ad6ba71315d3944d192",
+        "spanId": "dad2004e21af0481",
+        "parentSpanId": "96be44636bc53c24",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 0
+        },
+        "attributes": []
+      },
+      {
+        "traceId": "0c6e5f7df1114ad6ba71315d3944d192",
+        "spanId": "96be44636bc53c24",
+        "parentSpanId": "1234567890abcdef",
+        "name": "mcp.gateway.receive",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "traceId": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "spanId": "b598a28db8318810",
+        "parentSpanId": "16710d19713df0c0",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 0
+        },
+        "attributes": []
+      },
+      {
+        "traceId": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "spanId": "dd082acb8befa5e5",
+        "parentSpanId": "16710d19713df0c0",
+        "name": "mcp.upstream.request",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "svc"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "spanId": "cda2f8b51ffd00cb",
+        "parentSpanId": "16710d19713df0c0",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 0
+        },
+        "attributes": []
+      },
+      {
+        "traceId": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "spanId": "798e012c639a3a7b",
+        "parentSpanId": "16710d19713df0c0",
+        "name": "mcp.upstream.request",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "svc"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "cancelled"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "412"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "spanId": "adc1184dd291d665",
+        "parentSpanId": "16710d19713df0c0",
+        "name": "mcp.security.inspect",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.security.decision",
+            "value": {
+              "stringValue": "DENY"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "spanId": "16710d19713df0c0",
+        "parentSpanId": "1234567890abcdef",
+        "name": "mcp.gateway.receive",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "403"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

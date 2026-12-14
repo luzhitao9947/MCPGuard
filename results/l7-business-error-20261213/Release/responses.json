@@ -1,0 +1,76 @@
+{
+  "after-effect": {
+    "status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "after-effect",
+      "result": {
+        "isError": true,
+        "content": [
+          {
+            "type": "text",
+            "text": "fixture reported failure"
+          }
+        ],
+        "resultType": "complete",
+        "_meta": {
+          "io.mcpguard/source": "writer__append",
+          "io.mcpguard/contentTrust": "untrusted"
+        }
+      }
+    },
+    "elapsed_ns": 27099342
+  },
+  "repeat": {
+    "status": 409,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "repeat",
+      "error": {
+        "code": -32603,
+        "message": "Gateway policy blocked the operation",
+        "data": {
+          "reason": "operation_already_recorded"
+        }
+      }
+    },
+    "elapsed_ns": 30185010
+  },
+  "without-effect": {
+    "status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "without-effect",
+      "result": {
+        "isError": true,
+        "content": [
+          {
+            "type": "text",
+            "text": "fixture reported failure"
+          }
+        ],
+        "resultType": "complete",
+        "_meta": {
+          "io.mcpguard/source": "writer__append",
+          "io.mcpguard/contentTrust": "untrusted"
+        }
+      }
+    },
+    "elapsed_ns": 31866833
+  },
+  "after-restart": {
+    "status": 409,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "after-restart",
+      "error": {
+        "code": -32603,
+        "message": "Gateway policy blocked the operation",
+        "data": {
+          "reason": "operation_already_recorded"
+        }
+      }
+    },
+    "elapsed_ns": 45134313
+  }
+}

@@ -1,0 +1,18 @@
+cmake -S . -B /home/lzt/.cache/mcpguard/l10-check-BJZUoW/Release -DCMAKE_BUILD_TYPE=Release -DMCPGUARD_SANITIZE=OFF -DCMAKE_INSTALL_PREFIX=/home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed 
+cmake --build /home/lzt/.cache/mcpguard/l10-check-BJZUoW/Release -j2 
+ctest --test-dir /home/lzt/.cache/mcpguard/l10-check-BJZUoW/Release --output-on-failure --no-tests=error -j1 
+ctest --test-dir /home/lzt/.cache/mcpguard/l10-check-BJZUoW/Release --output-on-failure --no-tests=error -R \^p5\[.\]upstream_bearer\$ 
+cmake -S . -B /home/lzt/.cache/mcpguard/l10-check-BJZUoW/Debug -DCMAKE_BUILD_TYPE=Debug -DMCPGUARD_SANITIZE=ON -DCMAKE_INSTALL_PREFIX=/home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed 
+cmake --build /home/lzt/.cache/mcpguard/l10-check-BJZUoW/Debug -j2 
+ctest --test-dir /home/lzt/.cache/mcpguard/l10-check-BJZUoW/Debug --output-on-failure --no-tests=error -j1 
+cmake --install /home/lzt/.cache/mcpguard/l10-check-BJZUoW/Release 
+python3 -B tests/integration/s11_installed_workflow.py /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed/bin/mcpguard 
+python3 -B tests/integration/u8_web.py /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed/bin/mcpguard /mnt/e/Ecode/MCPGuard/results/l6-control-web-20261213/dist 
+/home/lzt/.cache/mcpguard/u2-sdk/bin/python -B tests/integration/u2_sdk_probe.py --gateway /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed/bin/mcpguard 
+/home/lzt/.cache/mcpguard/v21-official-sdk-20261204/bin/python -B tests/integration/s9_downstream_pagination.py /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed/bin/mcpguard --sdk 
+/home/lzt/.cache/mcpguard/v21-official-sdk-20261204/bin/python -B tests/integration/p7_subscriptions.py /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed/bin/mcpguard --sdk 
+/home/lzt/.cache/mcpguard/v21-official-sdk-20261204/bin/python -B tests/integration/p3_mrtr_registry.py /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed/bin/mcpguard --sdk 
+python3 -B tests/integration/l1_capacity.py /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed/bin/mcpguard --rates 10 --mix fast slow stream catalog cancel --full --collector intermittent --telemetry boundary --spool-export async --wire-groups 4 --wire-policy critical-single --policies branch-refresh --checkpoint-offers 3 --require-complete --output /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed-smoke 
+python3 -B tools/dependency_inventory.py /home/lzt/.cache/mcpguard/l10-check-BJZUoW/installed/bin/mcpguard /mnt/e/Ecode/MCPGuard/results/l10-research-gate-20261213 --research 
+python3 -m jsonschema -i /mnt/e/Ecode/MCPGuard/results/l10-research-gate-20261213/mcpguard.spdx.json /mnt/e/Ecode/MCPGuard/results/v23-s11-sbom-20261212/official-spdx-2.3-schema.json 
+sha256sum -c /mnt/e/Ecode/MCPGuard/results/l10-research-gate-20261213/source.sha256 

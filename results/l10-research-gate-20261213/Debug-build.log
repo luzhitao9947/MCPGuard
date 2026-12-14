@@ -1,0 +1,77 @@
+[  1%] Building C object CMakeFiles/mcp_protocol.dir/src/mcp/protocol.c.o
+[  3%] Building C object CMakeFiles/http_input_test.dir/tests/unit/s3_http_input.c.o
+[  5%] Building C object CMakeFiles/http_input_test.dir/src/net/http_input.c.o
+[  6%] Linking C static library libmcp_protocol.a
+[  8%] Linking C executable http_input_test
+[  8%] Built target mcp_protocol
+[ 10%] Building C object CMakeFiles/request_lifecycle_test.dir/tests/unit/s5_request_lifecycle.c.o
+[ 11%] Linking C executable request_lifecycle_test
+[ 11%] Built target http_input_test
+[ 11%] Built target request_lifecycle_test
+[ 15%] Building C object CMakeFiles/l7_permit_gate.dir/tests/integration/l7_permit_gate.c.o
+[ 13%] Building C object CMakeFiles/l7_page_gate.dir/tests/integration/l7_page_gate.c.o
+[ 16%] Linking C shared library libl7_page_gate.so
+[ 18%] Linking C shared library libl7_permit_gate.so
+[ 18%] Built target l7_page_gate
+[ 18%] Built target l7_permit_gate
+[ 20%] Building C object CMakeFiles/l6_commit_gate.dir/tests/integration/l6_commit_gate.c.o
+[ 21%] Building C object CMakeFiles/sse_test.dir/tests/unit/sse_test.c.o
+[ 23%] Linking C shared library libl6_commit_gate.so
+[ 25%] Building C object CMakeFiles/sse_test.dir/src/net/sse.c.o
+[ 26%] Linking C executable sse_test
+[ 26%] Built target l6_commit_gate
+[ 28%] Building C object CMakeFiles/approval_test_gate.dir/tests/integration/approval_gate.c.o
+[ 30%] Linking C shared library libapproval_test_gate.so
+[ 30%] Built target sse_test
+[ 31%] Building C object CMakeFiles/mcp_security.dir/src/security/baseline.c.o
+[ 33%] Building C object CMakeFiles/mcp_security.dir/src/security/fingerprint.c.o
+[ 35%] Building C object CMakeFiles/mcp_security.dir/src/security/policy.c.o
+[ 35%] Built target approval_test_gate
+gmake[2]: Warning: File 'libmcp_protocol.a' has modification time 0.044 s in the future
+[ 36%] Building C object CMakeFiles/protocol_test.dir/tests/unit/protocol_test.c.o
+[ 38%] Linking C executable protocol_test
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 38%] Built target protocol_test
+[ 40%] Building C object CMakeFiles/json_members_test.dir/tests/unit/s3_json_members.c.o
+[ 41%] Linking C executable json_members_test
+[ 43%] Building C object CMakeFiles/mcp_security.dir/src/security/structure.c.o
+[ 43%] Built target json_members_test
+[ 45%] Building C object CMakeFiles/mcp_security.dir/src/security/principal.c.o
+[ 46%] Building C object CMakeFiles/mcp_security.dir/src/security/operation_ledger.c.o
+[ 48%] Linking C static library libmcp_security.a
+[ 48%] Built target mcp_security
+[ 50%] Building C object CMakeFiles/mcpguard_core.dir/src/main.c.o
+[ 51%] Building C object CMakeFiles/mcpguard_core.dir/src/net/http_input.c.o
+[ 53%] Building C object CMakeFiles/mcpguard_core.dir/src/net/upstream.c.o
+[ 55%] Building C object CMakeFiles/mcpguard_core.dir/src/net/upstream_dns.c.o
+[ 56%] Building C object CMakeFiles/mcpguard_core.dir/src/net/sse.c.o
+[ 58%] Building C object CMakeFiles/mcpguard_core.dir/src/net/proxy.c.o
+[ 60%] Building C object CMakeFiles/mcpguard_core.dir/src/net/resilience.c.o
+[ 61%] Building C object CMakeFiles/mcpguard_core.dir/src/fault/fault.c.o
+[ 63%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/context.c.o
+[ 65%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/sink.c.o
+[ 66%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/spool.c.o
+[ 68%] Building C object CMakeFiles/mcpguard_core.dir/src/trace/groups.c.o
+[ 70%] Building C object CMakeFiles/mcpguard_core.dir/src/net/stats.c.o
+[ 71%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/legacy.c.o
+[ 73%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/config.c.o
+[ 75%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/reload.c.o
+[ 76%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/revocation.c.o
+[ 78%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/control_audit.c.o
+[ 80%] Building C object CMakeFiles/mcpguard_core.dir/src/routing/admin_web.c.o
+[ 81%] Building C object CMakeFiles/mcpguard_core.dir/src/security/approval_worker.c.o
+[ 83%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/mrtr.c.o
+[ 85%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/param_headers.c.o
+[ 88%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/subscriptions.c.o
+[ 88%] Building C object CMakeFiles/mcpguard_core.dir/src/mcp/catalog_cursor.c.o
+[ 88%] Built target mcpguard_core
+[ 91%] Building C object CMakeFiles/mcpguard_install.dir/src/routing/admin_experiments.c.o
+[ 91%] Building C object CMakeFiles/mcpguard.dir/src/routing/admin_experiments.c.o
+[ 93%] Linking C executable mcpguard
+[ 95%] Linking C executable install-bin/mcpguard
+[ 95%] Built target mcpguard
+[ 95%] Built target mcpguard_install
+[ 96%] Building C object CMakeFiles/l7_export_init.dir/tests/integration/l7_export_init.c.o
+[ 98%] Building C object CMakeFiles/l7_export_init.dir/src/routing/admin_experiments.c.o
+[100%] Linking C executable l7_export_init
+[100%] Built target l7_export_init

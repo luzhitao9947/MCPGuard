@@ -1,0 +1,14 @@
+security=QUARANTINE tool=@registry/negotiated__search port=0 reason=definition_changed fingerprint=6ded2d9210a0e1bf115e2b3b4af0cca6569dc8737d79adcda308a6df08f7e4dc
+security=DENY tool=negotiated__search reason=definition_quarantined
+security=ALLOW tool=negotiated__search reason=approved_definition
+security=ALLOW tool=negotiated__search reason=approved_definition
+request=cancelled
+request=cancelled
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/l8_http2_cancellation.py", line 234, in <module>
+    verify(args.gateway.resolve(strict=True), Path(tmp), args.output)
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/l8_http2_cancellation.py", line 186, in verify
+    assert server.reset_seen.wait(1.5), server.events
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'type': 'connection', 'client_port': 49804, 'alpn': 'h2'}, {'type': 'request', 'stream': 1, 'client_port': 49804, 'elapsed_ns': 51202512, 'identity': 'enroll', 'method': 'tools/list', 'trace': '09e4feea80c7bf97b2e89280846bfb56', 'span': 'ab32098fe1c35d3d'}, {'type': 'request', 'stream': 3, 'client_port': 49804, 'elapsed_ns': 113097383, 'identity': 'cancel', 'method': 'tools/list', 'trace': 'd77d905237244be39eefe9df3bb44793', 'span': '0e47b45049650a7c'}, {'type': 'request', 'stream': 5, 'client_port': 49804, 'elapsed_ns': 114405456, 'identity': 'cancel', 'method': 'tools/call', 'trace': 'd77d905237244be39eefe9df3bb44793', 'span': 'f777e50aa1b199ad'}, {'type': 'progress', 'stream': 5, 'client_port': 49804, 'elapsed_ns': 114465494, 'identity': 'cancel', 'in_flight': 1}, {'type': 'request', 'stream': 7, 'client_port': 49804, 'elapsed_ns': 115518630, 'identity': 'survivor', 'method': 'tools/list', 'trace': '2e71fedb8515456db16f37a32ace7dff', 'span': 'dc0e827a15c9f94e'}, {'type': 'request', 'stream': 9, 'client_port': 49804, 'elapsed_ns': 116598612, 'identity': 'survivor', 'method': 'tools/call', 'trace': '2e71fedb8515456db16f37a32ace7dff', 'span': 'c589a514d4350daa'}, {'type': 'progress', 'stream': 9, 'client_port': 49804, 'elapsed_ns': 116641226, 'identity': 'survivor', 'in_flight': 2}, {'type': 'connection_closed', 'client_port': 49804, 'pending': [5, 9], 'elapsed_ns': 1620196761}]

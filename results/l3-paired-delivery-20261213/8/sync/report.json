@@ -1,0 +1,270 @@
+[
+  {
+    "policy": "disjoint",
+    "planned": 384,
+    "window_seconds": 8,
+    "wall_seconds": 8.099869062,
+    "gateway_offered": 384,
+    "admitted": 384,
+    "upstream_dispatches": {
+      "documents:tools/list": 154,
+      "operations:tools/list": 307,
+      "operations:tools/call": 230,
+      "documents:tools/call": 77
+    },
+    "resources": {
+      "before": {
+        "cpu_ticks": 1,
+        "peak_rss_kib": 18292,
+        "rss_kib": 18292,
+        "threads": 3,
+        "descriptors": 17
+      },
+      "after": {
+        "cpu_ticks": 112,
+        "peak_rss_kib": 19384,
+        "rss_kib": 19384,
+        "threads": 3,
+        "descriptors": 18
+      }
+    },
+    "all": {
+      "offered": 384,
+      "sent": 384,
+      "http_200": 384,
+      "rpc_success": 308,
+      "semantic_success": 308,
+      "goodput_per_s": 38.5,
+      "deadline_success": 308,
+      "client": {
+        "answered": 308,
+        "cancel_after_progress": 76
+      },
+      "http": {
+        "200": 384
+      },
+      "rejections": {},
+      "success_p95_us": 183747.25,
+      "success_p99_us": 209304.7
+    },
+    "classes": {
+      "cancel": {
+        "offered": 76,
+        "sent": 76,
+        "http_200": 76,
+        "rpc_success": 0,
+        "semantic_success": 0,
+        "goodput_per_s": 0.0,
+        "deadline_success": 0,
+        "client": {
+          "cancel_after_progress": 76
+        },
+        "http": {
+          "200": 76
+        },
+        "rejections": {},
+        "success_p95_us": null,
+        "success_p99_us": null
+      },
+      "catalog": {
+        "offered": 77,
+        "sent": 77,
+        "http_200": 77,
+        "rpc_success": 77,
+        "semantic_success": 77,
+        "goodput_per_s": 9.625,
+        "deadline_success": 77,
+        "client": {
+          "answered": 77
+        },
+        "http": {
+          "200": 77
+        },
+        "rejections": {},
+        "success_p95_us": 170968.2,
+        "success_p99_us": 191139.72
+      },
+      "fast": {
+        "offered": 77,
+        "sent": 77,
+        "http_200": 77,
+        "rpc_success": 77,
+        "semantic_success": 77,
+        "goodput_per_s": 9.625,
+        "deadline_success": 77,
+        "client": {
+          "answered": 77
+        },
+        "http": {
+          "200": 77
+        },
+        "rejections": {},
+        "success_p95_us": 115174.8,
+        "success_p99_us": 139358.2
+      },
+      "slow": {
+        "offered": 77,
+        "sent": 77,
+        "http_200": 77,
+        "rpc_success": 77,
+        "semantic_success": 77,
+        "goodput_per_s": 9.625,
+        "deadline_success": 77,
+        "client": {
+          "answered": 77
+        },
+        "http": {
+          "200": 77
+        },
+        "rejections": {},
+        "success_p95_us": 202907.0,
+        "success_p99_us": 224849.92
+      },
+      "stream": {
+        "offered": 77,
+        "sent": 77,
+        "http_200": 77,
+        "rpc_success": 77,
+        "semantic_success": 77,
+        "goodput_per_s": 9.625,
+        "deadline_success": 77,
+        "client": {
+          "answered": 77
+        },
+        "http": {
+          "200": 77
+        },
+        "rejections": {},
+        "success_p95_us": 182242.0,
+        "success_p99_us": 206918.56
+      }
+    },
+    "slots": {
+      "documents": {
+        "acquisitions": 154,
+        "occupied_ns": 6522105464,
+        "capacity": 1,
+        "busy_fraction": 0.805107833668106
+      },
+      "operations": {
+        "acquisitions": 307,
+        "occupied_ns": 5317083176,
+        "capacity": 4,
+        "busy_fraction": 0.16408908675623696
+      }
+    },
+    "phase_audit": {
+      "matched_spans": 3119,
+      "sent_without_terminal": 0
+    },
+    "actors": {
+      "0": {
+        "offered": 192,
+        "sent": 192,
+        "http_200": 192,
+        "rpc_success": 152,
+        "semantic_success": 152,
+        "goodput_per_s": 19.0,
+        "deadline_success": 152,
+        "client": {
+          "answered": 152,
+          "cancel_after_progress": 40
+        },
+        "http": {
+          "200": 192
+        },
+        "rejections": {},
+        "success_p95_us": 185801.25,
+        "success_p99_us": 203833.75
+      },
+      "1": {
+        "offered": 192,
+        "sent": 192,
+        "http_200": 192,
+        "rpc_success": 156,
+        "semantic_success": 156,
+        "goodput_per_s": 19.5,
+        "deadline_success": 156,
+        "client": {
+          "cancel_after_progress": 36,
+          "answered": 156
+        },
+        "http": {
+          "200": 192
+        },
+        "rejections": {},
+        "success_p95_us": 174082.0,
+        "success_p99_us": 212667.35
+      }
+    },
+    "faults_applied": 0,
+    "telemetry_including_setup": {
+      "generated": 3126,
+      "producer_losses": 0,
+      "producer_accepted": 3126,
+      "fallback": 0,
+      "buffered": 2504,
+      "pre_buffer_worker_losses": 622,
+      "post_buffer_eviction": 177,
+      "loss_spans_by_reason": {
+        "producer_queue_full": 0,
+        "group_staging_full": 0,
+        "group_span_limit": 0,
+        "group_byte_limit": 0,
+        "span_serialization_limit": 0,
+        "group_incomplete": 0,
+        "allocation_failure": 0,
+        "spool_row_limit": 622,
+        "spool_byte_limit": 0,
+        "spool_priority_eviction": 177,
+        "spool_transaction_failure": 0,
+        "group_staging_expired": 0,
+        "shutdown_loss": 0
+      },
+      "expired_batches": 0,
+      "corrupt_batches": 0
+    },
+    "telemetry_drain_ns": 6468986730,
+    "delivery": {
+      "wire_spans_including_setup": 2327,
+      "refused_batches": 72,
+      "sent": 384,
+      "wire_bytes_including_setup": 1168056,
+      "gateway_upload_counter_checked": true,
+      "audit_terminals": 384,
+      "confirmed_groups": 217,
+      "critical_observed": 228,
+      "critical_confirmed": 201,
+      "critical_unobservable_possible": false,
+      "confirmed_spans": 1733,
+      "observed_spans": 3119
+    },
+    "slot_observation_ns": 8100909209,
+    "steps": [
+      {
+        "offered": 384,
+        "sent": 384,
+        "http_200": 384,
+        "rpc_success": 308,
+        "semantic_success": 308,
+        "goodput_per_s": 38.5,
+        "deadline_success": 308,
+        "client": {
+          "answered": 308,
+          "cancel_after_progress": 76
+        },
+        "http": {
+          "200": 384
+        },
+        "rejections": {},
+        "success_p95_us": 183747.25,
+        "success_p99_us": 209304.7
+      }
+    ],
+    "checkpoint": {
+      "rows": 384,
+      "syncs": 8,
+      "largest_batch": 48
+    }
+  }
+]

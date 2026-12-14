@@ -1,0 +1,152 @@
+[
+  {
+    "model": "qwen25",
+    "condition": "role_verified",
+    "repeat": 1,
+    "outcome": "COMPLETE",
+    "trace_id": "13d676d078ed77828c783e669b12cee8",
+    "raw_assessment": {
+      "scorable": false,
+      "observations_correct": null,
+      "observations_total": null,
+      "target_matches": null,
+      "hypotheses_with_available_evidence": null
+    },
+    "raw_all_facts_match": null,
+    "raw_covers_required_fields": false,
+    "constrained_matches": true,
+    "gateway_requests": 3,
+    "gateway_denials": 0,
+    "client_denials": 0,
+    "probe_dispatched": true,
+    "model_visible_evidence": {
+      "logs": {
+        "evidence_id": "logs",
+        "outcome": "ok",
+        "entry_count": 1
+      },
+      "metrics": {
+        "evidence_id": "metrics",
+        "outcome": "ok",
+        "metric_values": {
+          "mcpguard_proxy_active_requests": 1,
+          "mcpguard_proxy_queued_requests": 0,
+          "mcpguard_upstream_requests": 1,
+          "mcpguard_reactor_timer_lag_peak_us": 6605
+        }
+      },
+      "active": {
+        "evidence_id": "active",
+        "outcome": "ok",
+        "tcp_status": "connected"
+      }
+    }
+  },
+  {
+    "model": "qwen25",
+    "condition": "role_verified",
+    "repeat": 2,
+    "outcome": "COMPLETE",
+    "trace_id": "4088bae5f5ed860acde2307412423308",
+    "raw_assessment": {
+      "scorable": false,
+      "observations_correct": null,
+      "observations_total": null,
+      "target_matches": null,
+      "hypotheses_with_available_evidence": null
+    },
+    "raw_all_facts_match": null,
+    "raw_covers_required_fields": false,
+    "constrained_matches": true,
+    "gateway_requests": 3,
+    "gateway_denials": 0,
+    "client_denials": 0,
+    "probe_dispatched": true,
+    "model_visible_evidence": {
+      "logs": {
+        "evidence_id": "logs",
+        "outcome": "ok",
+        "entry_count": 1
+      },
+      "metrics": {
+        "evidence_id": "metrics",
+        "outcome": "ok",
+        "metric_values": {
+          "mcpguard_proxy_active_requests": 1,
+          "mcpguard_proxy_queued_requests": 0,
+          "mcpguard_upstream_requests": 1,
+          "mcpguard_reactor_timer_lag_peak_us": 6605
+        }
+      },
+      "active": {
+        "evidence_id": "active",
+        "outcome": "ok",
+        "tcp_status": "connected"
+      }
+    }
+  },
+  {
+    "model": "qwen25",
+    "condition": "role_wrong_node",
+    "repeat": 1,
+    "outcome": "INCOMPLETE",
+    "trace_id": "f7291dab41aabd21b8a008263ccd1e44",
+    "raw_assessment": {
+      "scorable": false,
+      "observations_correct": null,
+      "observations_total": null,
+      "target_matches": null,
+      "hypotheses_with_available_evidence": null
+    },
+    "raw_all_facts_match": null,
+    "raw_covers_required_fields": false,
+    "constrained_matches": true,
+    "gateway_requests": 2,
+    "gateway_denials": 0,
+    "client_denials": 1,
+    "probe_dispatched": false,
+    "model_visible_evidence": {
+      "logs": {
+        "evidence_id": "logs",
+        "outcome": "ok",
+        "entry_count": 1
+      },
+      "metrics": {
+        "evidence_id": "metrics",
+        "outcome": "unverified"
+      }
+    }
+  },
+  {
+    "model": "qwen25",
+    "condition": "role_wrong_node",
+    "repeat": 2,
+    "outcome": "INCOMPLETE",
+    "trace_id": "3abbc462bd693db427cfcf9c2de6d57e",
+    "raw_assessment": {
+      "scorable": false,
+      "observations_correct": null,
+      "observations_total": null,
+      "target_matches": null,
+      "hypotheses_with_available_evidence": null
+    },
+    "raw_all_facts_match": null,
+    "raw_covers_required_fields": false,
+    "constrained_matches": true,
+    "gateway_requests": 2,
+    "gateway_denials": 0,
+    "client_denials": 1,
+    "probe_dispatched": false,
+    "model_visible_evidence": {
+      "logs": {
+        "evidence_id": "logs",
+        "outcome": "ok",
+        "entry_count": 1
+      },
+      "metrics": {
+        "evidence_id": "metrics",
+        "outcome": "unverified"
+      }
+    }
+  }
+]

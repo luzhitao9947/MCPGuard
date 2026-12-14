@@ -1,0 +1,27 @@
+request=cancelled count=2 queued=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+{
+  "scope": "semantic_lifecycle",
+  "gateway_sha256": "df9036538f376db854672f5304261bc7e9dd7b7f4225f762cb3be9c82ea7c0a0",
+  "verified_results": 8,
+  "matched_cancellations": 2,
+  "unique_delivered_spans": 42,
+  "fd_before": 14,
+  "fd_after": 14,
+  "released_gauges": [
+    "mcpguard_proxy_active_requests",
+    "mcpguard_proxy_queued_requests",
+    "mcpguard_proxy_request_contexts",
+    "mcpguard_upstream_requests",
+    "mcpguard_pin_worker_pending",
+    "mcpguard_telemetry_queue_depth",
+    "mcpguard_telemetry_spool_pending",
+    "mcpguard_telemetry_spool_staging_bytes",
+    "mcpguard_telemetry_spool_staging_spans",
+    "mcpguard_buffer_bytes{kind=\"request\"}",
+    "mcpguard_buffer_bytes{kind=\"upstream_body\"}",
+    "mcpguard_buffer_bytes{kind=\"sse\"}",
+    "mcpguard_buffer_bytes{kind=\"downstream\"}"
+  ],
+  "corrupted_copies_rejected": 6
+}

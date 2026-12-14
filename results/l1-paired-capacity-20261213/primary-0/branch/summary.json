@@ -1,0 +1,155 @@
+{
+  "policy": "branch",
+  "planned": 576,
+  "window_seconds": 8,
+  "wall_seconds": 8.339868964,
+  "gateway_offered": 576,
+  "admitted": 533,
+  "upstream_dispatches": {
+    "operations:tools/call": 288,
+    "documents:tools/list": 86,
+    "operations:tools/list": 144,
+    "documents:tools/call": 101
+  },
+  "resources": {
+    "before": {
+      "cpu_ticks": 0,
+      "peak_rss_kib": 14044,
+      "rss_kib": 14044,
+      "threads": 1,
+      "descriptors": 9
+    },
+    "after": {
+      "cpu_ticks": 34,
+      "peak_rss_kib": 15608,
+      "rss_kib": 15608,
+      "threads": 1,
+      "descriptors": 9
+    }
+  },
+  "all": {
+    "offered": 576,
+    "sent": 576,
+    "http_200": 475,
+    "rpc_success": 475,
+    "semantic_success": 475,
+    "goodput_per_s": 59.375,
+    "deadline_success": 475,
+    "client": {
+      "answered": 576
+    },
+    "http": {
+      "200": 475,
+      "503": 101
+    },
+    "rejections": {
+      "gateway_queue_timeout": 99,
+      "gateway_queue_full": 2
+    },
+    "success_p95_us": 416533.1,
+    "success_p99_us": 428651.28
+  },
+  "classes": {
+    "catalog": {
+      "offered": 144,
+      "sent": 144,
+      "http_200": 86,
+      "rpc_success": 86,
+      "semantic_success": 86,
+      "goodput_per_s": 10.75,
+      "deadline_success": 86,
+      "client": {
+        "answered": 144
+      },
+      "http": {
+        "200": 86,
+        "503": 58
+      },
+      "rejections": {
+        "gateway_queue_timeout": 58
+      },
+      "success_p95_us": 348816.0,
+      "success_p99_us": 350348.75
+    },
+    "fast": {
+      "offered": 288,
+      "sent": 288,
+      "http_200": 288,
+      "rpc_success": 288,
+      "semantic_success": 288,
+      "goodput_per_s": 36.0,
+      "deadline_success": 288,
+      "client": {
+        "answered": 288
+      },
+      "http": {
+        "200": 288
+      },
+      "rejections": {},
+      "success_p95_us": 6797.55,
+      "success_p99_us": 7204.47
+    },
+    "slow": {
+      "offered": 144,
+      "sent": 144,
+      "http_200": 101,
+      "rpc_success": 101,
+      "semantic_success": 101,
+      "goodput_per_s": 12.625,
+      "deadline_success": 101,
+      "client": {
+        "answered": 144
+      },
+      "http": {
+        "200": 101,
+        "503": 43
+      },
+      "rejections": {
+        "gateway_queue_timeout": 41,
+        "gateway_queue_full": 2
+      },
+      "success_p95_us": 428410.0,
+      "success_p99_us": 430322.0
+    }
+  },
+  "slots": {
+    "documents": {
+      "acquisitions": 187,
+      "occupied_ns": 8295422086,
+      "capacity": 1,
+      "busy_fraction": 0.9945862395853634
+    },
+    "operations": {
+      "acquisitions": 432,
+      "occupied_ns": 1589393878,
+      "capacity": 4,
+      "busy_fraction": 0.047640411300103734
+    }
+  },
+  "faults_applied": 0,
+  "slot_observation_ns": 8340575966,
+  "steps": [
+    {
+      "offered": 576,
+      "sent": 576,
+      "http_200": 475,
+      "rpc_success": 475,
+      "semantic_success": 475,
+      "goodput_per_s": 59.375,
+      "deadline_success": 475,
+      "client": {
+        "answered": 576
+      },
+      "http": {
+        "200": 475,
+        "503": 101
+      },
+      "rejections": {
+        "gateway_queue_timeout": 99,
+        "gateway_queue_full": 2
+      },
+      "success_p95_us": 416533.1,
+      "success_p99_us": 428651.28
+    }
+  ]
+}

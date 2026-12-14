@@ -1,0 +1,8 @@
+security=QUARANTINE tool=@registry/writer__append port=0 reason=definition_changed fingerprint=f103e008e8ec3d067ba0147bd34ab257c036a5e81e340f99bb84249e1b184d18
+security=DENY tool=writer__append reason=definition_quarantined
+security=DENY reason=invalid_token
+security=ALLOW tool=writer__append reason=approved_definition
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=DENY reason=invalid_token
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+{"old_request": [403, "principal_authorization_revoked"], "same_operation_new_credential": [409, "operation_scope_conflict"], "post_restart_states": [3, 5], "observed_writes": [["fresh", 1]], "stale_request_dispatches": 0, "trace_ids": {"held": "b2c442f261f64f2485b1a177043f5b08", "new-request": "8a4f06a446634ec6a3f7b634cb0c6d27", "fresh": "5bf9cc0928294b2b8b7594046f8abb50", "after-restart": "7e0cba26763d4fa2b51a429d6ce14178"}}

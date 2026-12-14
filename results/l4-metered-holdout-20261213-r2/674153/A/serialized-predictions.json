@@ -1,0 +1,52 @@
+[
+  {
+    "trace_id": "8149c7dbf635475ab303c01fbe7092cd",
+    "request_span": "7ba437b91d768cdd",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "96aa519d2a1748928adf8b71493eefe9",
+    "request_span": "a0881f56f22ad2a6",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "connect_failure",
+        "phase": "connect",
+        "server": "a",
+        "supporting_span": "5ca054d971bf4717",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "a54d7723673f42899227142eb2297f03",
+    "request_span": "67bffebb58688ea9",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "tls_verification_failed",
+        "phase": "tls_verification",
+        "server": "c",
+        "supporting_span": "8f0808a5d8a093ee",
+        "evidence": "observed",
+        "competing_explanation": "certificate identity, validity or trust failure is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "ab201896b43e451c8fa98e173af75e66",
+    "request_span": "9b71a5d050090393",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "trace_id": "366431c8e1ff4f64b4d4f93310da5352",
+    "request_span": "952c898d9311d537",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "51314e035fa7475296c7dbf01201b3b5",
+    "request_span": "6677d3b37f9ff10e",
+    "status": "ABSTAIN",
+    "candidates": [
+      {
+        "boundary": "upstream_failure",
+        "server": "operations",
+        "supporting_span": "001690529283a598",
+        "evidence": "possible",
+        "competing_explanation": "transport or application"
+      }
+    ],
+    "observation_gaps": [
+      "failed_span_without_boundary_details"
+    ],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "6faffb049bab4e539e138f0f6ed421b5",
+    "request_span": "5acdec5aaa675284",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "85c39f29c3e64070b1d5e17d0aeac545",
+    "request_span": "2594d319f48ab5d1",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "8b557743482e440181889c7fdeaa2088",
+    "request_span": "cddba94add1e8e0a",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "response_interrupted",
+        "phase": "response_body",
+        "server": "operations",
+        "supporting_span": "f42f47855a1f7cc9",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "ba37dd0fc31c4e45947e4dcdf67d5373",
+    "request_span": "69a80fabb647b0d1",
+    "status": "ABSTAIN",
+    "candidates": [
+      {
+        "boundary": "upstream_failure",
+        "server": "operations",
+        "supporting_span": "73c775cdc7d57f9a",
+        "evidence": "possible",
+        "competing_explanation": "transport or application"
+      }
+    ],
+    "observation_gaps": [
+      "failed_span_without_boundary_details"
+    ],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "e6b738174b504c06a979b9af7a8e33a8",
+    "request_span": "412d3f6331de5b1a",
+    "status": "ABSTAIN",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  }
+]

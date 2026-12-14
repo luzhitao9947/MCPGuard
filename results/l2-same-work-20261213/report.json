@@ -1,0 +1,57 @@
+{
+  "planned_offsets_ms": {
+    "catalog": 25,
+    "queued_check": 125,
+    "peer": 200,
+    "observe": 600,
+    "release": 750
+  },
+  "before_release": {
+    "disjoint": {
+      "fast_completed": false,
+      "held_completed": false,
+      "catalog_completed": false,
+      "left_calls": [
+        "holder"
+      ],
+      "right_calls": [],
+      "left_catalog": [],
+      "right_catalog": [],
+      "queued": 2,
+      "active": 1
+    },
+    "branch": {
+      "fast_completed": true,
+      "held_completed": false,
+      "catalog_completed": false,
+      "left_calls": [
+        "holder"
+      ],
+      "right_calls": [
+        "peer"
+      ],
+      "left_catalog": [],
+      "right_catalog": [
+        "catalog"
+      ],
+      "queued": 1,
+      "active": 1
+    }
+  },
+  "identical_rpc_replies": true,
+  "dispatches_per_policy": {
+    "left_calls": [
+      "holder"
+    ],
+    "right_calls": [
+      "peer"
+    ],
+    "left_catalog": [
+      "catalog"
+    ],
+    "right_catalog": [
+      "catalog"
+    ]
+  },
+  "final_pending_per_policy": 0
+}

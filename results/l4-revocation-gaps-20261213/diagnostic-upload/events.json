@@ -1,0 +1,246 @@
+{
+  "enrollment": "2020792a026149a3abbbdb86d3364ce6",
+  "calls": [
+    {
+      "trace": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+      "started_ns": 11171000869293,
+      "tool": "svc__search",
+      "finished_ns": 11171005893217,
+      "status": 403,
+      "reason": "principal_authorization_revoked"
+    },
+    {
+      "trace": "fc58f985577a481c96728ca6d9f7a75e",
+      "started_ns": 11171001103811,
+      "tool": "svc__search",
+      "finished_ns": 11171006030166,
+      "status": 403,
+      "reason": "principal_authorization_revoked"
+    },
+    {
+      "trace": "f0b4430c104345dc9e969b6b9ad36f61",
+      "started_ns": 11171027671611,
+      "tool": "svc__search",
+      "finished_ns": 11171029765418,
+      "status": 200,
+      "hit": "DOC-001"
+    },
+    {
+      "trace": "0c6e5f7df1114ad6ba71315d3944d192",
+      "started_ns": 11171029769267,
+      "tool": "svc__search",
+      "finished_ns": 11171031581939,
+      "status": 200,
+      "hit": "DOC-001"
+    },
+    {
+      "trace": "21e714c41d704510955399e2d4fa7c3d",
+      "started_ns": 11171031585526,
+      "tool": "svc__search",
+      "finished_ns": 11171032056377,
+      "status": 401
+    },
+    {
+      "trace": "a04ba18f6aa04d38a94a490879609332",
+      "started_ns": 11171032060863,
+      "tool": "svc__search",
+      "finished_ns": 11171032490686,
+      "status": 401
+    },
+    {
+      "trace": "25087771d0ca41fcb7b04fa6bd880c42",
+      "started_ns": 11171054054373,
+      "tool": "svc__search",
+      "finished_ns": 11171054620237,
+      "status": 403,
+      "reason": "tool_revoked"
+    },
+    {
+      "trace": "5858a476c944427bb45210f930948554",
+      "started_ns": 11171054627501,
+      "tool": "aux__search",
+      "finished_ns": 11171056591060,
+      "status": 200,
+      "hit": "DOC-001"
+    },
+    {
+      "trace": "598eb76fc6954b1abbaed9fdc0c62fdf",
+      "started_ns": 11171056594384,
+      "tool": "aux__search",
+      "finished_ns": 11171058758911,
+      "status": 200,
+      "hit": "DOC-001"
+    },
+    {
+      "trace": "efe7c158ffd14dbab4f69e6fcb5d528d",
+      "started_ns": 11171058765720,
+      "tool": "svc__search",
+      "finished_ns": 11171059343311,
+      "status": 403,
+      "reason": "tool_revoked"
+    }
+  ],
+  "peer": [
+    {
+      "trace": "fc58f985577a481c96728ca6d9f7a75e",
+      "port": 34235,
+      "entered_ns": 11171003494647
+    },
+    {
+      "trace": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+      "port": 34235,
+      "entered_ns": 11171004505976
+    },
+    {
+      "trace": "f0b4430c104345dc9e969b6b9ad36f61",
+      "port": 34235,
+      "entered_ns": 11171029297827
+    },
+    {
+      "trace": "0c6e5f7df1114ad6ba71315d3944d192",
+      "port": 34235,
+      "entered_ns": 11171031158483
+    },
+    {
+      "trace": "5858a476c944427bb45210f930948554",
+      "port": 35211,
+      "entered_ns": 11171056247699
+    },
+    {
+      "trace": "598eb76fc6954b1abbaed9fdc0c62fdf",
+      "port": 35211,
+      "entered_ns": 11171058037860
+    }
+  ],
+  "before": {
+    "control_epoch": "921a8b04d8973f445f2ef99cca7dcc58",
+    "role": "administrator",
+    "config_version": "first",
+    "config_sha256": "9c1400e1842e6bcfdb03ded3aa4607047a15cf972d97f875bdb34cea7a21e53c",
+    "authorization_generation": "first-auth",
+    "policy_version": "",
+    "catalog_version": "",
+    "fault_rule_version": "",
+    "faults_stopped": false,
+    "upstreams": [
+      {
+        "id": "svc",
+        "port": 34235,
+        "last_status": 200,
+        "circuit": 0,
+        "tools": [
+          {
+            "name": "svc__search",
+            "revoked": false
+          }
+        ]
+      },
+      {
+        "id": "aux",
+        "port": 35211,
+        "last_status": 200,
+        "circuit": 0,
+        "tools": [
+          {
+            "name": "aux__search",
+            "revoked": false
+          }
+        ]
+      }
+    ],
+    "revoked_tools": 0,
+    "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "submitted": 0,
+    "control_pending": false,
+    "completed": 0,
+    "result": "idle"
+  },
+  "reload_ns": 11171004580845,
+  "rotated": {
+    "control_epoch": "921a8b04d8973f445f2ef99cca7dcc58",
+    "role": "administrator",
+    "config_version": "second",
+    "config_sha256": "4bb41406b2f43d695a7d313c79cc3266992b07b698b4038d376ab9e3ffa7e475",
+    "authorization_generation": "second-auth",
+    "policy_version": "",
+    "catalog_version": "",
+    "fault_rule_version": "",
+    "faults_stopped": false,
+    "upstreams": [
+      {
+        "id": "svc",
+        "port": 34235,
+        "last_status": 200,
+        "circuit": 0,
+        "tools": [
+          {
+            "name": "svc__search",
+            "revoked": false
+          }
+        ]
+      },
+      {
+        "id": "aux",
+        "port": 35211,
+        "last_status": 200,
+        "circuit": 0,
+        "tools": [
+          {
+            "name": "aux__search",
+            "revoked": false
+          }
+        ]
+      }
+    ],
+    "revoked_tools": 0,
+    "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "submitted": 1,
+    "control_pending": false,
+    "completed": 1,
+    "result": "published"
+  },
+  "revoke_ns": 11171032492716,
+  "revoked": {
+    "control_epoch": "921a8b04d8973f445f2ef99cca7dcc58",
+    "role": "administrator",
+    "config_version": "second",
+    "config_sha256": "4bb41406b2f43d695a7d313c79cc3266992b07b698b4038d376ab9e3ffa7e475",
+    "authorization_generation": "second-auth",
+    "policy_version": "",
+    "catalog_version": "",
+    "fault_rule_version": "",
+    "faults_stopped": false,
+    "upstreams": [
+      {
+        "id": "svc",
+        "port": 34235,
+        "last_status": 200,
+        "circuit": 0,
+        "tools": [
+          {
+            "name": "svc__search",
+            "revoked": true
+          }
+        ]
+      },
+      {
+        "id": "aux",
+        "port": 35211,
+        "last_status": 200,
+        "circuit": 0,
+        "tools": [
+          {
+            "name": "aux__search",
+            "revoked": false
+          }
+        ]
+      }
+    ],
+    "revoked_tools": 1,
+    "revocation_generation": "87f17a2393a3bee78c48a3069f3f2032faa209de7cddc3ba8142e0e9963bef54",
+    "submitted": 2,
+    "control_pending": false,
+    "completed": 2,
+    "result": "published"
+  }
+}

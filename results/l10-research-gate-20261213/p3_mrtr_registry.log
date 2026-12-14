@@ -1,0 +1,9 @@
+security=QUARANTINE tool=@registry/left__search port=0 reason=definition_changed fingerprint=0da8f714041024474335f3fcb888d2df3f4a00564199740b6de3543dfd3691cb
+security=DENY tool=left__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/right__search port=0 reason=definition_changed fingerprint=91a267656556bf09c5afe943906a27e02694870e629abec9ced358662d923211
+security=DENY tool=right__search reason=definition_quarantined
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+{"sdk": "2.0.0", "completions": ["left__search", "right__search"], "left_business": [[3, null], [4, "left-1"]], "right_business": [[3, null], [4, "right-1"]]}

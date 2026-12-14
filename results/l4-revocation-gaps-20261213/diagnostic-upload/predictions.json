@@ -1,0 +1,78 @@
+[
+  {
+    "trace_id": "0c6e5f7df1114ad6ba71315d3944d192",
+    "request_span": "a045a894fd951be8",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "5858a476c944427bb45210f930948554",
+    "request_span": "7140247d847d5e99",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "a04ba18f6aa04d38a94a490879609332",
+    "request_span": "23ff04b06c282273",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "authentication_denied",
+        "phase": "authorization",
+        "server": "gateway",
+        "supporting_span": "4721beff2f08bc31",
+        "evidence": "observed",
+        "competing_explanation": null
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+    "request_span": "df046cb85243e429",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "policy_denied",
+        "phase": "authorization",
+        "server": "gateway",
+        "supporting_span": "7ae203291a77f150",
+        "evidence": "observed",
+        "competing_explanation": null
+      },
+      {
+        "boundary": "upstream_failure",
+        "server": "svc",
+        "supporting_span": "4680a365e2712f4f",
+        "evidence": "possible",
+        "competing_explanation": "transport or application"
+      }
+    ],
+    "observation_gaps": [
+      "failed_span_without_boundary_details"
+    ],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "efe7c158ffd14dbab4f69e6fcb5d528d",
+    "request_span": "1105b0e63b5d6d7b",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "policy_denied",
+        "phase": "authorization",
+        "server": "svc",
+        "supporting_span": "a2202ff789faf6f9",
+        "evidence": "observed",
+        "competing_explanation": null
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  }
+]

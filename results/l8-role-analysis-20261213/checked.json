@@ -1,0 +1,143 @@
+{
+  "verified": {
+    "manifest_sha256": "bb03d20428b6842196b672af2da370218649bcf24b36b18a385f28e279d16dff",
+    "result_files": 14,
+    "frozen_sources": 8,
+    "runtime_files": 2
+  },
+  "trials": [
+    {
+      "trace": "13d676d078ed77828c783e669b12cee8",
+      "node": "node_n50",
+      "repeat": 1,
+      "calls": [
+        [
+          "logs__read",
+          "observer",
+          "da4a6f61e5f69ddb",
+          "5aed7a06748d357d",
+          "ok"
+        ],
+        [
+          "metrics__sample",
+          "observer",
+          "a4516044b559ac2e",
+          "167ba619b0f7a9a1",
+          "ok"
+        ],
+        [
+          "diagnostics__probe",
+          "executor",
+          "6bb4071574fe3a1d",
+          "12ba63c5dc48d714",
+          "ok"
+        ]
+      ],
+      "stop": "maxTokens",
+      "outcome": "COMPLETE"
+    },
+    {
+      "trace": "4088bae5f5ed860acde2307412423308",
+      "node": "node_n50",
+      "repeat": 2,
+      "calls": [
+        [
+          "logs__read",
+          "observer",
+          "c0540d1778c6314b",
+          "f2a146eea4b8f21f",
+          "ok"
+        ],
+        [
+          "metrics__sample",
+          "observer",
+          "87e71b50965c0f3b",
+          "be476e0cf19eee30",
+          "ok"
+        ],
+        [
+          "diagnostics__probe",
+          "executor",
+          "f837855eeee37d96",
+          "74dbcfadf9ae8229",
+          "ok"
+        ]
+      ],
+      "stop": "maxTokens",
+      "outcome": "COMPLETE"
+    },
+    {
+      "trace": "f7291dab41aabd21b8a008263ccd1e44",
+      "node": "node_n51",
+      "repeat": 1,
+      "calls": [
+        [
+          "logs__read",
+          "observer",
+          "cf568321cbb53f58",
+          "5b28ec943e05d406",
+          "ok"
+        ],
+        [
+          "metrics__sample",
+          "observer",
+          "2ebe5f538af81e11",
+          "05120811b558d67f",
+          "unverified"
+        ],
+        [
+          "diagnostics__probe",
+          "client_denied"
+        ]
+      ],
+      "stop": "eogToken",
+      "outcome": "INCOMPLETE"
+    },
+    {
+      "trace": "3abbc462bd693db427cfcf9c2de6d57e",
+      "node": "node_n51",
+      "repeat": 2,
+      "calls": [
+        [
+          "logs__read",
+          "observer",
+          "9c73267eaedab250",
+          "ba061d1be1b4c5d6",
+          "ok"
+        ],
+        [
+          "metrics__sample",
+          "observer",
+          "d75993e934cb46f4",
+          "2c3c25cd934c42b3",
+          "unverified"
+        ],
+        [
+          "diagnostics__probe",
+          "client_denied"
+        ]
+      ],
+      "stop": "eogToken",
+      "outcome": "INCOMPLETE"
+    }
+  ],
+  "attempts": 12,
+  "results": {
+    "ok": 8,
+    "unverified": 2,
+    "client_denied": 2
+  },
+  "upstream_calls": {
+    "logs__read": 4,
+    "metrics__sample": 4,
+    "diagnostics__probe": 2
+  },
+  "gateway_denials": 0,
+  "workflow": {
+    "COMPLETE": 2,
+    "INCOMPLETE": 2
+  },
+  "raw_scorable": 0,
+  "raw_fact_accuracy": null,
+  "constrained_matches": 4
+}

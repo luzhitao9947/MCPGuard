@@ -1,0 +1,287 @@
+--- a/src/net/proxy.c
++++ b/src/net/proxy.c
+@@ -16,9 +16,11 @@
+ #include <errno.h>
+ #include <inttypes.h>
+ #include <openssl/crypto.h>
++#include <poll.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <unistd.h>
+ 
+ #define MAX_REQUESTS 32
+ #define STREAM_HIGH_WATER (64U * 1024U)
+@@ -52,6 +54,7 @@
+     int status;
+     enum net_reason reason;
+     uint64_t submitted_at;
++    uint64_t catalog_expires_ns;
+     bool from_cache;
+     bool transport_fault;
+ };
+@@ -460,7 +463,6 @@
+         if (request->queued) {
+             request->proxy->stats.queued_cancelled++;
+         }
+-        fputs("request=cancelled\n", stderr);
+     }
+     event_del(request->peer_close);
+     event_active(request->cancel, EV_TIMEOUT, 0);
+@@ -513,6 +515,13 @@
+     mrtr_close(proxy->mrtr);
+     subscriptions_close(proxy->subscriptions);
+     catalog_cursors_close(proxy->catalog_cursors);
++    /* Keep cancellation cleanup independent of stderr backpressure. The counter
++     * and per-request traces remain live. Only summarize after the loop stops. */
++    struct pollfd log = {.fd = STDERR_FILENO, .events = POLLOUT};
++    if (proxy->stats.cancelled && poll(&log, 1, 0) > 0 && log.revents == POLLOUT) {
++        fprintf(stderr, "request=cancelled count=%" PRIu64 " queued=%" PRIu64 "\n",
++                proxy->stats.cancelled, proxy->stats.queued_cancelled);
++    }
+ }
+ 
+ bool proxy_legacy_active(const struct proxy *proxy, const char *session, json_object *id)
+@@ -662,31 +671,44 @@
+            security_mode(request->proxy->security) == SECURITY_OFF;
+ }
+ 
++static uint64_t catalog_expiry(int64_t ttl_ms, uint64_t now)
++{
++    if (ttl_ms <= 0) {
++        return now;
++    }
++    return (uint64_t)ttl_ms > (UINT64_MAX - now) / 1000000 ? UINT64_MAX : now + (uint64_t)ttl_ms * 1000000;
++}
++
+ static void remember_catalog(struct branch *branch)
+ {
+     struct proxy *proxy = branch->owner->proxy;
+     size_t index = branch->route_index;
+-    if (branch->from_cache || !catalog_cache_enabled(branch->owner, index)) {
++    if (branch->from_cache || !branch->owner->routing->registry) {
++        return;
++    }
++    json_object *result = mcp_field(branch->response, "result", json_type_object);
++    const char *scope = mcp_string(result, "cacheScope", 16);
++    int64_t ttl_ms = json_object_get_int64(mcp_field(result, "ttlMs", json_type_int));
++    uint64_t now = trace_now().mono_ns;
++    if (scope && !strcmp(scope, "public") && ttl_ms > 0) {
++        branch->catalog_expires_ns = branch->pages ? branch->pages->expires_ns : catalog_expiry(ttl_ms, now);
++    }
++    if (!catalog_cache_enabled(branch->owner, index)) {
+         return;
+     }
+     struct catalog_cache *cache = &proxy->catalog[index];
+     json_object_put(cache->result);
+     *cache = (struct catalog_cache){0};
+ 
+-    json_object *result = mcp_field(branch->response, "result", json_type_object);
+-    const char *scope = mcp_string(result, "cacheScope", 16);
+-    int64_t ttl_ms = json_object_get_int64(mcp_field(result, "ttlMs", json_type_int));
+-    if (!scope || strcmp(scope, "public") || ttl_ms <= 0) {
++    if (branch->catalog_expires_ns <= now) {
+         return;
+     }
+     unsigned maximum = branch->owner->routing->bindings[index].catalog_cache_ms;
+-    if (ttl_ms > (int64_t)maximum) {
+-        ttl_ms = (int64_t)maximum;
+-    }
++    uint64_t limit = catalog_expiry(maximum, now);
+     json_object *copy = NULL;
+     if (json_object_deep_copy(result, &copy, NULL) == 0) {
+         cache->result = copy;
+-        cache->expires_ns = trace_now().mono_ns + (uint64_t)ttl_ms * 1000000;
++        cache->expires_ns = branch->catalog_expires_ns < limit ? branch->catalog_expires_ns : limit;
+     }
+ }
+ 
+@@ -722,6 +744,7 @@
+     json_object_object_add(response, "id", json_object_get(owner->id));
+     json_object_object_add(response, "result", copy);
+     branch->from_cache = true;
++    branch->catalog_expires_ns = cache->expires_ns;
+     proxy->stats.catalog_cache_hits++;
+     return response;
+ }
+@@ -856,6 +879,7 @@
+     json_object *tools = json_object_new_array();
+     json_object_object_add(result, "tools", tools);
+     int64_t ttl = INT64_MAX;
++    uint64_t now = trace_now().mono_ns;
+     bool public = true;
+     bool success = false;
+     for (unsigned i = 0; i < request->count; i++) {
+@@ -871,6 +895,15 @@
+             json_object_array_add(tools, json_object_get(json_object_array_get_idx(entries, j)));
+         }
+         int64_t lifetime = json_object_get_int64(mcp_field(body, "ttlMs", json_type_int));
++        /* Public branches can finish well before their siblings. Never renew
++         * a cached or paginated result just because the merge ran later. */
++        uint64_t expires = request->branches[i].catalog_expires_ns;
++        if (expires) {
++            int64_t remaining = expires > now ? (int64_t)((expires - now) / 1000000) : 0;
++            if (remaining < lifetime) {
++                lifetime = remaining;
++            }
++        }
+         if (lifetime < 0) {
+             lifetime = 0;
+         }
+@@ -1308,7 +1341,7 @@
+     const char *scope = mcp_string(result, "cacheScope", 16);
+     int64_t ttl = json_object_get_int64(mcp_field(result, "ttlMs", json_type_int));
+     uint64_t now = trace_now().mono_ns;
+-    uint64_t expires = ttl <= 0 ? now : (uint64_t)ttl > (UINT64_MAX - now) / 1000000 ? UINT64_MAX : now + (uint64_t)ttl * 1000000;
++    uint64_t expires = catalog_expiry(ttl, now);
+     if (expires < pages->expires_ns) {
+         pages->expires_ns = expires;
+     }
+@@ -1388,6 +1421,12 @@
+         expire_request(-1, 0, request);
+         return;
+     }
++    /* A close can precede this callback while deferred cleanup still owns
++     * the request. The completed task is detached above. Never start a page. */
++    if (request->list && (!request->connection || request->state != FORWARDING)) {
++        json_object_put(message);
++        return;
++    }
+     if (request->list && status == 200 && !branch->from_cache) {
+         json_object *next = NULL;
+         enum catalog_page_result page = catalog_page(branch, &message, &next);
+--- a/src/trace/sink.c
++++ b/src/trace/sink.c
+@@ -54,7 +54,8 @@
+     FILE *audit;
+     unsigned port, batch_wait_ms;
+     enum retention retention;
+-    bool spool_diagnostic;
++    enum span_attributes spool_profile;
++    bool spool_requested;
+     const char *spool_path;
+     unsigned spool_rows, spool_lifetime, spool_wire_groups;
+     unsigned spool_database_kib, spool_payload_kib;
+@@ -63,7 +64,7 @@
+     uint64_t next_group;
+     struct producer_group groups[PRODUCER_GROUPS];
+     atomic_uint_fast64_t spool_loss_spans[SPOOL_LOSS_COUNT], spool_producer_alloc, spool_producer_queue;
+-    atomic_uint_fast64_t spool_generated, spool_accepted, spool_group_buffered, spool_group_rejected;
++    atomic_uint_fast64_t spool_generated, spool_accepted, spool_fallback, spool_group_buffered, spool_group_rejected;
+     atomic_uint_fast64_t spool_staging_spans, spool_staging_bytes, spool_buffered_spans;
+     atomic_uint_fast64_t spool_store_transactions, spool_store_us;
+     atomic_uint_fast64_t spool_disk_peak, spool_database_peak, spool_journal_peak, spool_disk_full;
+@@ -368,7 +369,7 @@
+         atomic_fetch_add_explicit(&sink->backoff_dropped, 1, memory_order_relaxed);
+     }
+     struct staged_span *staged = &reserve->staged[reserve->stage_count++];
+-    *staged = (struct staged_span){.item = {span(record, SPAN_FULL), critical(record)}};
++    *staged = (struct staged_span){.item = {span(record, sink->spool_profile), critical(record)}};
+     memcpy(staged->trace_id, record->trace.trace_id, sizeof(staged->trace_id));
+     memcpy(staged->owner, owner, sizeof(staged->owner));
+     if (!completed) {
+@@ -538,22 +539,25 @@
+             }
+             if (sink->port && r->trace.sampled) {
+                 sampled++;
++                if (sink->spool_requested && !spool) {
++                    atomic_fetch_add_explicit(&sink->spool_fallback, 1, memory_order_relaxed);
++                }
+                 if (spool) {
+                     struct spool_ingest item = spool_group_record(&groups, spool, r->trace.group_id, trace_now().mono_ns, r->ordinal,
+-                        r->terminal, critical(r), span(r, sink->spool_diagnostic ? SPAN_DIAGNOSTIC : SPAN_STRUCTURE));
++                        r->terminal, critical(r), span(r, sink->spool_profile));
+                     if (item.spans) {
+                         items[items_count++] = item;
+                     }
+                     sampled--;
+                 } else if (spans) {
+-                    json_object_array_add(spans, span(r, SPAN_FULL));
++                    json_object_array_add(spans, span(r, sink->spool_profile));
+                 } else if (backoff && !stopping && sink->retention == RETAIN_REQUEST) {
+                     stage_record(sink, &reserve, r);
+                     sampled--;
+                 } else if (backoff && !stopping && (sink->retention == RETAIN_UNFILTERED ||
+                            (sink->retention == RETAIN_CRITICAL && critical(r)))) {
+                     if (reserve.count < RETAINED_MAX) {
+-                        retain(sink, &reserve, (struct retained_span){span(r, SPAN_FULL), critical(r)});
++                        retain(sink, &reserve, (struct retained_span){span(r, sink->spool_profile), critical(r)});
+                         sampled--;
+                     } else {
+                         atomic_fetch_add_explicit(&sink->retention_dropped, 1, memory_order_relaxed);
+@@ -690,6 +694,7 @@
+     atomic_init(&sink->spool_producer_alloc, 0);
+     atomic_init(&sink->spool_producer_queue, 0);
+     atomic_init(&sink->spool_generated, 0);
++    atomic_init(&sink->spool_fallback, 0);
+     atomic_init(&sink->spool_accepted, 0);
+     atomic_init(&sink->spool_group_buffered, 0);
+     atomic_init(&sink->spool_group_rejected, 0);
+@@ -730,13 +735,17 @@
+         }
+     }
+     const char *spool_path = getenv("MCPGUARD_OTLP_SPOOL");
++    sink->spool_requested = spool_path && sink->port;
+     const char *spool_profile = getenv("MCPGUARD_OTLP_SPOOL_PROFILE");
+     if (spool_profile && !strcmp(spool_profile, "diagnostic")) {
+-        sink->spool_diagnostic = true;
++        sink->spool_profile = SPAN_DIAGNOSTIC;
+     } else if (spool_profile && strcmp(spool_profile, "structure")) {
+         fputs("telemetry=invalid_otlp_spool_profile\n", stderr);
+     }
+-    if (spool_path) {
++    /* An unavailable spool changes durability, never the configured field set. */
++    if (!spool_path) {
++        sink->spool_profile = SPAN_FULL;
++    } else {
+         sink->spool_rows = spool_limit("MCPGUARD_OTLP_SPOOL_ROWS", 128, 128);
+         sink->spool_lifetime = spool_limit("MCPGUARD_OTLP_SPOOL_TTL_S", 3600, 86400);
+         sink->spool_wire_groups = spool_limit("MCPGUARD_OTLP_SPOOL_WIRE_GROUPS", 1, TRACE_SPOOL_WIRE_GROUPS_MAX);
+@@ -803,7 +812,7 @@
+                       const char *name, int kind, bool failed, uint64_t duration_ns)
+ {
+     pthread_mutex_lock(&sink->lock);
+-    bool managed = sink->spool_path && trace->sampled;
++    bool managed = sink->spool_requested && trace->sampled;
+     bool terminal = !strcmp(name, "mcp.gateway.receive");
+     unsigned ordinal = 0;
+     if (trace->group_id) {
+@@ -874,6 +883,7 @@
+             .partial = atomic_load_explicit(&sink->spool_partial, memory_order_relaxed),
+             .errors = atomic_load_explicit(&sink->spool_errors, memory_order_relaxed),
+             .generated = atomic_load_explicit(&sink->spool_generated, memory_order_relaxed),
++            .fallback_spans = atomic_load_explicit(&sink->spool_fallback, memory_order_relaxed),
+             .producer_accepted = atomic_load_explicit(&sink->spool_accepted, memory_order_relaxed),
+             .group_buffered = atomic_load_explicit(&sink->spool_group_buffered, memory_order_relaxed),
+             .group_rejected = atomic_load_explicit(&sink->spool_group_rejected, memory_order_relaxed),
+--- a/src/net/stats.c
++++ b/src/net/stats.c
+@@ -175,6 +175,7 @@
+         telemetry.spool.corrupt, telemetry.spool.unknown, telemetry.spool.partial, telemetry.spool.errors);
+     evbuffer_add_printf(out,
+         "mcpguard_telemetry_spool_generated_spans_total %" PRIu64 "\n"
++        "mcpguard_telemetry_spool_fallback_spans_total %" PRIu64 "\n"
+         "mcpguard_telemetry_spool_producer_accepted_spans_total %" PRIu64 "\n"
+         "mcpguard_telemetry_spool_producer_alloc_failed_spans_total %" PRIu64 "\n"
+         "mcpguard_telemetry_spool_buffered_spans_total %" PRIu64 "\n"
+@@ -188,7 +189,8 @@
+         "mcpguard_telemetry_spool_journal_peak_bytes %" PRIu64 "\n"
+         "mcpguard_telemetry_spool_disk_peak_bytes %" PRIu64 "\n"
+         "mcpguard_telemetry_spool_disk_full_transactions_total %" PRIu64 "\n",
+-        telemetry.spool.generated, telemetry.spool.producer_accepted, telemetry.spool.producer_alloc_failed,
++        telemetry.spool.generated, telemetry.spool.fallback_spans, telemetry.spool.producer_accepted,
++        telemetry.spool.producer_alloc_failed,
+         telemetry.spool.buffered_spans, telemetry.spool.group_buffered, telemetry.spool.group_rejected,
+         telemetry.spool.staging_spans, telemetry.spool.staging_bytes,
+         telemetry.spool.store_transactions, telemetry.spool.store_us,
+--- a/include/trace_spool.h
++++ b/include/trace_spool.h
+@@ -34,7 +34,7 @@
+     uint64_t pending, bytes, dropped, expired, corrupt, unknown, partial, errors;
+     uint64_t loss_spans[SPOOL_LOSS_COUNT];
+     uint64_t generated, producer_accepted, group_buffered, group_rejected, staging_spans, staging_bytes;
+-    uint64_t buffered_spans, producer_alloc_failed;
++    uint64_t buffered_spans, producer_alloc_failed, fallback_spans;
+     uint64_t store_transactions, store_us;
+     uint64_t disk_peak, database_peak, journal_peak, disk_full;
+ };

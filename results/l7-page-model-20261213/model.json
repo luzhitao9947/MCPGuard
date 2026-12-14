@@ -1,0 +1,198 @@
+{
+  "reference": {
+    "violation": null,
+    "states": 666,
+    "transitions": 1257,
+    "transition_counts": {
+      "holder_complete": 7,
+      "admit_2": 1,
+      "timer_arm_failed": 8,
+      "connection_closed": 58,
+      "authorization_revoked": 58,
+      "request_deadline": 58,
+      "queue_timeout": 14,
+      "admit_3": 1,
+      "right_next_page": 8,
+      "right_await_approval": 16,
+      "right_no_approval_pending": 16,
+      "send_complete": 146,
+      "closed_while_committed": 146,
+      "cancel_ready": 258,
+      "remove_closed_waiter": 18,
+      "left_next_page": 8,
+      "left_await_approval": 16,
+      "left_no_approval_pending": 16,
+      "admit_1": 6,
+      "approval_complete": 32,
+      "approval_at_deadline": 32,
+      "approval_at_queue_expiry": 4,
+      "upstream_after_close": 44,
+      "approval_after_close": 44,
+      "detached_reply": 242
+    },
+    "released_terminals": {
+      "timer_failure": 6,
+      "cancelled_before_commit": 26,
+      "revoked": 26,
+      "deadline": 26,
+      "queue_timeout": 10,
+      "catalog": 8
+    },
+    "detached_after_reap": {
+      "cancelled_before_commit": [
+        "admit_2",
+        "right_await_approval",
+        "connection_closed",
+        "cancel_ready",
+        "detached_reply"
+      ],
+      "revoked": [
+        "admit_2",
+        "right_await_approval",
+        "authorization_revoked",
+        "send_complete",
+        "detached_reply"
+      ],
+      "deadline": [
+        "admit_2",
+        "right_await_approval",
+        "request_deadline",
+        "send_complete",
+        "detached_reply"
+      ],
+      "queue_timeout": [
+        "admit_2",
+        "right_await_approval",
+        "queue_timeout",
+        "send_complete",
+        "detached_reply"
+      ],
+      "timer_failure": [
+        "admit_2",
+        "holder_complete",
+        "right_await_approval",
+        "timer_arm_failed",
+        "send_complete",
+        "detached_reply"
+      ]
+    }
+  },
+  "omit_release_control": {
+    "violation": "route_release_mismatch",
+    "path": [
+      "admit_2",
+      "right_await_approval",
+      "queue_timeout",
+      "send_complete"
+    ],
+    "before": {
+      "phase": "draining",
+      "other_holds_left": true,
+      "queued": false,
+      "reserved": true,
+      "waiting": 1,
+      "held": 2,
+      "transferring": 0,
+      "continued": 0,
+      "approved_or_finished": 0,
+      "callbacks": [
+        2
+      ],
+      "attached": 0,
+      "committed": "queue_timeout",
+      "route_acquires": [
+        0,
+        1
+      ],
+      "route_releases": [
+        0,
+        0
+      ],
+      "global_acquires": 1,
+      "global_releases": 0
+    },
+    "after": {
+      "phase": "released",
+      "other_holds_left": true,
+      "queued": false,
+      "reserved": false,
+      "waiting": 1,
+      "held": 0,
+      "transferring": 0,
+      "continued": 0,
+      "approved_or_finished": 0,
+      "callbacks": [
+        2
+      ],
+      "attached": 0,
+      "committed": "queue_timeout",
+      "route_acquires": [
+        0,
+        1
+      ],
+      "route_releases": [
+        0,
+        0
+      ],
+      "global_acquires": 1,
+      "global_releases": 1
+    }
+  },
+  "late_page_control": {
+    "violation": "post_terminal_page",
+    "path": [
+      "admit_2",
+      "connection_closed",
+      "right_late_next_page"
+    ],
+    "before": {
+      "phase": "cancelled",
+      "other_holds_left": true,
+      "queued": true,
+      "reserved": true,
+      "waiting": 1,
+      "held": 2,
+      "transferring": 2,
+      "continued": 0,
+      "approved_or_finished": 0,
+      "callbacks": [],
+      "attached": 0,
+      "committed": "",
+      "route_acquires": [
+        0,
+        1
+      ],
+      "route_releases": [
+        0,
+        0
+      ],
+      "global_acquires": 1,
+      "global_releases": 0
+    },
+    "after": {
+      "phase": "cancelled",
+      "other_holds_left": true,
+      "queued": true,
+      "reserved": true,
+      "waiting": 1,
+      "held": 2,
+      "transferring": 2,
+      "continued": 2,
+      "approved_or_finished": 0,
+      "callbacks": [],
+      "attached": 0,
+      "committed": "",
+      "route_acquires": [
+        0,
+        1
+      ],
+      "route_releases": [
+        0,
+        0
+      ],
+      "global_acquires": 1,
+      "global_releases": 0
+    }
+  },
+  "real_cases": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "config_version": "negative-response",
+  "upstreams": [
+    {
+      "id": "writer",
+      "port": 34259,
+      "protocol": "2026-07-28",
+      "tool": {
+        "name": "append",
+        "effect": "NON_IDEMPOTENT_WRITE"
+      }
+    }
+  ],
+  "authorization": {
+    "authorization_generation": "active",
+    "principals": [
+      {
+        "principal_id": "caller",
+        "tenant_id": "tenant",
+        "credential_sha256": "cc533579d647dc94c9b7d77e226cfec8842c0eb99cbbbacd192a75f316e79c72",
+        "credential_generation": 2,
+        "allowed_tools": [
+          "writer__append"
+        ],
+        "mrtr": true,
+        "subscriptions": false
+      }
+    ]
+  }
+}

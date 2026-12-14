@@ -1,0 +1,75 @@
+[
+  {
+    "id": 0,
+    "kind": "slow",
+    "step": 0,
+    "actor": 0,
+    "sent": false,
+    "client": "schedule_miss"
+  },
+  {
+    "id": 1,
+    "kind": "slow",
+    "step": 0,
+    "actor": 1,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 150,
+    "trace_id": "3c15c875e3bb495cbfdd0d373603bb6a",
+    "client_connect_us": 169,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": "160989",
+    "offer_to_result_us": 162559,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "92d9ba23d79776fc",
+        "event": "mcp.protocol.validate",
+        "duration_us": 16,
+        "failed": false
+      },
+      {
+        "span_id": "17c19c17daf4ab59",
+        "event": "mcp.upstream.request",
+        "duration_us": 160919,
+        "failed": false,
+        "server": "documents",
+        "method": "tools/call",
+        "connect_us": 144,
+        "first_byte_us": 160977
+      },
+      {
+        "span_id": "1a27a591684d72a5",
+        "event": "mcp.gateway.respond",
+        "duration_us": 117,
+        "failed": false
+      },
+      {
+        "span_id": "76f69695bd4558d0",
+        "event": "mcp.gateway.receive",
+        "duration_us": 161958,
+        "failed": false
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "slow",
+    "step": 0,
+    "actor": 0,
+    "sent": false,
+    "client": "capacity_miss"
+  },
+  {
+    "id": 3,
+    "kind": "slow",
+    "step": 0,
+    "actor": 1,
+    "sent": false,
+    "client": "capacity_miss"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "gateway_sha256": "345fd8b5ed4ac84cddf589a070df306c9231458397b777cc8d0131eb082503af",
+  "blocked_sync": {
+    "barrier": [
+      {
+        "event": "first_fsync_entered",
+        "time_ns": 9545801216064
+      },
+      {
+        "event": "upstream_call",
+        "id": 1,
+        "time_ns": 9545924518393
+      },
+      {
+        "event": "upstream_call",
+        "id": 2,
+        "time_ns": 9546049669623
+      },
+      {
+        "event": "upstream_call",
+        "id": 3,
+        "time_ns": 9546175010645
+      },
+      {
+        "event": "first_fsync_released",
+        "time_ns": 9546175399383
+      }
+    ],
+    "journal": {
+      "rows": 8,
+      "syncs": 7,
+      "largest_batch": 2
+    },
+    "writer_threads": 1
+  },
+  "misses": {
+    "schedule_miss": 1,
+    "answered": 1,
+    "capacity_miss": 2
+  },
+  "sync_failure_rejected": true,
+  "oversized_plan_rejected_before_allocation": true,
+  "rejected_journals": [
+    "missing",
+    "repeated",
+    "changed",
+    "truncated"
+  ]
+}

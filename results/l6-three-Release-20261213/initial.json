@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "config_version": "route-a",
+  "upstreams": [
+    {
+      "id": "writer",
+      "port": 41707,
+      "protocol": "2026-07-28",
+      "tool": {
+        "name": "append",
+        "effect": "NON_IDEMPOTENT_WRITE"
+      }
+    },
+    {
+      "id": "right",
+      "port": 40593,
+      "protocol": "2026-07-28",
+      "tool": {
+        "name": "search",
+        "effect": "READ_ONLY"
+      }
+    }
+  ],
+  "authorization": {
+    "authorization_generation": "auth-a",
+    "principals": [
+      {
+        "principal_id": "customer",
+        "tenant_id": "tenant",
+        "credential_sha256": "cc533579d647dc94c9b7d77e226cfec8842c0eb99cbbbacd192a75f316e79c72",
+        "credential_generation": 2,
+        "allowed_tools": [
+          "right__search",
+          "writer__append"
+        ],
+        "mrtr": true,
+        "subscriptions": false
+      }
+    ]
+  }
+}

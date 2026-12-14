@@ -1,0 +1,3454 @@
+[
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "8149c7dbf635475ab303c01fbe7092cd",
+        "spanId": "cddce0dfe79579a5",
+        "parentSpanId": "324f1775dabf167e",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373932443449",
+        "endTimeUnixNano": "1797102373932457691",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "8149c7dbf635475ab303c01fbe7092cd",
+        "spanId": "5c7083b235c6d599",
+        "parentSpanId": "324f1775dabf167e",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373932500547",
+        "endTimeUnixNano": "1797102373958370736",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "8149c7dbf635475ab303c01fbe7092cd",
+        "spanId": "3132d1f74e61b77a",
+        "parentSpanId": "324f1775dabf167e",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373958414492",
+        "endTimeUnixNano": "1797102373958520228",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "8149c7dbf635475ab303c01fbe7092cd",
+        "spanId": "324f1775dabf167e",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373931733933",
+        "endTimeUnixNano": "1797102373958545912",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2222,
+    "sha256": "d3891d14dbe684a109b04d156e4c32284472de9de94d79c8e0f6938592f34e95"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "a54d7723673f42899227142eb2297f03",
+        "spanId": "7597dae147f63de7",
+        "parentSpanId": "e798732e7513874a",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373958899641",
+        "endTimeUnixNano": "1797102373958912518",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "a54d7723673f42899227142eb2297f03",
+        "spanId": "62394bd6b964f1b2",
+        "parentSpanId": "e798732e7513874a",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373958928539",
+        "endTimeUnixNano": "1797102373961304270",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "c"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "tls_verification_failed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "a54d7723673f42899227142eb2297f03",
+        "spanId": "eafe089b20018b8b",
+        "parentSpanId": "e798732e7513874a",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373961692525",
+        "endTimeUnixNano": "1797102373961753070",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "a54d7723673f42899227142eb2297f03",
+        "spanId": "e798732e7513874a",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373958888503",
+        "endTimeUnixNano": "1797102373961757497",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2336,
+    "sha256": "cd2a903432c5e823ff66deacdb65dc48c4239009867a06ba168155650a981e8d"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "96aa519d2a1748928adf8b71493eefe9",
+        "spanId": "1e003f12982be343",
+        "parentSpanId": "050820ca612418c5",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373962069429",
+        "endTimeUnixNano": "1797102373962081346",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "96aa519d2a1748928adf8b71493eefe9",
+        "spanId": "f772ef0da205eeee",
+        "parentSpanId": "050820ca612418c5",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373962116237",
+        "endTimeUnixNano": "1797102373962456804",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "a"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "connect_failed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "96aa519d2a1748928adf8b71493eefe9",
+        "spanId": "f017cfd54e98109f",
+        "parentSpanId": "050820ca612418c5",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373962874214",
+        "endTimeUnixNano": "1797102373963024363",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "96aa519d2a1748928adf8b71493eefe9",
+        "spanId": "050820ca612418c5",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373962059887",
+        "endTimeUnixNano": "1797102373963031894",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2327,
+    "sha256": "da606d53e556ed5c3b3135e0fc8eb297518073b80a86ffc30f48620ba7ed7cf2"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "c582d40937f64b368d09fa5c6194a63d",
+        "spanId": "09ad37b1dd1fa69c",
+        "parentSpanId": "bd6118f1af66d498",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373989675371",
+        "endTimeUnixNano": "1797102373989687227",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "c582d40937f64b368d09fa5c6194a63d",
+        "spanId": "2e491802231b48f0",
+        "parentSpanId": "bd6118f1af66d498",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373989695930",
+        "endTimeUnixNano": "1797102373990893155",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "peer_closed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "421"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "c582d40937f64b368d09fa5c6194a63d",
+        "spanId": "7dd139df05118ec9",
+        "parentSpanId": "bd6118f1af66d498",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373991214477",
+        "endTimeUnixNano": "1797102373991273849",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "c582d40937f64b368d09fa5c6194a63d",
+        "spanId": "bd6118f1af66d498",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373989664828",
+        "endTimeUnixNano": "1797102373991278720",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2326,
+    "sha256": "b805d1e9b8a84199b95259c75f5a34ec09f917f2e4c0ca063c0977065e658159"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "ef6699e8245d4591b716e5411f6eb4d5",
+        "spanId": "8d6ba94f2e6006e7",
+        "parentSpanId": "6e944ffe428b9946",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373991570544",
+        "endTimeUnixNano": "1797102373991582441",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "ef6699e8245d4591b716e5411f6eb4d5",
+        "spanId": "bb02133911433ade",
+        "parentSpanId": "6e944ffe428b9946",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373991591831",
+        "endTimeUnixNano": "1797102373993318138",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "c"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "tls_verification_failed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "ef6699e8245d4591b716e5411f6eb4d5",
+        "spanId": "0d2c0fd01cb9d870",
+        "parentSpanId": "6e944ffe428b9946",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373993702170",
+        "endTimeUnixNano": "1797102373993760775",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "ef6699e8245d4591b716e5411f6eb4d5",
+        "spanId": "6e944ffe428b9946",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373991560386",
+        "endTimeUnixNano": "1797102373993765010",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2336,
+    "sha256": "619fcb8c8a5616ccadd2c7869d611fb2e1cd5fb150255cb37be28f483940d386"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "4029a18e25f84b99ae2239fe94524db3",
+        "spanId": "4b87e4dc7416e1f3",
+        "parentSpanId": "8e1cd0b853c1ac53",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373994189126",
+        "endTimeUnixNano": "1797102373994200568",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "4029a18e25f84b99ae2239fe94524db3",
+        "spanId": "8b23c18683f64e9f",
+        "parentSpanId": "8e1cd0b853c1ac53",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373994208614",
+        "endTimeUnixNano": "1797102373995131725",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.upstream.tool_error",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "421"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "4029a18e25f84b99ae2239fe94524db3",
+        "spanId": "3a329009ab60a7ef",
+        "parentSpanId": "8e1cd0b853c1ac53",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373995152526",
+        "endTimeUnixNano": "1797102373995249459",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "4029a18e25f84b99ae2239fe94524db3",
+        "spanId": "8e1cd0b853c1ac53",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373994178634",
+        "endTimeUnixNano": "1797102373995257564",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2349,
+    "sha256": "53d064ae8c823ac3925a5326a756286e4127563111683f466837f785d68ed105"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "fe4f9fb1f450472e889b3cc8099f4d6b",
+        "spanId": "f5fdae2f256f1546",
+        "parentSpanId": "ebc3ce70a5616bb8",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373995588661",
+        "endTimeUnixNano": "1797102373995599395",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "fe4f9fb1f450472e889b3cc8099f4d6b",
+        "spanId": "785bcb040554caa6",
+        "parentSpanId": "ebc3ce70a5616bb8",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373995606895",
+        "endTimeUnixNano": "1797102373996224735",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "a"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "connect_failed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "fe4f9fb1f450472e889b3cc8099f4d6b",
+        "spanId": "e54abb14e86df0c0",
+        "parentSpanId": "ebc3ce70a5616bb8",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373996596696",
+        "endTimeUnixNano": "1797102373996654603",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "fe4f9fb1f450472e889b3cc8099f4d6b",
+        "spanId": "ebc3ce70a5616bb8",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373995578806",
+        "endTimeUnixNano": "1797102373996658737",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2327,
+    "sha256": "f72db16502615f73bdc62fee5263e8ef70200fe3e6f35fb39a767ee8bbba000f"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "a1b49072bd07419e8a15b2d85e6069a9",
+        "spanId": "12b3e449f40b8477",
+        "parentSpanId": "1a1c5a5d724717d4",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373997327610",
+        "endTimeUnixNano": "1797102373997337253",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "a1b49072bd07419e8a15b2d85e6069a9",
+        "spanId": "956d2550bd1b16c8",
+        "parentSpanId": "1a1c5a5d724717d4",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373997369102",
+        "endTimeUnixNano": "1797102373997369800",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "d"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "dns_no_current_address"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "dns_admission"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "a1b49072bd07419e8a15b2d85e6069a9",
+        "spanId": "db0a0c0b648a0749",
+        "parentSpanId": "1a1c5a5d724717d4",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373997362017",
+        "endTimeUnixNano": "1797102373998944929",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "a"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "connect_failed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "a1b49072bd07419e8a15b2d85e6069a9",
+        "spanId": "b54cc9b72d3e85ae",
+        "parentSpanId": "1a1c5a5d724717d4",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373997353011",
+        "endTimeUnixNano": "1797102374000144651",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "503"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32001"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "365"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "a1b49072bd07419e8a15b2d85e6069a9",
+        "spanId": "c66a91c39acd5a66",
+        "parentSpanId": "1a1c5a5d724717d4",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373997365160",
+        "endTimeUnixNano": "1797102374000869501",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "c"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "tls_verification_failed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "a1b49072bd07419e8a15b2d85e6069a9",
+        "spanId": "3497bc39e4872d3a",
+        "parentSpanId": "1a1c5a5d724717d4",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373997342711",
+        "endTimeUnixNano": "1797102374001582327",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "b"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "a1b49072bd07419e8a15b2d85e6069a9",
+        "spanId": "66bbc510768db583",
+        "parentSpanId": "1a1c5a5d724717d4",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374001615045",
+        "endTimeUnixNano": "1797102374001669910",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "a1b49072bd07419e8a15b2d85e6069a9",
+        "spanId": "1a1c5a5d724717d4",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373997318099",
+        "endTimeUnixNano": "1797102374001671547",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 4849,
+    "sha256": "0f51eb6b0bd00c642f16621395b6eb4f3030ecf145617225c5c236b771490679"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "8290a93b6a7944ba85d80ef5c07d805d",
+        "spanId": "13dde8679ad92a70",
+        "parentSpanId": "9646f98af2b93eeb",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374001984904",
+        "endTimeUnixNano": "1797102374001995770",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "8290a93b6a7944ba85d80ef5c07d805d",
+        "spanId": "addf7742d31ec457",
+        "parentSpanId": "9646f98af2b93eeb",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374002002350",
+        "endTimeUnixNano": "1797102374002561525",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "503"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32001"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "421"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "8290a93b6a7944ba85d80ef5c07d805d",
+        "spanId": "3ab1a0f85c099ff4",
+        "parentSpanId": "9646f98af2b93eeb",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374002573816",
+        "endTimeUnixNano": "1797102374002614439",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "503"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32001"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "8290a93b6a7944ba85d80ef5c07d805d",
+        "spanId": "9646f98af2b93eeb",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374001974999",
+        "endTimeUnixNano": "1797102374002617441",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "503"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32001"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2433,
+    "sha256": "b3ab7674d33f86a47a9147d8d23a0e9415c22b47d01e8ed6bfbf3d6e6d4bffc1"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.security.inspect",
+        "traceId": "8d1b5121076249b687b40c3033ecac3c",
+        "spanId": "6df5ea441c5ea117",
+        "parentSpanId": "5abe43c06f9bc695",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374002928438",
+        "endTimeUnixNano": "1797102374003459549",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.security.decision",
+            "value": {
+              "stringValue": "DENY"
+            }
+          },
+          {
+            "key": "mcp.security.reason",
+            "value": {
+              "stringValue": "invalid_token"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "8d1b5121076249b687b40c3033ecac3c",
+        "spanId": "5abe43c06f9bc695",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374002928438",
+        "endTimeUnixNano": "1797102374003470860",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "401"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 913,
+    "sha256": "6de895880793ea336a683d518fdc73f3096cf899da8ade36d7e44495d6337043"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "45d27f90f96146d3b5a489b2dd24cb65",
+        "spanId": "cb22bd0408197759",
+        "parentSpanId": "fa6799a207656eaf",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374003803070",
+        "endTimeUnixNano": "1797102374003816635",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "45d27f90f96146d3b5a489b2dd24cb65",
+        "spanId": "1ddf3088b8fec576",
+        "parentSpanId": "fa6799a207656eaf",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374003824832",
+        "endTimeUnixNano": "1797102374003848069",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "d"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "dns_no_current_address"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "dns_admission"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "45d27f90f96146d3b5a489b2dd24cb65",
+        "spanId": "389812f4b21c4833",
+        "parentSpanId": "fa6799a207656eaf",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374004077505",
+        "endTimeUnixNano": "1797102374004232122",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "45d27f90f96146d3b5a489b2dd24cb65",
+        "spanId": "fa6799a207656eaf",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374003775517",
+        "endTimeUnixNano": "1797102374004237247",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2221,
+    "sha256": "11170464aefec3cee6100c9b442d0f522c027e91ae3500aada0f4a75ee7f54e9"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.security.inspect",
+        "traceId": "91740c83e8c4428f9895595ed58b0d51",
+        "spanId": "9a09cd43d2386d56",
+        "parentSpanId": "7b77902b0edb2cd9",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374007648975",
+        "endTimeUnixNano": "1797102374008274473",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.security.decision",
+            "value": {
+              "stringValue": "DENY"
+            }
+          },
+          {
+            "key": "mcp.security.reason",
+            "value": {
+              "stringValue": "invalid_token"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "91740c83e8c4428f9895595ed58b0d51",
+        "spanId": "7b77902b0edb2cd9",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374007648975",
+        "endTimeUnixNano": "1797102374008286491",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "401"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 913,
+    "sha256": "83d88f20de7944758f33fb041037f931a682ab8783ce473fe76f6a1008586efe"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "7301dcc5747547afa78c2294deaee7f9",
+        "spanId": "f2d0034d297af18e",
+        "parentSpanId": "9db14f00ca356512",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374008610369",
+        "endTimeUnixNano": "1797102374008620930",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "7301dcc5747547afa78c2294deaee7f9",
+        "spanId": "e3236c4077c84724",
+        "parentSpanId": "9db14f00ca356512",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374008658008",
+        "endTimeUnixNano": "1797102374008658706",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "d"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "dns_no_current_address"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "dns_admission"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "7301dcc5747547afa78c2294deaee7f9",
+        "spanId": "187fff99b2e96294",
+        "parentSpanId": "9db14f00ca356512",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374008648782",
+        "endTimeUnixNano": "1797102374010450547",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "a"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "connect_failed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "7301dcc5747547afa78c2294deaee7f9",
+        "spanId": "1c45700c6ddb4f34",
+        "parentSpanId": "9db14f00ca356512",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374008639515",
+        "endTimeUnixNano": "1797102374011949281",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "503"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32001"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "365"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "7301dcc5747547afa78c2294deaee7f9",
+        "spanId": "002eb42a04c88710",
+        "parentSpanId": "9db14f00ca356512",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374008653890",
+        "endTimeUnixNano": "1797102374012598506",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "c"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "tls_verification_failed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "7301dcc5747547afa78c2294deaee7f9",
+        "spanId": "be2cd1487a826a95",
+        "parentSpanId": "9db14f00ca356512",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374008626586",
+        "endTimeUnixNano": "1797102374012976508",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "b"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "7301dcc5747547afa78c2294deaee7f9",
+        "spanId": "6f9705c1ed4913a6",
+        "parentSpanId": "9db14f00ca356512",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374012995981",
+        "endTimeUnixNano": "1797102374013048647",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "7301dcc5747547afa78c2294deaee7f9",
+        "spanId": "9db14f00ca356512",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374008601791",
+        "endTimeUnixNano": "1797102374013050175",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 4849,
+    "sha256": "d6b65a699770521475a1fe6fac199b3351c60b70d83499b104a718fe21ef9083"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "8dc39ce36cb7441caa70e0dcdf06bd1d",
+        "spanId": "9ab6a19a55f37e11",
+        "parentSpanId": "0b80498d79a285e6",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374015953882",
+        "endTimeUnixNano": "1797102374015964949",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "8dc39ce36cb7441caa70e0dcdf06bd1d",
+        "spanId": "5ee5d23d959f35e1",
+        "parentSpanId": "0b80498d79a285e6",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374015971981",
+        "endTimeUnixNano": "1797102374015972800",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "d"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "dns_no_current_address"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "dns_admission"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "8dc39ce36cb7441caa70e0dcdf06bd1d",
+        "spanId": "6efe267ad1c97241",
+        "parentSpanId": "0b80498d79a285e6",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374016419440",
+        "endTimeUnixNano": "1797102374016479218",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "8dc39ce36cb7441caa70e0dcdf06bd1d",
+        "spanId": "0b80498d79a285e6",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374015944646",
+        "endTimeUnixNano": "1797102374016483163",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2221,
+    "sha256": "8c224ec8b1323c44e1c361fac0dbc104e2471d9ad38b961e449aca94631aa8e8"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "ab5adc0ef0c4427784eab911f4061c3b",
+        "spanId": "6670138f194f6901",
+        "parentSpanId": "be143e95999624fa",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374016927649",
+        "endTimeUnixNano": "1797102374016941944",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "ab5adc0ef0c4427784eab911f4061c3b",
+        "spanId": "7b16a4c1a0ac535b",
+        "parentSpanId": "be143e95999624fa",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374016947993",
+        "endTimeUnixNano": "1797102374018020992",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "peer_closed"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": false
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "421"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "ab5adc0ef0c4427784eab911f4061c3b",
+        "spanId": "9dd167337efb0291",
+        "parentSpanId": "be143e95999624fa",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374018602416",
+        "endTimeUnixNano": "1797102374018766484",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "ab5adc0ef0c4427784eab911f4061c3b",
+        "spanId": "be143e95999624fa",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374016918716",
+        "endTimeUnixNano": "1797102374018776326",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "502"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32603"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2326,
+    "sha256": "9959f77c26b0e40845b0437f98e67a505f79f0698084059426751ca929a80c09"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "44b55083c9e94753ae9630a9f4a6a89b",
+        "spanId": "62adec4650e5a4b5",
+        "parentSpanId": "5659c0a1b7b5fedc",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374019152954",
+        "endTimeUnixNano": "1797102374019164507",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "44b55083c9e94753ae9630a9f4a6a89b",
+        "spanId": "66ba6a33efc448de",
+        "parentSpanId": "5659c0a1b7b5fedc",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374019171558",
+        "endTimeUnixNano": "1797102374019946158",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.upstream.tool_error",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "421"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "44b55083c9e94753ae9630a9f4a6a89b",
+        "spanId": "00a8ed566588516b",
+        "parentSpanId": "5659c0a1b7b5fedc",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374019964499",
+        "endTimeUnixNano": "1797102374020010296",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "44b55083c9e94753ae9630a9f4a6a89b",
+        "spanId": "5659c0a1b7b5fedc",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374019142170",
+        "endTimeUnixNano": "1797102374020013099",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2349,
+    "sha256": "1cac9aade8d6ab6641541ba2503845d07a6efeaabcf7dc57d7f1fc50cf22644f"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "6392e54f1e7e421a854e5bb0b231ef27",
+        "spanId": "27b6d45ddab2287a",
+        "parentSpanId": "ae7cbd215fda5ccc",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374021067372",
+        "endTimeUnixNano": "1797102374021087524",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "6392e54f1e7e421a854e5bb0b231ef27",
+        "spanId": "cfa38a76cc529318",
+        "parentSpanId": "ae7cbd215fda5ccc",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374021099582",
+        "endTimeUnixNano": "1797102374022588775",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "503"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32001"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.uploaded_bytes",
+            "value": {
+              "intValue": "421"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "6392e54f1e7e421a854e5bb0b231ef27",
+        "spanId": "336b87c2438047e6",
+        "parentSpanId": "ae7cbd215fda5ccc",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374022599752",
+        "endTimeUnixNano": "1797102374022644649",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "503"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32001"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "6392e54f1e7e421a854e5bb0b231ef27",
+        "spanId": "ae7cbd215fda5ccc",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374021049334",
+        "endTimeUnixNano": "1797102374022648574",
+        "status": {
+          "code": 2
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "503"
+            }
+          },
+          {
+            "key": "mcp.error.code",
+            "value": {
+              "intValue": "-32001"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "unknown"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2433,
+    "sha256": "c56847be4e69e5a228d381e32448824d3d9024f97b5373d469445d974ec01f7b"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "ab201896b43e451c8fa98e173af75e66",
+        "spanId": "206d87c805761b32",
+        "parentSpanId": "ff9f5c0e05770ae5",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373963356445",
+        "endTimeUnixNano": "1797102373963366573",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "ab201896b43e451c8fa98e173af75e66",
+        "spanId": "cb247a19bcbad7f9",
+        "parentSpanId": "ff9f5c0e05770ae5",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373963373042",
+        "endTimeUnixNano": "1797102373989229649",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "e"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "ab201896b43e451c8fa98e173af75e66",
+        "spanId": "d430b63b6f3aeebe",
+        "parentSpanId": "ff9f5c0e05770ae5",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373989246145",
+        "endTimeUnixNano": "1797102373989309045",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "ab201896b43e451c8fa98e173af75e66",
+        "spanId": "ff9f5c0e05770ae5",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102373963347520",
+        "endTimeUnixNano": "1797102373989321750",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2222,
+    "sha256": "938d4fb02286fc74de26011885b1485d85c470da410f2dfd6bd9982b531ab8aa"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "40f32a48d0c8484cb1bc6ea55ff5a472",
+        "spanId": "6db803d2f92814d0",
+        "parentSpanId": "4425e18aa43e0a52",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374004626330",
+        "endTimeUnixNano": "1797102374004636589",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "40f32a48d0c8484cb1bc6ea55ff5a472",
+        "spanId": "7993ae433daef479",
+        "parentSpanId": "4425e18aa43e0a52",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374004642159",
+        "endTimeUnixNano": "1797102374007185183",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "b"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "40f32a48d0c8484cb1bc6ea55ff5a472",
+        "spanId": "765618fe557d01bd",
+        "parentSpanId": "4425e18aa43e0a52",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374007198202",
+        "endTimeUnixNano": "1797102374007249461",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "40f32a48d0c8484cb1bc6ea55ff5a472",
+        "spanId": "4425e18aa43e0a52",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374004617638",
+        "endTimeUnixNano": "1797102374007257819",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2222,
+    "sha256": "5605ab0a49da8d3331df0e33bbd9b6d9719ed0686c0ec4ca569d23a00ef8f5fd"
+  },
+  {
+    "accepted": true,
+    "spans": [
+      {
+        "name": "mcp.protocol.validate",
+        "traceId": "15159bf624d940ffb50937a761b01fc5",
+        "spanId": "06c816bbc7b75056",
+        "parentSpanId": "3d737c375979e05b",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374013347001",
+        "endTimeUnixNano": "1797102374013358059",
+        "status": {
+          "code": 0
+        }
+      },
+      {
+        "name": "mcp.upstream.request",
+        "traceId": "15159bf624d940ffb50937a761b01fc5",
+        "spanId": "1604b69565c4b467",
+        "parentSpanId": "3d737c375979e05b",
+        "kind": 3,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374013369247",
+        "endTimeUnixNano": "1797102374015409265",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "mcp.upstream.name",
+            "value": {
+              "stringValue": "b"
+            }
+          },
+          {
+            "key": "mcp.transport.result",
+            "value": {
+              "stringValue": "ok"
+            }
+          },
+          {
+            "key": "mcp.transport.phase",
+            "value": {
+              "stringValue": "modern"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.transport.submitted",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_headers",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "mcp.transport.response_body",
+            "value": {
+              "boolValue": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.respond",
+        "traceId": "15159bf624d940ffb50937a761b01fc5",
+        "spanId": "99e11ca0fecca253",
+        "parentSpanId": "3d737c375979e05b",
+        "kind": 1,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374015434020",
+        "endTimeUnixNano": "1797102374015535720",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mcp.gateway.receive",
+        "traceId": "15159bf624d940ffb50937a761b01fc5",
+        "spanId": "3d737c375979e05b",
+        "parentSpanId": "1234567890abcdef",
+        "kind": 2,
+        "flags": 1,
+        "startTimeUnixNano": "1797102374013337411",
+        "endTimeUnixNano": "1797102374015545179",
+        "status": {
+          "code": 0
+        },
+        "attributes": [
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          },
+          {
+            "key": "mcp.response.commit",
+            "value": {
+              "stringValue": "final"
+            }
+          },
+          {
+            "key": "mcp.response.termination",
+            "value": {
+              "stringValue": "completed"
+            }
+          },
+          {
+            "key": "mcp.tool.outcome",
+            "value": {
+              "stringValue": "response_received"
+            }
+          }
+        ]
+      }
+    ],
+    "bytes": 2222,
+    "sha256": "45ae1aa5e2f81002ffe5f4da80d835b57700654fa6550f3b01dde9baeedf875d"
+  }
+]

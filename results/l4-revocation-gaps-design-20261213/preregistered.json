@@ -1,0 +1,22 @@
+{
+  "dataset": "isolated-authorization-revocation-telemetry-holdout-20261213",
+  "scope": "One small Release loopback run per profile. Full policy inspection, two approved read-only document peers. No performance or root cause claims.",
+  "arms": ["diagnostic-upload", "boundary"],
+  "seed": 91374821,
+  "settings": {
+    "MCPGUARD_OTLP_SPOOL_ROWS": "32",
+    "MCPGUARD_OTLP_SPOOL_DATABASE_KIB": "256",
+    "MCPGUARD_OTLP_SPOOL_PAYLOAD_KIB": "64",
+    "MCPGUARD_OTLP_SPOOL_WIRE_GROUPS": "1"
+  },
+  "cases": {
+    "inflight_rotation": [["gateway", "policy_denied"]],
+    "expired_credential": [["gateway", "authentication_denied"]],
+    "replacement_credential": [],
+    "tool_revocation": [["gateway", "policy_denied"]],
+    "other_tool": []
+  },
+  "design": "One enrollment excluded per arm. Each case is paired with real OTLP HTTP 200 and 503 delivery outcomes assigned before collection. Fresh opaque UUIDs, paired across profiles. Shuffle within each causal block and shuffle the frozen classifier input separately. Publish the generation change while both held calls are active. Check revoked principal 403, old token 401 and rotated token success. Next publish a tool revocation and check a distinct principal's denied and unaffected calls. Authorization is enforced at gateway, irrespective of upstream target.",
+  "oracle": "Only acknowledged OTLP spans for measured IDs are projected to frozen O7 events and fields. Drop timing, identities other than opaque trace and span ids and observed upstream names, and security reason values except invalid_token. No workload order, injection labels, control-plane receipts, local audit, peer records or denied uploads in prediction. Report strict gateway-boundary accuracy even if policy denial gets attributed to the target service.",
+  "primary": "Score exact observed server-boundary pair sets and true HEALTHY for controls. Include every offered request. Report explicit ABSTAIN separately from absent output, both reduce coverage. Report false healthy and normal false alarms, precision, recall, F1, exact, selective accuracy, bytes and CLI elapsed time. Stratify by real receipt status. Reconcile requests, peer dispatches, all posted span ids, audit, exporter counters and drain gauges before scoring."
+}

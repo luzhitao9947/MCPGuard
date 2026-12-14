@@ -1,0 +1,150 @@
+{
+  "cases": {
+    "6c66deb9b92a47d3ac5460e8b7fd13c0": "upstream_http",
+    "a7b7c16ffaa34da289f2cbe443844e63": "tool_error",
+    "d1e98bfdde4546b4be8db99e5f5b9f40": "dns_no_current_address",
+    "e46a44d7692b46b2ad5a36e5770d7ce0": "connect_failure",
+    "c75d6fd6df9f4b68802e02bd3bb58cc9": "slow",
+    "3cb03e15a0f0489291adef4799c913ff": "tls_verification_failed",
+    "ce40d3fac29c43d9926a4bdd7493c04b": "response_missing",
+    "f3a31cf148e447dc9dd27691d9fdb749": "slow",
+    "6664dfb8aa82460bbfece61b283b9364": "connect_failure",
+    "28c930235eb7436e8cfe58fe838af044": "authentication_denied",
+    "4a396aa8d6f9469caddb78229224ee29": "dns_no_current_address",
+    "3014eae7fbf44453bb7537267029c9bf": "healthy",
+    "d17e040a729e42ce96bac3a17d622431": "response_missing",
+    "2603296a473849e196d6d0db9b817486": "authentication_denied",
+    "7413cc39971544039403b68acf2a1b97": "tool_error",
+    "916a6b41dfbc4f908caa9a02fd72ed5d": "healthy",
+    "b2707bd5d2be45bd91a1d9586cdf5cb4": "tls_verification_failed",
+    "f941c6c57a244e839359dca2221dd0cf": "upstream_http",
+    "8f0ccf79719d43f6870148b03a6ed417": "compound",
+    "776cf238924e4c9aaa0ca46276315988": "compound"
+  },
+  "expected": {
+    "6c66deb9b92a47d3ac5460e8b7fd13c0": [
+      [
+        "a",
+        "upstream_http"
+      ]
+    ],
+    "a7b7c16ffaa34da289f2cbe443844e63": [
+      [
+        "a",
+        "tool_error"
+      ]
+    ],
+    "d1e98bfdde4546b4be8db99e5f5b9f40": [
+      [
+        "d",
+        "dns_no_current_address"
+      ]
+    ],
+    "e46a44d7692b46b2ad5a36e5770d7ce0": [
+      [
+        "b",
+        "connect_failure"
+      ]
+    ],
+    "c75d6fd6df9f4b68802e02bd3bb58cc9": [],
+    "3cb03e15a0f0489291adef4799c913ff": [
+      [
+        "c",
+        "tls_verification_failed"
+      ]
+    ],
+    "ce40d3fac29c43d9926a4bdd7493c04b": [
+      [
+        "a",
+        "response_missing"
+      ]
+    ],
+    "f3a31cf148e447dc9dd27691d9fdb749": [],
+    "6664dfb8aa82460bbfece61b283b9364": [
+      [
+        "b",
+        "connect_failure"
+      ]
+    ],
+    "28c930235eb7436e8cfe58fe838af044": [
+      [
+        "gateway",
+        "authentication_denied"
+      ]
+    ],
+    "4a396aa8d6f9469caddb78229224ee29": [
+      [
+        "d",
+        "dns_no_current_address"
+      ]
+    ],
+    "3014eae7fbf44453bb7537267029c9bf": [],
+    "d17e040a729e42ce96bac3a17d622431": [
+      [
+        "a",
+        "response_missing"
+      ]
+    ],
+    "2603296a473849e196d6d0db9b817486": [
+      [
+        "gateway",
+        "authentication_denied"
+      ]
+    ],
+    "7413cc39971544039403b68acf2a1b97": [
+      [
+        "a",
+        "tool_error"
+      ]
+    ],
+    "916a6b41dfbc4f908caa9a02fd72ed5d": [],
+    "b2707bd5d2be45bd91a1d9586cdf5cb4": [
+      [
+        "c",
+        "tls_verification_failed"
+      ]
+    ],
+    "f941c6c57a244e839359dca2221dd0cf": [
+      [
+        "a",
+        "upstream_http"
+      ]
+    ],
+    "8f0ccf79719d43f6870148b03a6ed417": [
+      [
+        "a",
+        "upstream_http"
+      ],
+      [
+        "b",
+        "connect_failure"
+      ],
+      [
+        "c",
+        "tls_verification_failed"
+      ],
+      [
+        "d",
+        "dns_no_current_address"
+      ]
+    ],
+    "776cf238924e4c9aaa0ca46276315988": [
+      [
+        "a",
+        "upstream_http"
+      ],
+      [
+        "b",
+        "connect_failure"
+      ],
+      [
+        "c",
+        "tls_verification_failed"
+      ],
+      [
+        "d",
+        "dns_no_current_address"
+      ]
+    ]
+  }
+}

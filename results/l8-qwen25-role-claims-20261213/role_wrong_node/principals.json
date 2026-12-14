@@ -1,0 +1,28 @@
+{
+  "authorization_generation": "roles",
+  "principals": [
+    {
+      "principal_id": "observer",
+      "tenant_id": "monitoring",
+      "credential_sha256": "cc533579d647dc94c9b7d77e226cfec8842c0eb99cbbbacd192a75f316e79c72",
+      "credential_generation": 2,
+      "allowed_tools": [
+        "logs__read",
+        "metrics__sample"
+      ],
+      "mrtr": true,
+      "subscriptions": false
+    },
+    {
+      "principal_id": "executor",
+      "tenant_id": "diagnostics",
+      "credential_sha256": "f0e02e857a3888ec87d1e35433ddc8953442d28a7214723c066385521e77d410",
+      "credential_generation": 2,
+      "allowed_tools": [
+        "diagnostics__probe"
+      ],
+      "mrtr": true,
+      "subscriptions": false
+    }
+  ]
+}

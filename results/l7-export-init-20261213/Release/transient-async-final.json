@@ -1,0 +1,79 @@
+{
+  "receiver": [
+    {
+      "arrived_ns": 10343868029048,
+      "action": "confirm",
+      "body_bytes": 1173,
+      "spans": [
+        {
+          "name": "mcp.protocol.validate",
+          "traceId": "81b49fd30d080cee108d56b4ea4a8c06",
+          "spanId": "619bc7faad304699",
+          "parentSpanId": "325914cb48946e5c",
+          "kind": 1,
+          "flags": 1,
+          "startTimeUnixNano": "1797105138137085620",
+          "endTimeUnixNano": "1797105138137104565",
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "name": "mcp.upstream.request",
+          "traceId": "81b49fd30d080cee108d56b4ea4a8c06",
+          "spanId": "65c844757a4f2993",
+          "parentSpanId": "325914cb48946e5c",
+          "kind": 3,
+          "flags": 1,
+          "startTimeUnixNano": "1797105138137140302",
+          "endTimeUnixNano": "1797105138137706418",
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "name": "mcp.gateway.respond",
+          "traceId": "81b49fd30d080cee108d56b4ea4a8c06",
+          "spanId": "f2adf82a889bba13",
+          "parentSpanId": "325914cb48946e5c",
+          "kind": 1,
+          "flags": 1,
+          "startTimeUnixNano": "1797105138137738723",
+          "endTimeUnixNano": "1797105138137811943",
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "name": "mcp.gateway.receive",
+          "traceId": "81b49fd30d080cee108d56b4ea4a8c06",
+          "spanId": "325914cb48946e5c",
+          "kind": 2,
+          "flags": 1,
+          "startTimeUnixNano": "1797105138136498907",
+          "endTimeUnixNano": "1797105138137850753",
+          "status": {
+            "code": 0
+          }
+        }
+      ]
+    }
+  ],
+  "ledger": {
+    "groups": [
+      [
+        2,
+        4,
+        4
+      ]
+    ],
+    "wire": [
+      [
+        2,
+        1,
+        4,
+        4
+      ]
+    ]
+  }
+}

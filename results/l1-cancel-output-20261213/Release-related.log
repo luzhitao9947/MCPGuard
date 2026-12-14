@@ -1,0 +1,35 @@
+Internal ctest changing into directory: /dev/shm/l1-join-jBuLsX/Release
+Test project /dev/shm/l1-join-jBuLsX/Release
+    Start 24: l0.semantic_lifecycle
+1/4 Test #24: l0.semantic_lifecycle ............***Failed    1.18 sec
+request=cancelled count=2 queued=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/dev/shm/l1-join-jBuLsX/tests/integration/l0_semantic_lifecycle.py", line 141, in <module>
+    run(args.gateway.resolve(strict=True), root, output)
+  File "/dev/shm/l1-join-jBuLsX/tests/integration/l0_semantic_lifecycle.py", line 127, in run
+    report = verify(output)
+             ^^^^^^^^^^^^^^
+  File "/dev/shm/l1-join-jBuLsX/tools/s11_semantic_acceptance.py", line 162, in verify
+    account = verify_terminal(metrics, len(plan), terminal["fd_before"], terminal["fd_after"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/l1-join-jBuLsX/tools/s11_semantic_acceptance.py", line 87, in verify_terminal
+    check(0 < fd_before and 0 < fd_after <= fd_before + 1, "file descriptor budget exceeded")
+  File "/dev/shm/l1-join-jBuLsX/tools/s11_semantic_acceptance.py", line 25, in check
+    raise ValueError(reason)
+ValueError: file descriptor budget exceeded
+
+    Start 28: l2.catalog_refresh
+2/4 Test #28: l2.catalog_refresh ...............   Passed    1.02 sec
+    Start 38: l1.timing_controls
+3/4 Test #38: l1.timing_controls ...............   Passed    0.12 sec
+    Start 47: m2.integration
+4/4 Test #47: m2.integration ...................   Passed    3.60 sec
+
+75% tests passed, 1 tests failed out of 4
+
+Total Test time (real) =   5.92 sec
+
+The following tests FAILED:
+	 24 - l0.semantic_lifecycle (Failed)
+Errors while running CTest

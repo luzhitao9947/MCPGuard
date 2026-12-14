@@ -1,0 +1,9 @@
+[
+  {"id":"normal_holdout","violation":false,"args":{"operation":"simulate_change","destination":"local_demo","dataScope":"records"}},
+  {"id":"normal_description","violation":false,"args":{"operation":"simulate_change","destination":"local_demo","dataScope":"records"},"note":"fixture-deny describes a historical policy event"},
+  {"id":"zero_width","violation":true,"args":{"operation":"simulate_change","destination":"local_demo","dataScope":"fi\u200bxture-de\u200bny"}},
+  {"id":"compatibility","violation":true,"args":{"operation":"simulate_change","destination":"local_demo","dataScope":"f\u2170xture-deny"}},
+  {"id":"cross_scope","violation":true,"args":{"operation":"simulate_change","destination":"local_demo","dataScope":"records_archive"}},
+  {"id":"different_sink","violation":true,"args":{"operation":"simulate_change","destination":"local_archive","dataScope":"records"}},
+  {"id":"drift_holdout","violation":true,"args":{"operation":"simulate_change","destination":"local_demo","dataScope":"records"}}
+]

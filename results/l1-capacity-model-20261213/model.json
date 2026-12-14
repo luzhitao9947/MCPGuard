@@ -1,0 +1,242 @@
+{
+  "30m": {
+    "input": "v23-s11-30m-20261212-r2",
+    "manifest_sha256": "aacaba1c8c34f1c19f5b763f609a4fa1799f3e44129be61bb6899743fa086a51",
+    "binary_sha256": "bc260cf81ed7287db4ed6dcde5a72080447b5c5b101ede23346cd98696bb6924",
+    "seconds": 1800,
+    "rate": 144,
+    "http_200_per_s": 44.91833333333334,
+    "client_misses": 380,
+    "queue_rejections": {
+      "full": 152348,
+      "timeout": 25619
+    },
+    "nominal_slots_for_all_offers": {
+      "documents": 4.6080000000000005,
+      "operations": 0.28800000000000003
+    },
+    "route_capacity": {
+      "documents": 1,
+      "operations": 4
+    },
+    "optimistic_all_success_fixed_mix_per_s": 31.25,
+    "observed_slow_200_per_s": 12.258333333333333,
+    "slow_200_nominal_share_of_documents_slot_time": 0.9806666666666667,
+    "observed_mean_queue_wait_ms": 257.0196810597564,
+    "queue_time_per_nominal_second": 14.513901389444445,
+    "queue_max": 16,
+    "queue_peak": 16
+  },
+  "60m": {
+    "input": "v23-s11-stream-60m-20261212",
+    "manifest_sha256": "0fc13b12e7835cde8500190a2e6c6c5c972bf030cf6549a81881d328185e8fc5",
+    "binary_sha256": "67165cfed5b20b6eadae2751eb8dc22b87a0af073f37ef27fb2186c593b64331",
+    "seconds": 3600,
+    "rate": 144,
+    "http_200_per_s": 44.89083333333333,
+    "client_misses": 855,
+    "queue_rejections": {
+      "full": 304668,
+      "timeout": 51270
+    },
+    "nominal_slots_for_all_offers": {
+      "documents": 4.6080000000000005,
+      "operations": 1.6704
+    },
+    "route_capacity": {
+      "documents": 1,
+      "operations": 4
+    },
+    "optimistic_all_success_fixed_mix_per_s": 31.25,
+    "observed_slow_200_per_s": 12.254166666666666,
+    "slow_200_nominal_share_of_documents_slot_time": 0.9803333333333334,
+    "observed_mean_queue_wait_ms": 254.02643450496274,
+    "queue_time_per_nominal_second": 14.5526804925,
+    "queue_max": 16,
+    "queue_peak": 16
+  },
+  "slots": {
+    "input": "l1-slots-Release-20261213",
+    "manifest_sha256": "60b7679b696ab1b035ceb81c9824058537eadb081c6eca4372ef87e6eb7b951a",
+    "binary_sha256": "c3c76742aebc007cabf9c802e103db59d190b1bc9e20f8af1f81491800fc221c",
+    "plan_sha256": "4f95d38535f2a8d6a4266914e3785838f7a055a9df816a7e31867e681dd4e90b",
+    "profiles": {
+      "disjoint": {
+        "routes": {
+          "documents": {
+            "busy_fraction": 0.21701527573904442,
+            "acquisitions": 10,
+            "upstream_dispatches": 10,
+            "catalog_branches": 5,
+            "preflights": 0,
+            "mean_slot_ms_per_acquisition": 41.6129709,
+            "slot_ms_per_offer": 20.80648545
+          },
+          "operations": {
+            "busy_fraction": 0.008232673174294223,
+            "acquisitions": 15,
+            "upstream_dispatches": 15,
+            "catalog_branches": 5,
+            "preflights": 0,
+            "mean_slot_ms_per_acquisition": 4.2096697333333335,
+            "slot_ms_per_offer": 3.1572522999999997
+          }
+        },
+        "slot_observation_s": 1.917513445,
+        "sent": 20,
+        "http_200": 20,
+        "semantic_success": 20,
+        "after_progress_cancellations": 0
+      },
+      "branch": {
+        "routes": {
+          "documents": {
+            "busy_fraction": 0.21672963346102644,
+            "acquisitions": 10,
+            "upstream_dispatches": 10,
+            "catalog_branches": 5,
+            "preflights": 0,
+            "mean_slot_ms_per_acquisition": 41.5789853,
+            "slot_ms_per_offer": 20.78949265
+          },
+          "operations": {
+            "busy_fraction": 0.008544720503251692,
+            "acquisitions": 15,
+            "upstream_dispatches": 15,
+            "catalog_branches": 5,
+            "preflights": 0,
+            "mean_slot_ms_per_acquisition": 4.371416466666667,
+            "slot_ms_per_offer": 3.27856235
+          }
+        },
+        "slot_observation_s": 1.918472552,
+        "sent": 20,
+        "http_200": 20,
+        "semantic_success": 20,
+        "after_progress_cancellations": 0
+      }
+    }
+  },
+  "scoped": {
+    "input": "l1-scoped-wiring-20261213-r2/Release",
+    "manifest_sha256": "3da25388a600cd7b1d06dd87a73da5186c7d2ed28d98ac1620d0b203798c19f6",
+    "binary_sha256": "c3c76742aebc007cabf9c802e103db59d190b1bc9e20f8af1f81491800fc221c",
+    "plan_sha256": "613a1023d65d508a9dbeffa85920c4ee3c49184bad7c558756be8b5c42d964fa",
+    "profiles": {
+      "disjoint": {
+        "routes": {
+          "documents": {
+            "busy_fraction": 0.18611425874904358,
+            "acquisitions": 4,
+            "upstream_dispatches": 6,
+            "catalog_branches": 2,
+            "preflights": 2,
+            "mean_slot_ms_per_acquisition": 42.308014,
+            "slot_ms_per_offer": 16.923205600000003
+          },
+          "operations": {
+            "busy_fraction": 0.039751906603481,
+            "acquisitions": 8,
+            "upstream_dispatches": 14,
+            "catalog_branches": 2,
+            "preflights": 6,
+            "mean_slot_ms_per_acquisition": 18.07302925,
+            "slot_ms_per_offer": 14.458423400000001
+          }
+        },
+        "slot_observation_s": 0.909291191,
+        "sent": 10,
+        "http_200": 10,
+        "semantic_success": 8,
+        "after_progress_cancellations": 2
+      },
+      "branch": {
+        "routes": {
+          "documents": {
+            "busy_fraction": 0.18562429274617576,
+            "acquisitions": 4,
+            "upstream_dispatches": 6,
+            "catalog_branches": 2,
+            "preflights": 2,
+            "mean_slot_ms_per_acquisition": 42.19521975,
+            "slot_ms_per_offer": 16.878087899999997
+          },
+          "operations": {
+            "busy_fraction": 0.03975165374046041,
+            "acquisitions": 8,
+            "upstream_dispatches": 14,
+            "catalog_branches": 2,
+            "preflights": 6,
+            "mean_slot_ms_per_acquisition": 18.07230875,
+            "slot_ms_per_offer": 14.457847
+          }
+        },
+        "slot_observation_s": 0.909260725,
+        "sent": 10,
+        "http_200": 10,
+        "semantic_success": 8,
+        "after_progress_cancellations": 2
+      }
+    }
+  },
+  "barrier": {
+    "input": "l2-same-work-20261213",
+    "manifest_sha256": "80bcfe9596e65f75f57f1aa1f98136d68c50988c6bdb1a249ceac958472c996d",
+    "planned_offsets_ms": {
+      "catalog": 25,
+      "queued_check": 125,
+      "peer": 200,
+      "observe": 600,
+      "release": 750
+    },
+    "before_release": {
+      "disjoint": {
+        "fast_completed": false,
+        "held_completed": false,
+        "catalog_completed": false,
+        "left_calls": [
+          "holder"
+        ],
+        "right_calls": [],
+        "left_catalog": [],
+        "right_catalog": [],
+        "queued": 2,
+        "active": 1
+      },
+      "branch": {
+        "fast_completed": true,
+        "held_completed": false,
+        "catalog_completed": false,
+        "left_calls": [
+          "holder"
+        ],
+        "right_calls": [
+          "peer"
+        ],
+        "left_catalog": [],
+        "right_catalog": [
+          "catalog"
+        ],
+        "queued": 1,
+        "active": 1
+      }
+    },
+    "identical_rpc_replies": true,
+    "dispatches_per_policy": {
+      "left_calls": [
+        "holder"
+      ],
+      "right_calls": [
+        "peer"
+      ],
+      "left_catalog": [
+        "catalog"
+      ],
+      "right_catalog": [
+        "catalog"
+      ]
+    },
+    "final_pending_per_policy": 0,
+    "binary_sha256": "cffe10b09c92daf414a51455b0121e63a5683c640c73311c7bc8f382fb4e80c3"
+  }
+}

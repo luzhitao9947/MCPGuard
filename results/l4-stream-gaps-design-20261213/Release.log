@@ -1,0 +1,17 @@
+upstream_tool=operations__add status=502
+upstream_transport=Transferred a partial file received=142
+upstream_tool=operations__add status=502
+request=cancelled
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/l4_stream_gaps.py", line 276, in <module>
+    run(args.gateway.resolve(strict=True), args.design.resolve(strict=True), args.output.resolve(), Path(sandbox))
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/l4_stream_gaps.py", line 257, in run
+    batches, charged = collect(binary, out, native, profile, design, blocks, ids)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/l4_stream_gaps.py", line 190, in collect
+    terminal = wait(drained)
+               ^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard/tests/integration/h2_telemetry_retention.py", line 48, in wait
+    raise AssertionError("Timed out waiting for OTLP worker")
+AssertionError: Timed out waiting for OTLP worker

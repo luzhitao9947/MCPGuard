@@ -1,0 +1,399 @@
+[
+  {
+    "event": "late",
+    "elapsed_ns": 1334796735,
+    "status": 503,
+    "reason": "write_lease_unavailable"
+  },
+  {
+    "event": "initial",
+    "elapsed_ns": 1346686738,
+    "status": 200,
+    "reason": null
+  },
+  {
+    "event": "replica-a",
+    "elapsed_ns": 1347486285,
+    "status": 503,
+    "reason": "write_owner_mismatch"
+  },
+  {
+    "event": "replica-b",
+    "elapsed_ns": 1348352286,
+    "status": 503,
+    "reason": "write_owner_mismatch"
+  },
+  {
+    "event": "receipt-unread",
+    "elapsed_ns": 1943461432,
+    "pid": 265726,
+    "sent_ns": 1943112326
+  },
+  {
+    "event": "submit-controller-exit",
+    "elapsed_ns": 1971324060,
+    "return_code": -9
+  },
+  {
+    "event": "data-plane-divergent",
+    "elapsed_ns": 1972326476
+  },
+  {
+    "event": "controller-view",
+    "elapsed_ns": 2414030123,
+    "pid": 265745,
+    "instances": {
+      "owner": {
+        "reachable": true,
+        "submitted_update": false,
+        "view": {
+          "control_epoch": "f0f9a226b8b04ee509515408ff262773",
+          "role": "administrator",
+          "instance_id": "owner",
+          "config_version": "route-b",
+          "config_sha256": "dd9fa1c4db7f7158edf1aeaa4d1146b856169194059bce5c6601b324cd67fc59",
+          "authorization_generation": "auth-b",
+          "policy_version": "",
+          "catalog_version": "",
+          "fault_rule_version": "",
+          "faults_stopped": false,
+          "upstreams": [
+            {
+              "id": "writer",
+              "port": 41707,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "writer__append",
+                  "revoked": false
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "port": 40593,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "right__search",
+                  "revoked": false
+                }
+              ]
+            }
+          ],
+          "revoked_tools": 0,
+          "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "write_owner": "owner",
+          "write_lease_active": false,
+          "write_transition_pending": false,
+          "submitted": 1,
+          "completed": 1,
+          "result": "published"
+        }
+      },
+      "replica-a": {
+        "reachable": true,
+        "submitted_update": true,
+        "view": {
+          "control_epoch": "b30f31319f9d74480ffb756f93df7ac9",
+          "role": "administrator",
+          "instance_id": "replica-a",
+          "config_version": "route-b",
+          "config_sha256": "dd9fa1c4db7f7158edf1aeaa4d1146b856169194059bce5c6601b324cd67fc59",
+          "authorization_generation": "auth-b",
+          "policy_version": "",
+          "catalog_version": "",
+          "fault_rule_version": "",
+          "faults_stopped": false,
+          "upstreams": [
+            {
+              "id": "writer",
+              "port": 41707,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "writer__append",
+                  "revoked": false
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "port": 40593,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "right__search",
+                  "revoked": false
+                }
+              ]
+            }
+          ],
+          "revoked_tools": 0,
+          "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "write_owner": "owner",
+          "write_lease_active": false,
+          "write_transition_pending": false,
+          "submitted": 1,
+          "completed": 1,
+          "result": "published"
+        }
+      },
+      "replica-b": {
+        "reachable": false
+      }
+    }
+  },
+  {
+    "event": "stale-replica",
+    "elapsed_ns": 2416781484,
+    "status": 503,
+    "reason": "write_owner_mismatch"
+  },
+  {
+    "event": "controller-view",
+    "elapsed_ns": 2893235938,
+    "pid": 265790,
+    "instances": {
+      "owner": {
+        "reachable": true,
+        "submitted_update": false,
+        "view": {
+          "control_epoch": "f0f9a226b8b04ee509515408ff262773",
+          "role": "administrator",
+          "instance_id": "owner",
+          "config_version": "route-b",
+          "config_sha256": "dd9fa1c4db7f7158edf1aeaa4d1146b856169194059bce5c6601b324cd67fc59",
+          "authorization_generation": "auth-b",
+          "policy_version": "",
+          "catalog_version": "",
+          "fault_rule_version": "",
+          "faults_stopped": false,
+          "upstreams": [
+            {
+              "id": "writer",
+              "port": 41707,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "writer__append",
+                  "revoked": false
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "port": 40593,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "right__search",
+                  "revoked": false
+                }
+              ]
+            }
+          ],
+          "revoked_tools": 0,
+          "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "write_owner": "owner",
+          "write_lease_active": false,
+          "write_transition_pending": false,
+          "submitted": 1,
+          "completed": 1,
+          "result": "published"
+        }
+      },
+      "replica-a": {
+        "reachable": true,
+        "submitted_update": false,
+        "view": {
+          "control_epoch": "b30f31319f9d74480ffb756f93df7ac9",
+          "role": "administrator",
+          "instance_id": "replica-a",
+          "config_version": "route-b",
+          "config_sha256": "dd9fa1c4db7f7158edf1aeaa4d1146b856169194059bce5c6601b324cd67fc59",
+          "authorization_generation": "auth-b",
+          "policy_version": "",
+          "catalog_version": "",
+          "fault_rule_version": "",
+          "faults_stopped": false,
+          "upstreams": [
+            {
+              "id": "writer",
+              "port": 41707,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "writer__append",
+                  "revoked": false
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "port": 40593,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "right__search",
+                  "revoked": false
+                }
+              ]
+            }
+          ],
+          "revoked_tools": 0,
+          "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "write_owner": "owner",
+          "write_lease_active": false,
+          "write_transition_pending": false,
+          "submitted": 1,
+          "completed": 1,
+          "result": "published"
+        }
+      },
+      "replica-b": {
+        "reachable": true,
+        "submitted_update": true,
+        "view": {
+          "control_epoch": "fdedef13b34f6e917efd64bf1335703e",
+          "role": "administrator",
+          "instance_id": "replica-b",
+          "config_version": "route-b",
+          "config_sha256": "dd9fa1c4db7f7158edf1aeaa4d1146b856169194059bce5c6601b324cd67fc59",
+          "authorization_generation": "auth-b",
+          "policy_version": "",
+          "catalog_version": "",
+          "fault_rule_version": "",
+          "faults_stopped": false,
+          "upstreams": [
+            {
+              "id": "writer",
+              "port": 41707,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "writer__append",
+                  "revoked": false
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "port": 40593,
+              "last_status": 200,
+              "circuit": 0,
+              "tools": [
+                {
+                  "name": "right__search",
+                  "revoked": false
+                }
+              ]
+            }
+          ],
+          "revoked_tools": 0,
+          "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "write_owner": "owner",
+          "write_lease_active": false,
+          "write_transition_pending": false,
+          "submitted": 1,
+          "completed": 1,
+          "result": "published"
+        }
+      }
+    }
+  },
+  {
+    "event": "data-plane-converged",
+    "elapsed_ns": 2897017221
+  },
+  {
+    "event": "issue",
+    "elapsed_ns": 2899305703,
+    "status": 200
+  },
+  {
+    "event": "foreign",
+    "elapsed_ns": 2899617082,
+    "status": 400
+  },
+  {
+    "event": "consume",
+    "elapsed_ns": 2901564672,
+    "status": 200
+  },
+  {
+    "event": "revoke-start",
+    "elapsed_ns": 2901568326
+  },
+  {
+    "event": "revoked-owner",
+    "elapsed_ns": 2924151555,
+    "status": 403
+  },
+  {
+    "event": "revocation-observed",
+    "elapsed_ns": 2924154466,
+    "name": "owner",
+    "generation": "0a4a1253d9b805e055d79e1851c452c9d3fb59d6d2678f53186176cc399c5c81"
+  },
+  {
+    "event": "revoked-replica-a",
+    "elapsed_ns": 2946786268,
+    "status": 403
+  },
+  {
+    "event": "revocation-observed",
+    "elapsed_ns": 2946793736,
+    "name": "replica-a",
+    "generation": "0a4a1253d9b805e055d79e1851c452c9d3fb59d6d2678f53186176cc399c5c81"
+  },
+  {
+    "event": "revoked-replica-b",
+    "elapsed_ns": 2969873733,
+    "status": 403
+  },
+  {
+    "event": "revocation-observed",
+    "elapsed_ns": 2969877196,
+    "name": "replica-b",
+    "generation": "0a4a1253d9b805e055d79e1851c452c9d3fb59d6d2678f53186176cc399c5c81"
+  },
+  {
+    "event": "previous-op",
+    "elapsed_ns": 2973991887,
+    "status": 409,
+    "reason": "operation_scope_conflict"
+  },
+  {
+    "event": "second",
+    "elapsed_ns": 2981270191,
+    "status": 200,
+    "reason": null
+  },
+  {
+    "event": "restored-revocation",
+    "elapsed_ns": 3006984043,
+    "status": 403
+  },
+  {
+    "event": "restored-owner",
+    "elapsed_ns": 3007606762,
+    "status": 503,
+    "reason": "write_lease_unavailable"
+  },
+  {
+    "event": "restored-repeat",
+    "elapsed_ns": 3011400831,
+    "status": 409,
+    "reason": "operation_already_recorded"
+  }
+]

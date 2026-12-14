@@ -1,0 +1,18 @@
+usage: l1_capacity.py [-h] [--output OUTPUT]
+                      [--policies {fifo,disjoint,branch,branch-refresh} [{fifo,disjoint,branch,branch-refresh} ...]]
+                      [--phase-audit] [--checkpoint-offers 1..35000]
+                      [--rates RATES [RATES ...]]
+                      [--mix {fast,slow,catalog,stream,cancel} [{fast,slow,catalog,stream,cancel} ...]]
+                      [--full]
+                      [--telemetry {off,structure,diagnostic,boundary}]
+                      [--subscriptions] [--require-complete]
+                      [--fixed-concurrency] [--seed SEED] [--seconds 1..120]
+                      [--clients 1..64] [--burst 1..64] [--active 1..64]
+                      [--queue 0..128] [--queue-ms 1..5000]
+                      [--deadline-ms 1..10000] [--slow-slots 1..64]
+                      [--fast-slots 1..64] [--slow-ms 0..500]
+                      [--fast-ms 0..500] [--tail-ms 0..500]
+                      [--actor-limit 1..192] [--consumer-ms 0..500]
+                      [--producer-ms 1..500] [--fault-delay-ms 0..500]
+                      gateway
+l1_capacity.py: error: window exceeds the 35,000-offer budget

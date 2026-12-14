@@ -1,0 +1,87 @@
+[
+  {
+    "trace_id": "3813378d943e43df8a85469bc683e6af",
+    "request_span": "ed5e7b1f22e45802",
+    "status": "ABSTAIN",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "5131c0339d9048f4b5cc9b053df7efed",
+    "request_span": "6d3dafbcc9d23aef",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "9e5ed773591e48ad816bce030cea3220",
+    "request_span": "9a2794f2452b4771",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  },
+  {
+    "trace_id": "b50317fb72f64bbf83f7b6f303b5e8eb",
+    "request_span": "e2e78a8c722286c4",
+    "status": "LOCATED",
+    "candidates": [
+      {
+        "boundary": "response_interrupted",
+        "phase": "response_body",
+        "server": "operations",
+        "supporting_span": "2a449559e03b0a1c",
+        "evidence": "observed",
+        "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+      }
+    ],
+    "observation_gaps": [],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "b9171a7c27924df5810a450881e45a41",
+    "request_span": "c857758c73171e6f",
+    "status": "ABSTAIN",
+    "candidates": [
+      {
+        "boundary": "upstream_failure",
+        "server": "operations",
+        "supporting_span": "1ef53c38ea2ece57",
+        "evidence": "possible",
+        "competing_explanation": "transport or application"
+      }
+    ],
+    "observation_gaps": [
+      "failed_span_without_boundary_details"
+    ],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "e5010bdb75e74bbf8fe64f8b30497469",
+    "request_span": "ed6beaee2dfa4f5e",
+    "status": "ABSTAIN",
+    "candidates": [
+      {
+        "boundary": "upstream_failure",
+        "server": "operations",
+        "supporting_span": "7948c44c47d3e7c6",
+        "evidence": "possible",
+        "competing_explanation": "transport or application"
+      }
+    ],
+    "observation_gaps": [
+      "failed_span_without_boundary_details"
+    ],
+    "root_cause": "unresolved"
+  },
+  {
+    "trace_id": "f42ae571a8424b418796e5cda5b1cba0",
+    "request_span": "edad9199ca97eae4",
+    "status": "HEALTHY",
+    "candidates": [],
+    "observation_gaps": [],
+    "root_cause": null
+  }
+]

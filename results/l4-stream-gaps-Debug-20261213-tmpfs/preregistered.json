@@ -1,0 +1,38 @@
+{
+  "dataset": "independent-stream-queue-holdout-20261213",
+  "purpose": "One low-volume functional pass per arm and binary for boundary coverage. No throughput or root-cause inference.",
+  "arms": ["diagnostic-upload", "boundary"],
+  "gateway_build": "results/l4-upload-build-20261213",
+  "actual_profiles": ["Release", "Debug"],
+  "seeds": {"Release": 412715, "Debug": 412719},
+  "protocol": "2026-07-28",
+  "scope": "local isolated HTTP, one controlled read-only arithmetic upstream, authorization token on, content security off, fault engine off",
+  "settings": {
+    "MCPGUARD_MAX_ACTIVE": "1",
+    "MCPGUARD_MAX_QUEUE": "1",
+    "MCPGUARD_QUEUE_MS": "1200",
+    "MCPGUARD_OTLP_SPOOL_ROWS": "16",
+    "MCPGUARD_OTLP_SPOOL_DATABASE_KIB": "256",
+    "MCPGUARD_OTLP_SPOOL_PAYLOAD_KIB": "64",
+    "MCPGUARD_OTLP_SPOOL_WIRE_GROUPS": "1"
+  },
+  "blocks": ["missing_final", "short_body", "cancel", "slow", "queue"],
+  "expected": {
+    "missing_final": ["operations", "stream_incomplete"],
+    "short_body": ["operations", "response_interrupted"],
+    "cancel": ["gateway", "client_cancelled"],
+    "slow": [],
+    "queue_holder": [],
+    "queue_served": [],
+    "queue_full": ["gateway", "queue_full"]
+  },
+  "conditions": {
+    "missing_final": "The peer ends a close-delimited SSE response after valid progress, before the final MCP result.",
+    "short_body": "The peer closes before the declared response length after valid progress. The client sees an interrupted body.",
+    "cancel": "The client closes after reading valid progress. The peer observes connection closure.",
+    "slow": "The peer sends paced progress and a complete result with a matching request id and observed sum 42.",
+    "queue": "One held RPC, one queued RPC, one rejected RPC. Check queue-full metric and no rejected dispatch. Both admitted calls must complete."
+  },
+  "oracle": "Only live collector spans are visible to frozen O7. Ground truth and client event ordering are scored independently. O7 gets no injector, audit, labels, scenario names, or expected request order.",
+  "scoring": "ABSTAIN on a verified fault is counted as an abstention, not an exact diagnosis. Only observed candidates count as classifications. Any HEALTHY on a verified fault is a false healthy. Any observed candidate on a healthy call is a false alarm. Cross-check every emitted span id with the independent audit. No record truncation or budget projection. Report both transport accounting and absolute counts."
+}

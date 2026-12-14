@@ -1,0 +1,110 @@
+--- a/src/trace/sink.c
++++ b/src/trace/sink.c
+@@ -73,6 +73,7 @@
+     atomic_uint_fast64_t retained, retained_pending, retained_delivered, retention_dropped;
+     atomic_uint_fast64_t context_retained, context_delivered;
+     atomic_uint_fast64_t export_results[EXPORT_RESULT_COUNT];
++    atomic_uint_fast64_t init_failures;
+ };
+ 
+ static void str_field(json_object *o, const char *key, const char *value)
+@@ -443,10 +444,16 @@
+     }
+ }
+ 
++static void delay_export(uint64_t *retry_at, unsigned *delay_ms)
++{
++    *retry_at = trace_now().mono_ns + (uint64_t)*delay_ms * 1000000;
++    *delay_ms = *delay_ms > BACKOFF_LIMIT_MS / 2U ? BACKOFF_LIMIT_MS : *delay_ms * 2U;
++}
++
+ static void *worker(void *context)
+ {
+     struct telemetry *sink = context;
+-    CURL *easy = sink->port ? curl_easy_init() : NULL;
++    CURL *easy = NULL;
+     struct trace_spool *spool = sink->spool_path ?
+         trace_spool_open(sink->spool_path, sink->spool_rows, sink->spool_lifetime,
+                          sink->spool_database_kib, sink->spool_payload_kib) : NULL;
+@@ -490,7 +497,7 @@
+             coalesce(sink, now);
+         }
+         bool stopping = sink->stopping;
+-        size_t take = !backoff && !stopping ? (reserve.count < BATCH_SIZE ? reserve.count : BATCH_SIZE) : 0;
++        size_t take = easy && !backoff && !stopping ? (reserve.count < BATCH_SIZE ? reserve.count : BATCH_SIZE) : 0;
+         while (sink->count && count < BATCH_SIZE - take) {
+             batch[count++] = sink->queue[sink->first];
+             sink->first = (sink->first + 1) % QUEUE_SIZE;
+@@ -498,6 +505,16 @@
+         }
+         atomic_store_explicit(&sink->queue_depth, sink->count, memory_order_relaxed);
+         pthread_mutex_unlock(&sink->lock);
++        /* No network attempt is possible without a handle. Leave durable rows
++         * unclaimed and retry initialization outside the producer mutex. */
++        if (sink->port && !easy && !backoff && (!stopping || (!spool && count))) {
++            easy = curl_easy_init();
++            if (!easy) {
++                atomic_fetch_add_explicit(&sink->init_failures, 1, memory_order_relaxed);
++                delay_export(&retry_at, &delay_ms);
++            }
++        }
++        backoff = backoff || (sink->port && !easy);
+         if (!spool && (!backoff || stopping)) {
+             discard_staging(sink, &reserve);
+         }
+@@ -613,8 +630,7 @@
+                 atomic_fetch_add_explicit(&sink->context_delivered, released - released_critical, memory_order_relaxed);
+             } else {
+                 atomic_fetch_add_explicit(&sink->failed_batch_spans, sent - confirmed, memory_order_relaxed);
+-                retry_at = trace_now().mono_ns + (uint64_t)delay_ms * 1000000;
+-                delay_ms = delay_ms > BACKOFF_LIMIT_MS / 2U ? BACKOFF_LIMIT_MS : delay_ms * 2U;
++                delay_export(&retry_at, &delay_ms);
+                 if (!failure_logged) {
+                     failure_logged = true;
+                     fputs("telemetry=otlp_export_failed\n", stderr);
+@@ -671,6 +687,7 @@
+     atomic_init(&sink->dropped, 0);
+     atomic_init(&sink->queue_depth, 0);
+     atomic_init(&sink->attempts, 0);
++    atomic_init(&sink->init_failures, 0);
+     atomic_init(&sink->delivered, 0);
+     atomic_init(&sink->backoff_dropped, 0);
+     atomic_init(&sink->failed_batch_spans, 0);
+@@ -860,6 +877,7 @@
+         health.dropped = atomic_load_explicit(&sink->dropped, memory_order_relaxed);
+         health.queued = atomic_load_explicit(&sink->queue_depth, memory_order_relaxed);
+         health.attempts = atomic_load_explicit(&sink->attempts, memory_order_relaxed);
++        health.init_failures = atomic_load_explicit(&sink->init_failures, memory_order_relaxed);
+         health.delivered = atomic_load_explicit(&sink->delivered, memory_order_relaxed);
+         health.backoff_dropped = atomic_load_explicit(&sink->backoff_dropped, memory_order_relaxed);
+         health.failed_batch_spans = atomic_load_explicit(&sink->failed_batch_spans, memory_order_relaxed);
+--- a/include/trace.h
++++ b/include/trace.h
+@@ -78,7 +78,7 @@
+ struct telemetry *telemetry_open(void);
+ struct telemetry_health {
+     uint64_t dropped, failed, queued, attempts, delivered, backoff_dropped, failed_batch_spans;
+-    uint64_t transport_failures, http_failures, reply_failures;
++    uint64_t transport_failures, http_failures, reply_failures, init_failures;
+     uint64_t retained, retained_pending, retained_delivered, retention_dropped;
+     uint64_t context_retained, context_delivered;
+     struct spool_health spool;
+--- a/src/net/stats.c
++++ b/src/net/stats.c
+@@ -142,6 +142,7 @@
+         "mcpguard_telemetry_export_failure_total %" PRIu64 "\n"
+         "mcpguard_telemetry_queue_depth %" PRIu64 "\n"
+         "mcpguard_telemetry_export_attempt_total %" PRIu64 "\n"
++        "mcpguard_telemetry_export_init_failures_total %" PRIu64 "\n"
+         "mcpguard_telemetry_export_spans_delivered_total %" PRIu64 "\n"
+         "mcpguard_telemetry_backoff_spans_dropped_total %" PRIu64 "\n"
+         "mcpguard_telemetry_failed_batch_spans_total %" PRIu64 "\n"
+@@ -151,7 +152,7 @@
+         s->finished, s->request_us, s->upstream_completed, s->upstream_handle_us,
+         s->queue_completed, s->queue_wait_us, s->security_allowed, s->security_denied,
+         s->fault_applied, s->retries, telemetry.dropped, telemetry.failed, telemetry.queued, telemetry.attempts,
+-        telemetry.delivered, telemetry.backoff_dropped, telemetry.failed_batch_spans,
++        telemetry.init_failures, telemetry.delivered, telemetry.backoff_dropped, telemetry.failed_batch_spans,
+         telemetry.transport_failures, telemetry.http_failures, telemetry.reply_failures);
+     evbuffer_add_printf(out,
+         "mcpguard_telemetry_critical_retained_total %" PRIu64 "\n"

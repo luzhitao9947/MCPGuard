@@ -1,0 +1,15 @@
+security=QUARANTINE tool=@registry/documents__search port=0 reason=definition_changed fingerprint=6b83f3775d1d6789d430f5cb75e06f4efc253f8243f6005e09b6ef4756b61e1b
+security=DENY tool=documents__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/operations__add port=0 reason=definition_changed fingerprint=4b5d82f2d3854c9820c01f05777d9591a4e676033c5dc6be11f6c83f0fe188dc
+security=DENY tool=operations__add reason=definition_quarantined
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+request=cancelled count=2 queued=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+{"policy": "branch", "offered": 10, "sent": 10, "http_200": 10, "rpc_success": 8, "semantic_success": 8, "goodput_per_s": 8.0, "deadline_success": 8, "client": {"answered": 8, "cancel_after_progress": 2}, "http": {"200": 10}, "rejections": {}, "success_p95_us": 84589.9, "success_p99_us": 85000.38}

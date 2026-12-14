@@ -1,0 +1,48 @@
+{
+  "single_page": [
+    {
+      "case": "warm-control",
+      "upstream_pages": 1,
+      "verified_wait_ns": 25093335,
+      "ttl_ms": 350,
+      "cache_scope": "public"
+    },
+    {
+      "case": "cache-hit",
+      "upstream_pages": 0,
+      "verified_wait_ns": 420123046,
+      "ttl_ms": 323,
+      "cache_scope": "public"
+    },
+    {
+      "case": "cold-after-expiry",
+      "upstream_pages": 1,
+      "verified_wait_ns": 420279315,
+      "ttl_ms": 350,
+      "cache_scope": "public"
+    }
+  ],
+  "two_pages": [
+    {
+      "case": "warm-control",
+      "upstream_pages": 2,
+      "verified_wait_ns": 25118501,
+      "ttl_ms": 349,
+      "cache_scope": "public"
+    },
+    {
+      "case": "cache-hit",
+      "upstream_pages": 0,
+      "verified_wait_ns": 420309095,
+      "ttl_ms": 322,
+      "cache_scope": "public"
+    },
+    {
+      "case": "cold-after-expiry",
+      "upstream_pages": 2,
+      "verified_wait_ns": 420164483,
+      "ttl_ms": 349,
+      "cache_scope": "public"
+    }
+  ]
+}

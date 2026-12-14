@@ -1,0 +1,76 @@
+{
+  "catalog-0": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "application/json",
+    "gateway_span": "59d78a5bb95d0a10",
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":\"catalog-0\",\"result\":{\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol\\/serverInfo\":{\"name\":\"MCPGuard\",\"version\":\"0.1.0\"}},\"tools\":[{\"name\":\"documents__search\",\"description\":\"Search the local synthetic document set\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"maxLength\":120}},\"required\":[\"query\"],\"additionalProperties\":false}},{\"name\":\"operations__add\",\"description\":\"Add two integers\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"left\":{\"type\":\"integer\"},\"right\":{\"type\":\"integer\"}},\"required\":[\"left\",\"right\"],\"additionalProperties\":false}}],\"ttlMs\":500,\"cacheScope\":\"private\"}}"
+  },
+  "add-0": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "application/json",
+    "gateway_span": "5ac320ad9f47609d",
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":\"add-0\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"42\"}],\"structuredContent\":{\"total\":42},\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol\\/serverInfo\":{\"name\":\"documents\",\"version\":\"0.1.0\"}}}}"
+  },
+  "stream-0": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "text/event-stream",
+    "gateway_span": "c19bce02770a843b",
+    "body": "data: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"stream-0\",\"progress\":1}}\n\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"stream-0\",\"progress\":2}}\n\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"stream-0\",\"progress\":3}}\n\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"stream-0\",\"progress\":4}}\n\ndata: {\"jsonrpc\":\"2.0\",\"id\":\"stream-0\",\"result\":{\"resultType\":\"complete\",\"content\":[],\"structuredContent\":{\"total\":42}}}\n\n"
+  },
+  "cancel-0": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "text/event-stream",
+    "gateway_span": "ee60cbac36afe4dd",
+    "body": "data: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"cancel-0\",\"progress\":1}}\n\n",
+    "cancel_ns": 8837582263386,
+    "cancelled_after_first_event": true
+  },
+  "documents-0": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "application/json",
+    "gateway_span": "9c78b342f87b10be",
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":\"documents-0\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[{\\\"id\\\": \\\"DOC-001\\\", \\\"title\\\": \\\"\u95f8\u95e8\u5de1\u68c0\u8bb0\u5f55\\\"}]\"}],\"structuredContent\":{\"hits\":[{\"id\":\"DOC-001\",\"title\":\"\u95f8\u95e8\u5de1\u68c0\u8bb0\u5f55\"}]},\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol\\/serverInfo\":{\"name\":\"documents\",\"version\":\"0.1.0\"}}}}"
+  },
+  "catalog-1": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "application/json",
+    "gateway_span": "fc3e58e597a8c6df",
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":\"catalog-1\",\"result\":{\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol\\/serverInfo\":{\"name\":\"MCPGuard\",\"version\":\"0.1.0\"}},\"tools\":[{\"name\":\"documents__search\",\"description\":\"Search the local synthetic document set\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"maxLength\":120}},\"required\":[\"query\"],\"additionalProperties\":false}},{\"name\":\"operations__add\",\"description\":\"Add two integers\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"left\":{\"type\":\"integer\"},\"right\":{\"type\":\"integer\"}},\"required\":[\"left\",\"right\"],\"additionalProperties\":false}}],\"ttlMs\":500,\"cacheScope\":\"private\"}}"
+  },
+  "add-1": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "application/json",
+    "gateway_span": "20fb7661ecc2ddd9",
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":\"add-1\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"42\"}],\"structuredContent\":{\"total\":42},\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol\\/serverInfo\":{\"name\":\"documents\",\"version\":\"0.1.0\"}}}}"
+  },
+  "stream-1": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "text/event-stream",
+    "gateway_span": "5ef01226bca2b82b",
+    "body": "data: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"stream-1\",\"progress\":1}}\n\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"stream-1\",\"progress\":2}}\n\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"stream-1\",\"progress\":3}}\n\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"stream-1\",\"progress\":4}}\n\ndata: {\"jsonrpc\":\"2.0\",\"id\":\"stream-1\",\"result\":{\"resultType\":\"complete\",\"content\":[],\"structuredContent\":{\"total\":42}}}\n\n"
+  },
+  "cancel-1": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "text/event-stream",
+    "gateway_span": "e357f5e55d13473b",
+    "body": "data: {\"jsonrpc\":\"2.0\",\"method\":\"notifications\\/progress\",\"params\":{\"progressToken\":\"cancel-1\",\"progress\":1}}\n\n",
+    "cancel_ns": 8837589572673,
+    "cancelled_after_first_event": true
+  },
+  "documents-1": {
+    "status": 200,
+    "protocol": "HTTP/1.1",
+    "media": "application/json",
+    "gateway_span": "46c01a71224b7eb9",
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":\"documents-1\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[{\\\"id\\\": \\\"DOC-001\\\", \\\"title\\\": \\\"\u95f8\u95e8\u5de1\u68c0\u8bb0\u5f55\\\"}]\"}],\"structuredContent\":{\"hits\":[{\"id\":\"DOC-001\",\"title\":\"\u95f8\u95e8\u5de1\u68c0\u8bb0\u5f55\"}]},\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol\\/serverInfo\":{\"name\":\"documents\",\"version\":\"0.1.0\"}}}}"
+  }
+}

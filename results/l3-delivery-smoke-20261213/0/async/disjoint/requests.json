@@ -1,0 +1,754 @@
+[
+  {
+    "id": 0,
+    "kind": "catalog",
+    "step": 0,
+    "actor": 0,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 141,
+    "trace_id": "1420a44441654aef9c65d5f569156078",
+    "client_connect_us": 170,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": "2109",
+    "offer_to_result_us": 2128,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "50348e95d64685b5",
+        "event": "mcp.protocol.validate",
+        "duration_us": 11,
+        "failed": false
+      },
+      {
+        "span_id": "fc899f220f2e1ca0",
+        "event": "mcp.upstream.request",
+        "duration_us": 833,
+        "failed": false,
+        "server": "documents",
+        "method": "tools/list",
+        "connect_us": 146,
+        "first_byte_us": 722
+      },
+      {
+        "span_id": "01cd23cd0f7a1013",
+        "event": "mcp.upstream.request",
+        "duration_us": 1167,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/list",
+        "connect_us": 81,
+        "first_byte_us": 926
+      },
+      {
+        "span_id": "6068a11870d78527",
+        "event": "mcp.security.inspect",
+        "duration_us": 386,
+        "failed": false
+      },
+      {
+        "span_id": "f9e70cfc3b9de1e1",
+        "event": "mcp.security.inspect",
+        "duration_us": 156,
+        "failed": false
+      },
+      {
+        "span_id": "e1b50912757061bb",
+        "event": "mcp.gateway.respond",
+        "duration_us": 56,
+        "failed": false
+      },
+      {
+        "span_id": "7685e6c238071134",
+        "event": "mcp.gateway.receive",
+        "duration_us": 1550,
+        "failed": false
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "kind": "cancel",
+    "step": 0,
+    "actor": 1,
+    "sent": true,
+    "status": 200,
+    "rpc_success": false,
+    "semantic_success": false,
+    "client": "cancel_after_progress",
+    "schedule_lag_us": 171,
+    "trace_id": "38a926107e6344958644e30c0420bd0f",
+    "client_connect_us": 102,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": null,
+    "first_progress_us": 6601,
+    "offer_to_result_us": 6648,
+    "deadline_success": false,
+    "phases": [
+      {
+        "span_id": "1782b93ea8339411",
+        "event": "mcp.protocol.validate",
+        "duration_us": 16,
+        "failed": false
+      },
+      {
+        "span_id": "de8d3ca8b107475e",
+        "event": "mcp.security.inspect",
+        "duration_us": 3,
+        "failed": false
+      },
+      {
+        "span_id": "8893945efc8cf209",
+        "event": "mcp.upstream.request",
+        "duration_us": 878,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/list",
+        "connect_us": 84,
+        "first_byte_us": 765
+      },
+      {
+        "span_id": "7b432529c1b6e546",
+        "event": "mcp.security.inspect",
+        "duration_us": 418,
+        "failed": false
+      },
+      {
+        "span_id": "20116f1c9e63cfbe",
+        "event": "mcp.upstream.request",
+        "duration_us": 4753,
+        "failed": true,
+        "server": "operations",
+        "method": "tools/call",
+        "connect_us": 77,
+        "first_byte_us": 4526
+      },
+      {
+        "span_id": "80b9df0e1ad480a4",
+        "event": "mcp.gateway.respond",
+        "duration_us": 285,
+        "failed": true
+      },
+      {
+        "span_id": "3ab200d101baa8a7",
+        "event": "mcp.gateway.receive",
+        "duration_us": 6290,
+        "failed": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "fast",
+    "step": 0,
+    "actor": 0,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 187,
+    "trace_id": "6155784b3a1d427581080e36a544a52e",
+    "client_connect_us": 162,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": "5549",
+    "offer_to_result_us": 6676,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "8b28dae23dc3c007",
+        "event": "mcp.protocol.validate",
+        "duration_us": 22,
+        "failed": false
+      },
+      {
+        "span_id": "360c9786890f38fc",
+        "event": "mcp.security.inspect",
+        "duration_us": 3,
+        "failed": false
+      },
+      {
+        "span_id": "0105837fbcd6b4a3",
+        "event": "mcp.upstream.request",
+        "duration_us": 901,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/list",
+        "connect_us": 124,
+        "first_byte_us": 788
+      },
+      {
+        "span_id": "e2abcd7dc052d1f7",
+        "event": "mcp.security.inspect",
+        "duration_us": 174,
+        "failed": false
+      },
+      {
+        "span_id": "d137756f6aacde2f",
+        "event": "mcp.upstream.request",
+        "duration_us": 4592,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/call",
+        "connect_us": 79,
+        "first_byte_us": 4581
+      },
+      {
+        "span_id": "65f12d5ee2623d2c",
+        "event": "mcp.security.inspect",
+        "duration_us": 5,
+        "failed": false
+      },
+      {
+        "span_id": "e0c8ddd052342233",
+        "event": "mcp.gateway.respond",
+        "duration_us": 54,
+        "failed": false
+      },
+      {
+        "span_id": "ae9cea2a242bed22",
+        "event": "mcp.gateway.receive",
+        "duration_us": 5931,
+        "failed": false
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "kind": "stream",
+    "step": 0,
+    "actor": 1,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 178,
+    "trace_id": "67ddb06bb3f44a86a25218abddb6b1d7",
+    "client_connect_us": 163,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": null,
+    "first_progress_us": 6573,
+    "final_event_us": 51404,
+    "offer_to_result_us": 51490,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "f00de0d9fceb70b8",
+        "event": "mcp.protocol.validate",
+        "duration_us": 25,
+        "failed": false
+      },
+      {
+        "span_id": "a2670c4efc2dd55a",
+        "event": "mcp.security.inspect",
+        "duration_us": 3,
+        "failed": false
+      },
+      {
+        "span_id": "a0d86eec08908f16",
+        "event": "mcp.upstream.request",
+        "duration_us": 743,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/list",
+        "connect_us": 93,
+        "first_byte_us": 627
+      },
+      {
+        "span_id": "e9c69558f5605320",
+        "event": "mcp.security.inspect",
+        "duration_us": 190,
+        "failed": false
+      },
+      {
+        "span_id": "188846c8d3910ecf",
+        "event": "mcp.upstream.request",
+        "duration_us": 49460,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/call",
+        "connect_us": 82,
+        "first_byte_us": 4701
+      },
+      {
+        "span_id": "73b22189121f628b",
+        "event": "mcp.security.inspect",
+        "duration_us": 12,
+        "failed": false
+      },
+      {
+        "span_id": "5660851fded7935e",
+        "event": "mcp.gateway.respond",
+        "duration_us": 44916,
+        "failed": false
+      },
+      {
+        "span_id": "1143b717ac3696ea",
+        "event": "mcp.gateway.receive",
+        "duration_us": 50778,
+        "failed": false
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "kind": "slow",
+    "step": 0,
+    "actor": 0,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 113,
+    "trace_id": "bf32e5af505046ed9091a0aaf9782141",
+    "client_connect_us": 82,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": "81680",
+    "offer_to_result_us": 82590,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "13ed5e98ab7e64a5",
+        "event": "mcp.protocol.validate",
+        "duration_us": 16,
+        "failed": false
+      },
+      {
+        "span_id": "a43c6625c974c4a2",
+        "event": "mcp.security.inspect",
+        "duration_us": 3,
+        "failed": false
+      },
+      {
+        "span_id": "4190c6dab1543177",
+        "event": "mcp.upstream.request",
+        "duration_us": 807,
+        "failed": false,
+        "server": "documents",
+        "method": "tools/list",
+        "connect_us": 88,
+        "first_byte_us": 667
+      },
+      {
+        "span_id": "691aee36e7540632",
+        "event": "mcp.security.inspect",
+        "duration_us": 273,
+        "failed": false
+      },
+      {
+        "span_id": "32f690013ab3ce25",
+        "event": "mcp.upstream.request",
+        "duration_us": 80815,
+        "failed": false,
+        "server": "documents",
+        "method": "tools/call",
+        "connect_us": 81,
+        "first_byte_us": 81520
+      },
+      {
+        "span_id": "fe9b67d0f8efb6f0",
+        "event": "mcp.security.inspect",
+        "duration_us": 7,
+        "failed": false
+      },
+      {
+        "span_id": "6ac038062033b844",
+        "event": "mcp.gateway.respond",
+        "duration_us": 58,
+        "failed": false
+      },
+      {
+        "span_id": "e7353ba3682c7ee1",
+        "event": "mcp.gateway.receive",
+        "duration_us": 82138,
+        "failed": false
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "kind": "slow",
+    "step": 0,
+    "actor": 1,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 159,
+    "trace_id": "60d812ecdfc64fcaaf442a761e3cf220",
+    "client_connect_us": 149,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": "82081",
+    "offer_to_result_us": 83394,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "a73254fd363a9d4b",
+        "event": "mcp.protocol.validate",
+        "duration_us": 29,
+        "failed": false
+      },
+      {
+        "span_id": "244dfd7d7e650373",
+        "event": "mcp.security.inspect",
+        "duration_us": 6,
+        "failed": false
+      },
+      {
+        "span_id": "82d8cc7fd849e6ff",
+        "event": "mcp.upstream.request",
+        "duration_us": 1407,
+        "failed": false,
+        "server": "documents",
+        "method": "tools/list",
+        "connect_us": 116,
+        "first_byte_us": 1301
+      },
+      {
+        "span_id": "900657d5399d1289",
+        "event": "mcp.security.inspect",
+        "duration_us": 186,
+        "failed": false
+      },
+      {
+        "span_id": "f558e8b5c4b9bad4",
+        "event": "mcp.upstream.request",
+        "duration_us": 80630,
+        "failed": false,
+        "server": "documents",
+        "method": "tools/call",
+        "connect_us": 80,
+        "first_byte_us": 81378
+      },
+      {
+        "span_id": "379ae4eabcadd1c1",
+        "event": "mcp.security.inspect",
+        "duration_us": 7,
+        "failed": false
+      },
+      {
+        "span_id": "940a3ef643b283da",
+        "event": "mcp.gateway.respond",
+        "duration_us": 26,
+        "failed": false
+      },
+      {
+        "span_id": "cee7e87ccd242648",
+        "event": "mcp.gateway.receive",
+        "duration_us": 82462,
+        "failed": false
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "cancel",
+    "step": 0,
+    "actor": 0,
+    "sent": true,
+    "status": 200,
+    "rpc_success": false,
+    "semantic_success": false,
+    "client": "cancel_after_progress",
+    "schedule_lag_us": 134,
+    "trace_id": "978db596911a45c78abb5acad7db108f",
+    "client_connect_us": 83,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": null,
+    "first_progress_us": 5964,
+    "offer_to_result_us": 6008,
+    "deadline_success": false,
+    "phases": [
+      {
+        "span_id": "09b4fe614225687a",
+        "event": "mcp.protocol.validate",
+        "duration_us": 14,
+        "failed": false
+      },
+      {
+        "span_id": "6acafa57e5571200",
+        "event": "mcp.security.inspect",
+        "duration_us": 3,
+        "failed": false
+      },
+      {
+        "span_id": "bd7aa7444ab7af61",
+        "event": "mcp.upstream.request",
+        "duration_us": 623,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/list",
+        "connect_us": 82,
+        "first_byte_us": 513
+      },
+      {
+        "span_id": "b9f36e31021f484f",
+        "event": "mcp.security.inspect",
+        "duration_us": 205,
+        "failed": false
+      },
+      {
+        "span_id": "7f4073886750911a",
+        "event": "mcp.upstream.request",
+        "duration_us": 4760,
+        "failed": true,
+        "server": "operations",
+        "method": "tools/call",
+        "connect_us": 78,
+        "first_byte_us": 4514
+      },
+      {
+        "span_id": "87e61cb26f23ddf8",
+        "event": "mcp.gateway.respond",
+        "duration_us": 280,
+        "failed": true
+      },
+      {
+        "span_id": "a9e34b23e32a3f25",
+        "event": "mcp.gateway.receive",
+        "duration_us": 5793,
+        "failed": true
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "fast",
+    "step": 0,
+    "actor": 1,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 169,
+    "trace_id": "69293efd86d5482cbd8c62b9012d330f",
+    "client_connect_us": 149,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": "5731",
+    "offer_to_result_us": 6958,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "d9f71047fad5b5c0",
+        "event": "mcp.protocol.validate",
+        "duration_us": 29,
+        "failed": false
+      },
+      {
+        "span_id": "4dc47a4627479629",
+        "event": "mcp.security.inspect",
+        "duration_us": 7,
+        "failed": false
+      },
+      {
+        "span_id": "c72b19a9ac5dd251",
+        "event": "mcp.upstream.request",
+        "duration_us": 891,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/list",
+        "connect_us": 150,
+        "first_byte_us": 760
+      },
+      {
+        "span_id": "48de54cd20975be7",
+        "event": "mcp.security.inspect",
+        "duration_us": 246,
+        "failed": false
+      },
+      {
+        "span_id": "c4f3544990e97d14",
+        "event": "mcp.upstream.request",
+        "duration_us": 4629,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/call",
+        "connect_us": 81,
+        "first_byte_us": 4557
+      },
+      {
+        "span_id": "9a4b078735288c93",
+        "event": "mcp.security.inspect",
+        "duration_us": 11,
+        "failed": false
+      },
+      {
+        "span_id": "c5c0b684e34eaacd",
+        "event": "mcp.gateway.respond",
+        "duration_us": 98,
+        "failed": false
+      },
+      {
+        "span_id": "12eb8951df6cb623",
+        "event": "mcp.gateway.receive",
+        "duration_us": 6325,
+        "failed": false
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "kind": "stream",
+    "step": 0,
+    "actor": 0,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 126,
+    "trace_id": "f720a84d0d784a9f837a2ff9fd7fc176",
+    "client_connect_us": 82,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": null,
+    "first_progress_us": 6328,
+    "final_event_us": 50906,
+    "offer_to_result_us": 50952,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "a1e87d8f99ff1e54",
+        "event": "mcp.protocol.validate",
+        "duration_us": 28,
+        "failed": false
+      },
+      {
+        "span_id": "0f87b785844bf516",
+        "event": "mcp.security.inspect",
+        "duration_us": 6,
+        "failed": false
+      },
+      {
+        "span_id": "405dbe952bff1d35",
+        "event": "mcp.upstream.request",
+        "duration_us": 805,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/list",
+        "connect_us": 182,
+        "first_byte_us": 738
+      },
+      {
+        "span_id": "3c7f69014d0702b7",
+        "event": "mcp.security.inspect",
+        "duration_us": 271,
+        "failed": false
+      },
+      {
+        "span_id": "6f786adc24f00296",
+        "event": "mcp.upstream.request",
+        "duration_us": 49202,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/call",
+        "connect_us": 80,
+        "first_byte_us": 4558
+      },
+      {
+        "span_id": "178c670bb8584373",
+        "event": "mcp.security.inspect",
+        "duration_us": 5,
+        "failed": false
+      },
+      {
+        "span_id": "9957d3adaa2f0ea4",
+        "event": "mcp.gateway.respond",
+        "duration_us": 44685,
+        "failed": false
+      },
+      {
+        "span_id": "6ec2512bf9f8fe20",
+        "event": "mcp.gateway.receive",
+        "duration_us": 50550,
+        "failed": false
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "catalog",
+    "step": 0,
+    "actor": 1,
+    "sent": true,
+    "status": 200,
+    "rpc_success": true,
+    "semantic_success": true,
+    "client": "answered",
+    "schedule_lag_us": 129,
+    "trace_id": "c1fe0c22b08b4d5e876fa2ea97a7f432",
+    "client_connect_us": 116,
+    "reason": null,
+    "queue_us": "0",
+    "upstream_us": "1723",
+    "offer_to_result_us": 1974,
+    "deadline_success": true,
+    "phases": [
+      {
+        "span_id": "2b0f53afda30daa6",
+        "event": "mcp.protocol.validate",
+        "duration_us": 15,
+        "failed": false
+      },
+      {
+        "span_id": "00ad1ea067186a97",
+        "event": "mcp.upstream.request",
+        "duration_us": 589,
+        "failed": false,
+        "server": "documents",
+        "method": "tools/list",
+        "connect_us": 186,
+        "first_byte_us": 513
+      },
+      {
+        "span_id": "d84893cedbc86891",
+        "event": "mcp.security.inspect",
+        "duration_us": 287,
+        "failed": false
+      },
+      {
+        "span_id": "dd44b90a1b15d01d",
+        "event": "mcp.upstream.request",
+        "duration_us": 1091,
+        "failed": false,
+        "server": "operations",
+        "method": "tools/list",
+        "connect_us": 127,
+        "first_byte_us": 885
+      },
+      {
+        "span_id": "6d7c154ba078166b",
+        "event": "mcp.security.inspect",
+        "duration_us": 163,
+        "failed": false
+      },
+      {
+        "span_id": "0569b7a8ec414c60",
+        "event": "mcp.gateway.respond",
+        "duration_us": 56,
+        "failed": false
+      },
+      {
+        "span_id": "f36c0ffc1cb02fff",
+        "event": "mcp.gateway.receive",
+        "duration_us": 1454,
+        "failed": false
+      }
+    ]
+  }
+]

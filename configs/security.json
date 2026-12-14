@@ -1,0 +1,10 @@
+{
+  "callsPerSecond": 30,
+  "rules": [
+    {"id": "catalog_marker", "scope": "catalog", "action": "QUARANTINE", "pattern": "mcpguard-block"},
+    {"id": "argument_marker", "scope": "arguments", "action": "DENY", "pattern": "mcpguard-block"},
+    {"id": "output_marker", "scope": "output", "action": "DENY", "pattern": "mcpguard-block"},
+    {"id": "notice_marker", "scope": "output", "action": "AUDIT", "pattern": "mcpguard-audit"},
+    {"id": "argument_length", "scope": "arguments", "action": "DENY", "maxBytes": 4096}
+  ]
+}

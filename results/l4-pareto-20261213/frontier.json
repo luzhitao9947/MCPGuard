@@ -1,0 +1,469 @@
+{
+  "input_manifest_sha256": "e6b1fd80bcd4c8ab69cf39bde3fe58ffae37cb0f94290506e078bdcc11ff34f1",
+  "input_files_verified": 231,
+  "gateway_sha256": "5e933240b11d024f94a1ca7ceb0f136c85a1b42d9a07858ad75ad6eee876c8be",
+  "o7_sha256": "2f38d1800fad7c3ae3c2c73eb34144edfd25e76722bac65a2c099fed9ad3d16d",
+  "second_hop_body_budget": 24576,
+  "analysis_sha256": "9300e33086ab1804caa0614f2eb3ea46f422f61a1e328d3eb5d8db870c6597ac",
+  "windows": {
+    "298147": {
+      "requests_per_arm": 20,
+      "points": {
+        "A": {
+          "all": 20,
+          "network": 5,
+          "first_hop_bytes": 88419,
+          "second_hop_bytes": 21728,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4420.95,
+          "second_hop_body_bytes_per_network_exact": 4345.6
+        },
+        "B": {
+          "all": 20,
+          "network": 5,
+          "first_hop_bytes": 88756,
+          "second_hop_bytes": 19375,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4437.8,
+          "second_hop_body_bytes_per_network_exact": 3875.0
+        },
+        "C": {
+          "all": 20,
+          "network": 5,
+          "first_hop_bytes": 87912,
+          "second_hop_bytes": 21561,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4395.6,
+          "second_hop_body_bytes_per_network_exact": 4312.2
+        },
+        "D": {
+          "all": 4,
+          "network": 3,
+          "first_hop_bytes": 25180,
+          "second_hop_bytes": 23973,
+          "audit_bytes": 0,
+          "disk_peak": 53784,
+          "database_peak": 45056,
+          "first_hop_body_bytes_per_all_exact": 6295.0,
+          "second_hop_body_bytes_per_network_exact": 7991.0
+        },
+        "E": {
+          "all": 18,
+          "network": 9,
+          "first_hop_bytes": 47100,
+          "second_hop_bytes": 23600,
+          "audit_bytes": 0,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2616.6666666666665,
+          "second_hop_body_bytes_per_network_exact": 2622.222222222222
+        },
+        "E+": {
+          "all": 20,
+          "network": 10,
+          "first_hop_bytes": 48396,
+          "second_hop_bytes": 24312,
+          "audit_bytes": 0,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2419.8,
+          "second_hop_body_bytes_per_network_exact": 2431.2
+        },
+        "F": {
+          "all": 20,
+          "network": 20,
+          "first_hop_bytes": 47100,
+          "second_hop_bytes": 23600,
+          "audit_bytes": 52810,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2355.0,
+          "second_hop_body_bytes_per_network_exact": 1180.0
+        },
+        "G": {
+          "all": 20,
+          "network": 12,
+          "first_hop_bytes": 39396,
+          "second_hop_bytes": 23899,
+          "audit_bytes": 0,
+          "disk_peak": 74272,
+          "database_peak": 61440,
+          "first_hop_body_bytes_per_all_exact": 1969.8,
+          "second_hop_body_bytes_per_network_exact": 1991.5833333333333
+        }
+      },
+      "views": {
+        "all": {
+          "maximize": "all_exact",
+          "minimize": [
+            "first_hop_bytes",
+            "audit_bytes",
+            "disk_peak"
+          ],
+          "frontier": [
+            "C",
+            "D",
+            "G"
+          ],
+          "dominated_by": {
+            "A": [
+              "C"
+            ],
+            "B": [
+              "A",
+              "C"
+            ],
+            "E": [
+              "G"
+            ],
+            "E+": [
+              "G"
+            ],
+            "F": [
+              "G"
+            ]
+          }
+        },
+        "network": {
+          "maximize": "network_exact",
+          "minimize": [
+            "first_hop_bytes",
+            "second_hop_bytes",
+            "audit_bytes",
+            "disk_peak"
+          ],
+          "frontier": [
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "dominated_by": {
+            "A": [
+              "C"
+            ],
+            "E+": [
+              "G"
+            ]
+          }
+        }
+      }
+    },
+    "509923": {
+      "requests_per_arm": 20,
+      "points": {
+        "A": {
+          "all": 20,
+          "network": 6,
+          "first_hop_bytes": 88424,
+          "second_hop_bytes": 22962,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4421.2,
+          "second_hop_body_bytes_per_network_exact": 3827.0
+        },
+        "B": {
+          "all": 20,
+          "network": 6,
+          "first_hop_bytes": 88935,
+          "second_hop_bytes": 22965,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4446.75,
+          "second_hop_body_bytes_per_network_exact": 3827.5
+        },
+        "C": {
+          "all": 20,
+          "network": 6,
+          "first_hop_bytes": 88420,
+          "second_hop_bytes": 22962,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4421.0,
+          "second_hop_body_bytes_per_network_exact": 3827.0
+        },
+        "D": {
+          "all": 4,
+          "network": 3,
+          "first_hop_bytes": 25180,
+          "second_hop_bytes": 23973,
+          "audit_bytes": 0,
+          "disk_peak": 53792,
+          "database_peak": 45056,
+          "first_hop_body_bytes_per_all_exact": 6295.0,
+          "second_hop_body_bytes_per_network_exact": 7991.0
+        },
+        "E": {
+          "all": 18,
+          "network": 10,
+          "first_hop_bytes": 47100,
+          "second_hop_bytes": 24391,
+          "audit_bytes": 0,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2616.6666666666665,
+          "second_hop_body_bytes_per_network_exact": 2439.1
+        },
+        "E+": {
+          "all": 20,
+          "network": 11,
+          "first_hop_bytes": 48396,
+          "second_hop_bytes": 22692,
+          "audit_bytes": 0,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2419.8,
+          "second_hop_body_bytes_per_network_exact": 2062.909090909091
+        },
+        "F": {
+          "all": 20,
+          "network": 20,
+          "first_hop_bytes": 47100,
+          "second_hop_bytes": 24391,
+          "audit_bytes": 52820,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2355.0,
+          "second_hop_body_bytes_per_network_exact": 1219.55
+        },
+        "G": {
+          "all": 20,
+          "network": 13,
+          "first_hop_bytes": 39396,
+          "second_hop_bytes": 22719,
+          "audit_bytes": 0,
+          "disk_peak": 70160,
+          "database_peak": 61440,
+          "first_hop_body_bytes_per_all_exact": 1969.8,
+          "second_hop_body_bytes_per_network_exact": 1747.6153846153845
+        }
+      },
+      "views": {
+        "all": {
+          "maximize": "all_exact",
+          "minimize": [
+            "first_hop_bytes",
+            "audit_bytes",
+            "disk_peak"
+          ],
+          "frontier": [
+            "C",
+            "D",
+            "G"
+          ],
+          "dominated_by": {
+            "A": [
+              "C"
+            ],
+            "B": [
+              "A",
+              "C"
+            ],
+            "E": [
+              "G"
+            ],
+            "E+": [
+              "G"
+            ],
+            "F": [
+              "G"
+            ]
+          }
+        },
+        "network": {
+          "maximize": "network_exact",
+          "minimize": [
+            "first_hop_bytes",
+            "second_hop_bytes",
+            "audit_bytes",
+            "disk_peak"
+          ],
+          "frontier": [
+            "C",
+            "D",
+            "E+",
+            "F",
+            "G"
+          ],
+          "dominated_by": {
+            "A": [
+              "C"
+            ],
+            "B": [
+              "A",
+              "C"
+            ],
+            "E": [
+              "G"
+            ]
+          }
+        }
+      }
+    },
+    "674153": {
+      "requests_per_arm": 20,
+      "points": {
+        "A": {
+          "all": 20,
+          "network": 6,
+          "first_hop_bytes": 88755,
+          "second_hop_bytes": 23474,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4437.75,
+          "second_hop_body_bytes_per_network_exact": 3912.3333333333335
+        },
+        "B": {
+          "all": 20,
+          "network": 6,
+          "first_hop_bytes": 88247,
+          "second_hop_bytes": 23308,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4412.35,
+          "second_hop_body_bytes_per_network_exact": 3884.6666666666665
+        },
+        "C": {
+          "all": 20,
+          "network": 6,
+          "first_hop_bytes": 88255,
+          "second_hop_bytes": 23307,
+          "audit_bytes": 0,
+          "disk_peak": 0,
+          "database_peak": 0,
+          "first_hop_body_bytes_per_all_exact": 4412.75,
+          "second_hop_body_bytes_per_network_exact": 3884.5
+        },
+        "D": {
+          "all": 4,
+          "network": 3,
+          "first_hop_bytes": 25180,
+          "second_hop_bytes": 23973,
+          "audit_bytes": 0,
+          "disk_peak": 61984,
+          "database_peak": 49152,
+          "first_hop_body_bytes_per_all_exact": 6295.0,
+          "second_hop_body_bytes_per_network_exact": 7991.0
+        },
+        "E": {
+          "all": 18,
+          "network": 9,
+          "first_hop_bytes": 47100,
+          "second_hop_bytes": 23706,
+          "audit_bytes": 0,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2616.6666666666665,
+          "second_hop_body_bytes_per_network_exact": 2634.0
+        },
+        "E+": {
+          "all": 20,
+          "network": 10,
+          "first_hop_bytes": 48396,
+          "second_hop_bytes": 24418,
+          "audit_bytes": 0,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2419.8,
+          "second_hop_body_bytes_per_network_exact": 2441.8
+        },
+        "F": {
+          "all": 20,
+          "network": 20,
+          "first_hop_bytes": 47100,
+          "second_hop_bytes": 23706,
+          "audit_bytes": 52826,
+          "disk_peak": 115240,
+          "database_peak": 94208,
+          "first_hop_body_bytes_per_all_exact": 2355.0,
+          "second_hop_body_bytes_per_network_exact": 1185.3
+        },
+        "G": {
+          "all": 20,
+          "network": 12,
+          "first_hop_bytes": 39396,
+          "second_hop_bytes": 22758,
+          "audit_bytes": 0,
+          "disk_peak": 74272,
+          "database_peak": 61440,
+          "first_hop_body_bytes_per_all_exact": 1969.8,
+          "second_hop_body_bytes_per_network_exact": 1896.5
+        }
+      },
+      "views": {
+        "all": {
+          "maximize": "all_exact",
+          "minimize": [
+            "first_hop_bytes",
+            "audit_bytes",
+            "disk_peak"
+          ],
+          "frontier": [
+            "B",
+            "D",
+            "G"
+          ],
+          "dominated_by": {
+            "A": [
+              "B",
+              "C"
+            ],
+            "C": [
+              "B"
+            ],
+            "E": [
+              "G"
+            ],
+            "E+": [
+              "G"
+            ],
+            "F": [
+              "G"
+            ]
+          }
+        },
+        "network": {
+          "maximize": "network_exact",
+          "minimize": [
+            "first_hop_bytes",
+            "second_hop_bytes",
+            "audit_bytes",
+            "disk_peak"
+          ],
+          "frontier": [
+            "B",
+            "C",
+            "D",
+            "F",
+            "G"
+          ],
+          "dominated_by": {
+            "A": [
+              "B",
+              "C"
+            ],
+            "E": [
+              "G"
+            ],
+            "E+": [
+              "G"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
