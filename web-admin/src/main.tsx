@@ -7,6 +7,9 @@ import { CanvasRenderer } from "echarts/renderers";
 import { TraceGraph } from "./TraceGraph";
 import { Experiments } from "./Experiments";
 import { Scene, Mark, Icon } from "./Scene";
+import { LiveCalls } from "./LiveCalls";
+import type { Pin } from "./liveData";
+export type { Pin } from "./liveData";
 import { auditOutcome, controlBusy, receiptMessage, receiptOutcome, type ControlView, type Receipt } from "./controlReceipt";
 
 echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
@@ -17,10 +20,10 @@ export type State = ControlView & {
   role: "administrator" | "reader"; config_version: string; policy_version: string;
   catalog_version: string; fault_rule_version: string; faults_stopped: boolean;
   revoked_tools: number; upstreams: Upstream[]; evidence_available?: boolean;
+  live_calls?: boolean; instance_id?: string; experiments_available?: boolean;
 };
 export type Journal = { seq: number; ticket: number; operation: string; actor: string; outcome: string; outcome_scope?: string; recorded_at: string };
 type Evidence = { workflow: Record<string, unknown>; trace: Record<string, unknown>; experiments: Record<string, unknown> };
-export type Pin = { tool: string; approved: string | null; pending: string | null };
 type Metrics = Record<string, number>;
 const actions = [
   { path: "/reload", name: "发布候选配置" },
@@ -87,7 +90,7 @@ function App() {
   const [traceOpen, setTraceOpen] = useState(false);
   const [metrics, setMetrics] = useState<Metrics | null>(null);
   const [status, setStatus] = useState("");
-  const [pending, setPending] = useState<Receipt | null>(null);
+  const [pending, setPending] = useState<(Receipt & { path:string }) | null>(null);
   const [sending, setSending] = useState(false);
   const [course, setCourse] = useState<boolean | null>(null);
   const [route, setRoute] = useState(location.hash);
@@ -98,7 +101,8 @@ function App() {
   const lastPoll = useRef(0);
   const session = useRef(0);
   const epoch = useRef<string>();
-  const showScene = course && (!route || route === "#scene");
+  const showLive = state?.live_calls && (!route || route === "#live");
+  const showScene = course && ((!route && !showLive) || route === "#scene");
 
   useEffect(() => {
     function navigate() { setRoute(location.hash); }
@@ -106,9 +110,9 @@ function App() {
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
   useEffect(() => {
-    if (state && !showScene && route) document.getElementById(route.slice(1))?.scrollIntoView();
+    if (state && !showLive && !showScene && route) document.getElementById(route.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [route, showScene, !!state]);
+  }, [route, showLive, showScene, !!state]);
 
   useEffect(() => {
     if (!token) return;
@@ -163,9 +167,20 @@ function App() {
     if (!pending || !state) return;
     const outcome = receiptOutcome(pending, state);
     if (outcome === "waiting") return;
-    setStatus(receiptMessage(outcome));
+    const applied = outcome === "applied" && pending.path === "/approve" && state.live_calls;
+    setStatus("票号 #" + pending.ticket + " · " + receiptMessage(outcome) +
+      (applied ? "。请在 ZCode 重新发现工具并发起新请求，原请求不会自动重试。" : ""));
     setPending(null);
   }, [state, pending]);
+
+  useEffect(() => {
+    if (!pending) return;
+    const timeout = setTimeout(() => {
+      setStatus("票号 #" + pending.ticket + " · " + receiptMessage("unconfirmed"));
+      setPending(null);
+    },15000);
+    return () => clearTimeout(timeout);
+  }, [pending]);
 
   function changeSession(value: string) {
     session.current++;
@@ -196,45 +211,51 @@ function App() {
     try {
       const operation = await submitControl(path, payload);
       if (generation !== session.current) return;
-      setPending(operation);
-      setStatus("操作正在处理");
+      setPending({...operation,path});
+      setStatus("已受理 #" + operation.ticket + " · 等待网关应用");
     } catch (error) {
       if (generation === session.current) setStatus(error instanceof Error ? error.message : "操作失败");
     } finally { if (generation === session.current) setSending(false); }
   }
 
   if (!state) return <div className="entry"><section className="login">
-    <Mark/><h1>连接管理端口</h1><p>输入本机启动终端中的管理员或只读令牌。</p>
+    <Mark/><h1>连接管理端口</h1><p>请使用管理员或只读令牌，不使用数据面令牌。</p>
     <form onSubmit={connect}><label htmlFor="token">管理令牌</label><input id="token" type="password" placeholder="粘贴本次会话令牌" autoComplete="off" value={input} onChange={(event) => setInput(event.target.value)} required/>
       <button disabled={connecting}>{connecting ? "正在连接…" : "连接"} <Icon name="arrow"/></button></form>
     {status && <p className="error" role="alert">{status}</p>}<small>仅限本机 · 令牌仅保留在当前页面</small></section></div>;
   return <>
     <aside className="rail">
       <Mark/>
-      <nav aria-label="页面章节">{[...(course ? [["scene","场景演示"]] : []), ["overview","运行概览"], ["upstreams","上游与工具"],
+      <nav aria-label="页面章节">{[...(state.live_calls ? [["live","实时调用"]] : []),
+        ...(course ? [["scene","场景演示"]] : []), ["overview","运行概览"], ["upstreams","上游与工具"],
         ["control","配置控制"],["pins","工具指纹"],["audit","操作审计"],["experiments","运行实验"],["evidence","历史记录"]].map(([id,label]) =>
-        <a key={id} aria-current={(showScene ? id === "scene" : (route || "#overview") === "#" + id) ? "page" : undefined} href={"#" + id}><Icon name={id}/>{label}</a>)}</nav>
+        <a key={id} aria-current={(showLive ? id === "live" : showScene ? id === "scene" : (route || "#overview") === "#" + id) ? "page" : undefined} href={"#" + id}><Icon name={id}/>{label}</a>)}</nav>
       <div className="rail-foot">MCPGuard 2.4<span>本机控制台</span></div>
     </aside>
     <main>
-      <header id={showScene ? "scene" : "overview"}><div><h1>{showScene ? "场景演示" : "运行概览"}</h1>
-        {!showScene && <p>当前管理网关 · 指标不含独立实验子网关</p>}</div>
+      <header id={showLive ? "live" : showScene ? "scene" : "overview"}><div><h1>{showLive ? "实时调用" : showScene ? "场景演示" : "运行概览"}</h1>
+        {!showLive && !showScene && <p>当前管理网关 · 指标不含独立实验子网关</p>}</div>
         <div className="session"><span className={connectionError ? "error" : "connected"}>{connectionError ? "连接中断" : "已连接"}</span>
           <span className="role">{state.role === "administrator" ? "管理员" : "只读"}</span>
           <button className="secondary" onClick={() => changeSession("")}>退出</button></div>
       </header>
       {connectionError && <p role="alert" className="error">{connectionError}</p>}
+      {showLive && state.control_epoch && <LiveCalls key={state.control_epoch} token={token} get={getData}
+        epoch={state.control_epoch} instance={state.instance_id} pins={pins} status={status}
+        definitions={evidence?.experiments.live_definitions}
+        disabled={sending || !!pending || !!connectionError || controlBusy(state) || sceneBusy}
+        approve={state.role === "administrator" ? pin => void operate("/approve",{tool:pin.tool,digest:pin.pending}) : undefined}/>}
       {course && <div hidden={!showScene}><Scene key={state.control_epoch} state={state} audit={audit} pins={pins}
         updated={updated} blocked={!!connectionError || sending || !!pending} submit={submitControl} busyChanged={setSceneBusy}
         read={async (path, signal) => (await getData(path, token, "GET", undefined, signal)).json()}/></div>}
-      <fieldset className="management" hidden={!!showScene} disabled={sceneBusy || !!connectionError}>
+      <fieldset className="management" hidden={!!showScene || !!showLive} disabled={sceneBusy || !!connectionError}>
           <div className="cards">
             <div className="card"><span>活动请求</span><strong>{metrics?.mcpguard_proxy_active_requests ?? "—"}</strong></div>
             <div className="card"><span>排队请求</span><strong>{metrics?.mcpguard_proxy_queued_requests ?? "—"}</strong></div>
             <div className="card"><span>上游服务器</span><strong>{state.upstreams.length}</strong></div>
             <div className="card"><span>撤销工具</span><strong>{state.revoked_tools}</strong></div>
           </div>
-          <section className="panel"><h2>平均请求耗时</h2>{!showScene && (metrics ? <Latency metrics={metrics}/> : <p>网关指标入口未启用。</p>)}</section>
+          <section className="panel"><h2>平均请求耗时</h2>{!showLive && !showScene && (metrics ? <Latency metrics={metrics}/> : <p>网关指标入口未启用。</p>)}</section>
           <section className="panel" id="upstreams"><h2>上游与工具</h2>
             <div className="table-scroll"><table><thead><tr><th>服务器</th><th>回环端口</th><th>最近状态</th><th>熔断</th><th>注册工具</th></tr></thead>
               <tbody>{state.upstreams.map((upstream) => <tr key={upstream.id}>
@@ -268,10 +289,12 @@ function App() {
                 <td>{item.actor === "administrator" ? "管理接口" : "进程信号"}</td>
                 <td>{auditOutcome(item)}</td></tr>)}</tbody></table></div> : <p>暂无已记录的控制操作。</p>}
           </section>
-          <Experiments key={token} token={token} administrator={state.role === "administrator"} request={getData}
-                       control={state} submitControl={submitControl} onCourse={setCourse}/>
+          {state.experiments_available === false ?
+            <section className="panel" id="experiments"><h2>运行实验</h2><p>当前网关未开启实验任务。课堂演示请另行启动 make demo-v2。</p></section> :
+            <Experiments key={token} token={token} administrator={state.role === "administrator"} request={getData}
+                         control={state} submitControl={submitControl} onCourse={setCourse}/>}
           <section className="panel" id="evidence"><h2>历史记录</h2><p>仅显示服务启动时载入的历史归档，与当前运行分开。</p>
-            {evidence ? <div className="evidence">{([["Agent 诊断报告", evidence.workflow], ["Trace 传播图", evidence.trace],
+            {evidence && !evidence.experiments.live_definitions ? <div className="evidence">{([["Agent 诊断报告", evidence.workflow], ["Trace 传播图", evidence.trace],
                 ["实验对照", evidence.experiments]] as const).map(([title, record]) =>
                 <details key={title} onToggle={title === "Trace 传播图" ? (event) => setTraceOpen(event.currentTarget.open) : undefined}>
                   <summary>{title}</summary>

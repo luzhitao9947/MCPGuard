@@ -7,6 +7,7 @@ import "./style.css";
 import "./scene.css";
 
 const drawings: Record<string,string> = {
+  live: "M2 12h5l3-9 4 18 3-9h5",
   scene: "M4 4h16v16H4z M10 8l6 4-6 4z",
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   upstreams: "M9 3h6v6H9z M3 16h6v5H3z M15 16h6v5h-6z M12 9v4M6 16v-3h12v3",
