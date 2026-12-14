@@ -10,7 +10,7 @@ type Job = { job_id: number; experiment_id: string; state: string; stopping: boo
 type History = { jobs: Job[]; next_before: number | null };
 type Request = (path: string, token: string, method?: string, payload?: object) => Promise<Response>;
 const labels: Record<string, string> = { stream: "流式安全", security: "安全策略对照", resilience: "容错对照", workflow: "确定性 Agent 诊断",
-  performance: "回环性能配对", diagnosis: "故障定位", operations: "运行条件" };
+  performance: "回环性能配对", diagnosis: "故障定位", operations: "运行条件", course: "演示 · 固定探测" };
 const states: Record<string, string> = { QUEUED: "排队", RUNNING: "运行中", SUCCEEDED: "完成", FAILED: "失败", CANCELLED: "已取消",
   TIMED_OUT: "超时", INTERRUPTED: "重启中断" };
 
@@ -29,8 +29,9 @@ function ResultChart({ experiment, summary }: { experiment: string; summary: Rec
   </figure> : null;
 }
 
-export function Experiments({ token, administrator, request, control, submitControl }: {
+export function Experiments({ token, administrator, request, control, submitControl, onCourse }: {
   token: string; administrator: boolean; request: Request; control: ControlView; submitControl: SubmitControl;
+  onCourse: (enabled: boolean) => void;
 }) {
   const [catalog, setCatalog] = useState<Spec[] | null>(null);
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -56,18 +57,20 @@ export function Experiments({ token, administrator, request, control, submitCont
           const choices = await request("/experiments", token).then((reply) => reply.json() as Promise<Spec[]>);
           if (closed) return;
           enabled = true;
-          setCatalog(choices);
-          const first = choices.find((item) => item.available);
+          onCourse(choices.some(item => item.experiment_id === "course" && item.available));
+          const regular = choices.filter(item => item.experiment_id !== "course");
+          setCatalog(regular);
+          const first = regular.find((item) => item.available);
           if (first) { selectExperiment(first.experiment_id); setParameter(String(first.minimum ?? "")); }
         }
         const list = await request("/experiments/jobs", token).then((reply) => reply.json() as Promise<Job[]>);
         if (!closed) setJobs(list);
-      } catch { if (!enabled) return; }
+      } catch { if (!enabled) { if (!closed) onCourse(false); return; } }
       if (!closed) timer = setTimeout(refresh, 900);
     }
     void refresh();
     return () => { closed = true; clearTimeout(timer); };
-  }, [request, token]);
+  }, [request, token, onCourse]);
 
   useEffect(() => {
     setFiles(null);
@@ -118,6 +121,7 @@ export function Experiments({ token, administrator, request, control, submitCont
   const trace = record(files?.["trace.json"]);
   const capacity = jobs.filter((item) => !item.finished_at).length >= 2;
   return <section className="panel" id="experiments"><h2>运行实验</h2>
+    <p>诊断工作流使用隔离子网关。演示固定探测使用本次主网关。历史任务仅供回看。</p>
     {!catalog ? <p>当前管理端口未启用实验任务。</p> : <>
       {administrator && <form className="experiment-form" onSubmit={run}>
         <label>实验类型<select value={experiment} onChange={(event) => {

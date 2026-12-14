@@ -6,21 +6,21 @@ import { GridComponent, TooltipComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { TraceGraph } from "./TraceGraph";
 import { Experiments } from "./Experiments";
+import { Scene, Mark, Icon } from "./Scene";
 import { auditOutcome, controlBusy, receiptMessage, receiptOutcome, type ControlView, type Receipt } from "./controlReceipt";
-import "./style.css";
 
 echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
 type Tool = { name: string; revoked: boolean };
 type Upstream = { id: string; port: number; last_status: number; circuit: number; tools: Tool[] };
-type State = ControlView & {
+export type State = ControlView & {
   role: "administrator" | "reader"; config_version: string; policy_version: string;
   catalog_version: string; fault_rule_version: string; faults_stopped: boolean;
-  revoked_tools: number; upstreams: Upstream[];
+  revoked_tools: number; upstreams: Upstream[]; evidence_available?: boolean;
 };
-type Journal = { seq: number; ticket: number; operation: string; actor: string; outcome: string; outcome_scope?: string; recorded_at: string };
+export type Journal = { seq: number; ticket: number; operation: string; actor: string; outcome: string; outcome_scope?: string; recorded_at: string };
 type Evidence = { workflow: Record<string, unknown>; trace: Record<string, unknown>; experiments: Record<string, unknown> };
-type Pin = { tool: string; approved: string | null; pending: string | null };
+export type Pin = { tool: string; approved: string | null; pending: string | null };
 type Metrics = Record<string, number>;
 const actions = [
   { path: "/reload", name: "发布候选配置" },
@@ -32,10 +32,12 @@ const names: Record<string, string> = { approve: "批准指纹", reload: "发布
   experiment_run: "启动实验", experiment_cancel: "取消实验" };
 const states = ["关闭", "打开", "半开"];
 
-async function getData(path: string, token: string, method = "GET", payload?: object) {
+async function getData(path: string, token: string, method = "GET", payload?: object, abort?: AbortSignal) {
   const headers: Record<string, string> = { Authorization: "Bearer " + token };
   if (payload) headers["Content-Type"] = "application/json";
-  const reply = await fetch(path, { method, headers, cache: "no-store", body: payload ? JSON.stringify(payload) : undefined });
+  const timeout = AbortSignal.timeout(6000);
+  const reply = await fetch(path, { method, headers, cache: "no-store", signal: abort ? AbortSignal.any([abort,timeout]) : timeout,
+    body: payload ? JSON.stringify(payload) : undefined });
   if (!reply.ok) throw new Error(({401:"令牌无效",403:"权限不足",404:"入口未启用",409:"上一项操作仍在处理"} as Record<number, string>)[reply.status] ?? "请求失败");
   return reply;
 }
@@ -87,8 +89,26 @@ function App() {
   const [status, setStatus] = useState("");
   const [pending, setPending] = useState<Receipt | null>(null);
   const [sending, setSending] = useState(false);
+  const [course, setCourse] = useState<boolean | null>(null);
+  const [route, setRoute] = useState(location.hash);
+  const [updated, setUpdated] = useState("");
+  const [connectionError, setConnectionError] = useState("");
+  const [sceneBusy, setSceneBusy] = useState(false);
+  const [connecting, setConnecting] = useState(false);
   const lastPoll = useRef(0);
   const session = useRef(0);
+  const epoch = useRef<string>();
+  const showScene = course && (!route || route === "#scene");
+
+  useEffect(() => {
+    function navigate() { setRoute(location.hash); }
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  useEffect(() => {
+    if (state && !showScene && route) document.getElementById(route.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [route, showScene, !!state]);
 
   useEffect(() => {
     if (!token) return;
@@ -103,22 +123,41 @@ function App() {
           getData("/metrics", token).then((reply) => reply.text()).then(parseMetrics).catch(() => null),
           getData("/pins", token).then((reply) => reply.json() as Promise<Pin[]>).catch(() => null),
         ]);
-        if (!closed) { setState({...current, poll}); setAudit(journal); setMetrics(stats); setPins(pins); }
+        if (!closed) {
+          if (epoch.current && epoch.current !== current.control_epoch) {
+            changeSession("");
+            setStatus("网关控制会话已更换，请重新连接。");
+            return;
+          }
+          epoch.current = current.control_epoch;
+          setConnecting(false); setConnectionError(""); setUpdated(new Date().toLocaleTimeString("zh-CN", {hour12:false}));
+          setState({...current, poll}); setAudit(journal); setMetrics(stats); setPins(pins);
+        }
       } catch (error) {
         if (!closed) {
-          setState(null);
-          setStatus(error instanceof Error ? error.message : "无法读取网关状态");
+          if (!epoch.current || (error instanceof Error && error.message === "令牌无效")) {
+            changeSession("");
+            setStatus(error instanceof Error && error.message === "令牌无效" ? error.message : "无法连接管理端口，请检查服务后重试。");
+            return;
+          }
+          setConnectionError("连接中断 · 已暂停操作，保留下方最后一次读数。正在尝试重连。");
         }
       }
       if (!closed) timer = setTimeout(refresh, 1300);
     }
     void refresh();
-    void getData("/evidence", token).then((reply) => reply.json() as Promise<Evidence>).then(
-      (record) => { if (!closed) setEvidence(record); },
-      () => { if (!closed) setEvidence(null); },
-    );
     return () => { closed = true; clearTimeout(timer); };
   }, [token]);
+
+  useEffect(() => {
+    if (!token || !state || state.evidence_available === false) return;
+    const controller = new AbortController();
+    void getData("/evidence", token, "GET", undefined, controller.signal)
+      .then(reply => reply.json()).then(record => {
+        if (!controller.signal.aborted) setEvidence(record);
+      }).catch(() => { if (!controller.signal.aborted) setEvidence(null); });
+    return () => controller.abort();
+  }, [token, state?.control_epoch, state?.evidence_available]);
 
   useEffect(() => {
     if (!pending || !state) return;
@@ -130,13 +169,15 @@ function App() {
 
   function changeSession(value: string) {
     session.current++;
+    epoch.current = undefined;
+    setUpdated(""); setConnectionError(""); setCourse(null); setSceneBusy(false); setConnecting(!!value);
     setToken(value); setState(null); setStatus(""); setPending(null); setSending(false);
     setAudit([]); setMetrics(null); setPins(null); setEvidence(null);
   }
 
   function connect(event: FormEvent) {
     event.preventDefault();
-    if (input.trim()) { changeSession(input.trim()); setInput(""); }
+    if (input.trim() && !connecting) { changeSession(input.trim()); setInput(""); }
   }
 
   async function submitControl(path: string, payload?: object): Promise<Receipt> {
@@ -162,27 +203,38 @@ function App() {
     } finally { if (generation === session.current) setSending(false); }
   }
 
+  if (!state) return <div className="entry"><section className="login">
+    <Mark/><h1>连接管理端口</h1><p>输入本机启动终端中的管理员或只读令牌。</p>
+    <form onSubmit={connect}><label htmlFor="token">管理令牌</label><input id="token" type="password" placeholder="粘贴本次会话令牌" autoComplete="off" value={input} onChange={(event) => setInput(event.target.value)} required/>
+      <button disabled={connecting}>{connecting ? "正在连接…" : "连接"} <Icon name="arrow"/></button></form>
+    {status && <p className="error" role="alert">{status}</p>}<small>仅限本机 · 令牌仅保留在当前页面</small></section></div>;
   return <>
     <aside className="rail">
-      <div className="brand"><span className="brand-icon">M</span><div><strong>MCPGuard</strong><small>网关管理</small></div></div>
-      <nav aria-label="页面章节"><a href="#overview">运行概览</a><a href="#upstreams">上游与工具</a><a href="#control">配置控制</a><a href="#pins">工具指纹</a><a href="#audit">操作审计</a><a href="#experiments">运行实验</a><a href="#evidence">实验记录</a></nav>
+      <Mark/>
+      <nav aria-label="页面章节">{[...(course ? [["scene","场景演示"]] : []), ["overview","运行概览"], ["upstreams","上游与工具"],
+        ["control","配置控制"],["pins","工具指纹"],["audit","操作审计"],["experiments","运行实验"],["evidence","历史记录"]].map(([id,label]) =>
+        <a key={id} aria-current={(showScene ? id === "scene" : (route || "#overview") === "#" + id) ? "page" : undefined} href={"#" + id}><Icon name={id}/>{label}</a>)}</nav>
+      <div className="rail-foot">MCPGuard 2.4<span>本机控制台</span></div>
     </aside>
     <main>
-      <header id="overview"><div><h1>网关状态</h1><p>查看本机 MCP 网关的运行与配置。</p></div>
-        {state && <div className="session"><span className="role">{state.role === "administrator" ? "管理员" : "只读"}</span>
-          <button className="secondary" onClick={() => changeSession("")}>退出</button></div>}
+      <header id={showScene ? "scene" : "overview"}><div><h1>{showScene ? "场景演示" : "运行概览"}</h1>
+        {!showScene && <p>当前管理网关 · 指标不含独立实验子网关</p>}</div>
+        <div className="session"><span className={connectionError ? "error" : "connected"}>{connectionError ? "连接中断" : "已连接"}</span>
+          <span className="role">{state.role === "administrator" ? "管理员" : "只读"}</span>
+          <button className="secondary" onClick={() => changeSession("")}>退出</button></div>
       </header>
-      {!state ? <section className="panel login"><h2>连接管理端口</h2>
-        <form onSubmit={connect}><label htmlFor="token">管理令牌</label><input id="token" type="password" autoComplete="off" value={input} onChange={(event) => setInput(event.target.value)} required/><button>连接</button></form>
-        {status && <p className="notice" aria-live="polite">{status}</p>}</section> :
-        <>
+      {connectionError && <p role="alert" className="error">{connectionError}</p>}
+      {course && <div hidden={!showScene}><Scene key={state.control_epoch} state={state} audit={audit} pins={pins}
+        updated={updated} blocked={!!connectionError || sending || !!pending} submit={submitControl} busyChanged={setSceneBusy}
+        read={async (path, signal) => (await getData(path, token, "GET", undefined, signal)).json()}/></div>}
+      <fieldset className="management" hidden={!!showScene} disabled={sceneBusy || !!connectionError}>
           <div className="cards">
             <div className="card"><span>活动请求</span><strong>{metrics?.mcpguard_proxy_active_requests ?? "—"}</strong></div>
             <div className="card"><span>排队请求</span><strong>{metrics?.mcpguard_proxy_queued_requests ?? "—"}</strong></div>
             <div className="card"><span>上游服务器</span><strong>{state.upstreams.length}</strong></div>
             <div className="card"><span>撤销工具</span><strong>{state.revoked_tools}</strong></div>
           </div>
-          <section className="panel"><h2>请求耗时</h2>{metrics ? <Latency metrics={metrics}/> : <p>网关指标入口未启用。</p>}</section>
+          <section className="panel"><h2>平均请求耗时</h2>{!showScene && (metrics ? <Latency metrics={metrics}/> : <p>网关指标入口未启用。</p>)}</section>
           <section className="panel" id="upstreams"><h2>上游与工具</h2>
             <div className="table-scroll"><table><thead><tr><th>服务器</th><th>回环端口</th><th>最近状态</th><th>熔断</th><th>注册工具</th></tr></thead>
               <tbody>{state.upstreams.map((upstream) => <tr key={upstream.id}>
@@ -217,8 +269,8 @@ function App() {
                 <td>{auditOutcome(item)}</td></tr>)}</tbody></table></div> : <p>暂无已记录的控制操作。</p>}
           </section>
           <Experiments key={token} token={token} administrator={state.role === "administrator"} request={getData}
-                       control={state} submitControl={submitControl}/>
-          <section className="panel" id="evidence"><h2>实验记录</h2>
+                       control={state} submitControl={submitControl} onCourse={setCourse}/>
+          <section className="panel" id="evidence"><h2>历史记录</h2><p>仅显示服务启动时载入的历史归档，与当前运行分开。</p>
             {evidence ? <div className="evidence">{([["Agent 诊断报告", evidence.workflow], ["Trace 传播图", evidence.trace],
                 ["实验对照", evidence.experiments]] as const).map(([title, record]) =>
                 <details key={title} onToggle={title === "Trace 传播图" ? (event) => setTraceOpen(event.currentTarget.open) : undefined}>
@@ -229,7 +281,7 @@ function App() {
                 </details>)}</div>
             : <p>当前管理端口未配置实验记录。</p>}
           </section>
-        </>}
+      </fieldset>
     </main>
   </>;
 }
