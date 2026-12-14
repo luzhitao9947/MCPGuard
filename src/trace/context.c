@@ -121,9 +121,12 @@ void trace_finish(const struct trace *trace, const char *name, int kind, struct 
     }
     uint64_t end = nanos(CLOCK_MONOTONIC);
     uint64_t duration = end >= trace->start.mono_ns ? end - trace->start.mono_ns : 0;
+    /* Classify the event before either attribute allocation or queue admission. */
+    bool critical = d.failed || (!d.fault_rule && d.decision && !strcmp(d.decision, "DENY")) ||
+                    ((kind == 2 || d.fault_rule) && d.fault_applied);
     json_object *a = json_object_new_object();
     if (!a) {
-        telemetry_record(trace->sink, NULL, trace, name, kind, d.failed, duration);
+        telemetry_record(trace->sink, NULL, trace, name, kind, d.failed, critical, duration);
         return;
     }
     label(a, "mcp.method", trace->method);
@@ -222,5 +225,5 @@ void trace_finish(const struct trace *trace, const char *name, int kind, struct 
         json_object_object_add(a, "mcp.stream.events_released", json_object_new_uint64(d.stream_events));
         json_object_object_add(a, "mcp.stream.result_buffer_bytes", json_object_new_uint64(d.result_buffer_bytes));
     }
-    telemetry_record(trace->sink, a, trace, name, kind, d.failed, duration);
+    telemetry_record(trace->sink, a, trace, name, kind, d.failed, critical, duration);
 }

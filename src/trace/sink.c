@@ -23,7 +23,7 @@ _Static_assert(BATCH_SIZE <= TRACE_SPOOL_INGEST_MAX, "all worker terminals must 
 #define SPOOL_INTERVAL_NS UINT64_C(20000000)
 #define SPOOL_PRUNE_NS UINT64_C(1000000000)
 
-enum export_result { EXPORT_OK, EXPORT_TRANSPORT, EXPORT_HTTP, EXPORT_REPLY, EXPORT_RESULT_COUNT };
+enum export_result { EXPORT_OK, EXPORT_TRANSPORT, EXPORT_HTTP, EXPORT_REPLY, EXPORT_BUDGET, EXPORT_RESULT_COUNT };
 enum retention { RETAIN_OFF, RETAIN_CRITICAL, RETAIN_REQUEST, RETAIN_UNFILTERED };
 enum span_attributes { SPAN_STRUCTURE, SPAN_FULL, SPAN_DIAGNOSTIC, SPAN_BOUNDARY, SPAN_DIAGNOSTIC_UPLOAD };
 
@@ -36,6 +36,7 @@ struct record {
     uint64_t duration_ns;
     unsigned ordinal;
     bool terminal;
+    bool critical;
     uint64_t queued_ns;
 };
 
@@ -54,6 +55,7 @@ struct telemetry {
     bool stopping;
     FILE *audit;
     unsigned port, batch_wait_ms;
+    uint64_t wire_remaining; /* Owned exclusively by the single sender. */
     enum retention retention;
     enum span_attributes spool_profile;
     bool spool_requested;
@@ -68,6 +70,8 @@ struct telemetry {
     uint64_t next_group;
     struct producer_group groups[PRODUCER_GROUPS];
     atomic_uint_fast64_t spool_loss_spans[SPOOL_LOSS_COUNT], spool_producer_alloc, spool_producer_queue;
+    atomic_uint_fast64_t critical_losses[SPOOL_LOSS_COUNT], critical_alloc, critical_queue;
+    atomic_uint_fast64_t critical_generated, critical_accepted, critical_fallback;
     atomic_uint_fast64_t spool_stages[SPOOL_STAGE_COUNT];
     atomic_uint_fast64_t spool_generated, spool_accepted, spool_fallback, spool_group_buffered, spool_group_rejected;
     atomic_uint_fast64_t spool_staging_spans, spool_staging_bytes, spool_buffered_spans;
@@ -290,7 +294,7 @@ static enum export_result acknowledge(const struct reply_buffer *body, size_t se
     return valid && !rejected ? EXPORT_OK : EXPORT_REPLY;
 }
 
-static enum export_result post_spans(CURL *easy, unsigned port, json_object *spans, size_t sent,
+static enum export_result post_spans(CURL *easy, struct telemetry *sink, json_object *spans, size_t sent,
                                      size_t *confirmed, bool *answered, uint64_t *body_bytes)
 {
     if (!easy) {
@@ -317,9 +321,18 @@ static enum export_result post_spans(CURL *easy, unsigned port, json_object *spa
     json_object_object_add(resource_spans, "scopeSpans", scopes);
     json_object_array_add(resources, resource_spans);
     json_object_object_add(envelope, "resourceSpans", resources);
-    const char *payload = json_object_to_json_string_ext(envelope, JSON_C_TO_STRING_PLAIN);
+    size_t size = 0;
+    const char *payload = json_object_to_json_string_length(envelope, JSON_C_TO_STRING_PLAIN, &size);
+    if (!payload || size > sink->wire_remaining) {
+        enum export_result reason = payload ? EXPORT_BUDGET : EXPORT_TRANSPORT;
+        json_object_put(envelope);
+        return reason;
+    }
+    /* Charge the whole envelope before libcurl, including refused or ambiguous POSTs. */
+    sink->wire_remaining -= size;
+    atomic_fetch_add_explicit(&sink->attempts, 1, memory_order_relaxed);
     char url[64];
-    snprintf(url, sizeof(url), "http://127.0.0.1:%u/v1/traces", port);
+    snprintf(url, sizeof(url), "http://127.0.0.1:%u/v1/traces", sink->port);
     struct curl_slist *headers = curl_slist_append(NULL, "Content-Type: application/json");
     struct reply_buffer body = {0};
     curl_easy_reset(easy);
@@ -356,7 +369,7 @@ static enum export_result post_spans(CURL *easy, unsigned port, json_object *spa
 
 struct export_receipt {
     int64_t id;
-    size_t sent, confirmed;
+    size_t sent, confirmed, critical, unclassified;
     uint64_t body_bytes, elapsed_ns;
     bool answered;
     enum export_result result;
@@ -373,11 +386,12 @@ struct export_lane {
     struct export_receipt receipt;
 };
 
-static struct export_receipt transmit(CURL *easy, unsigned port, struct spool_batch job)
+static struct export_receipt transmit(CURL *easy, struct telemetry *sink, struct spool_batch job)
 {
-    struct export_receipt receipt = {.id = job.id, .sent = json_object_array_length(job.spans)};
+    struct export_receipt receipt = {.id = job.id, .sent = json_object_array_length(job.spans),
+                                     .critical = job.critical, .unclassified = job.unclassified};
     uint64_t started = trace_now().mono_ns;
-    receipt.result = post_spans(easy, port, job.spans, receipt.sent, &receipt.confirmed,
+    receipt.result = post_spans(easy, sink, job.spans, receipt.sent, &receipt.confirmed,
                                 &receipt.answered, &receipt.body_bytes);
     receipt.elapsed_ns = trace_now().mono_ns - started;
     return receipt;
@@ -399,7 +413,7 @@ static void *export_worker(void *context)
         struct spool_batch job = lane->job;
         lane->job = (struct spool_batch){0};
         pthread_mutex_unlock(&sink->lock);
-        struct export_receipt receipt = transmit(lane->easy, sink->port, job);
+        struct export_receipt receipt = transmit(lane->easy, sink, job);
         pthread_mutex_lock(&sink->lock);
         lane->receipt = receipt;
         lane->returned = true;
@@ -422,7 +436,34 @@ static void delay_export(struct export_backoff *backoff)
 static void finish_export(struct telemetry *sink, struct trace_spool *spool,
                           const struct export_receipt *receipt, struct export_backoff *backoff)
 {
+    if (receipt->result == EXPORT_BUDGET) {
+        if (receipt->id) {
+            trace_spool_measure(spool, SPOOL_BUDGET_SPANS, receipt->sent);
+            trace_spool_measure(spool, SPOOL_BUDGET_CRITICAL, receipt->critical);
+            trace_spool_finish(spool, receipt->id, SPOOL_DROPPED, 0);
+        } else {
+            atomic_fetch_add_explicit(&sink->dropped, receipt->sent, memory_order_relaxed);
+        }
+        return;
+    }
     if (receipt->id) {
+        trace_spool_measure(spool, SPOOL_ATTEMPT_SPANS, receipt->sent);
+        trace_spool_measure(spool, SPOOL_ATTEMPT_CRITICAL, receipt->critical);
+        bool full = receipt->result == EXPORT_OK;
+        trace_spool_measure(spool, full ? SPOOL_FULL_SPANS :
+                            receipt->answered ? SPOOL_PARTIAL_SPANS : SPOOL_UNKNOWN_SPANS, receipt->sent);
+        trace_spool_measure(spool, full ? SPOOL_FULL_CRITICAL :
+                            receipt->answered ? SPOOL_PARTIAL_CRITICAL : SPOOL_UNKNOWN_CRITICAL, receipt->critical);
+        if (!full && receipt->answered) {
+            trace_spool_measure(spool, SPOOL_PARTIAL_CONFIRMED, receipt->confirmed);
+        }
+        /* Partial replies supply a count, never the rejected span identities. */
+        size_t other = receipt->sent - receipt->critical;
+        size_t possible = receipt->critical + receipt->unclassified;
+        trace_spool_measure(spool, SPOOL_CONFIRMED_CRITICAL_MIN,
+                            receipt->confirmed > other ? receipt->confirmed - other : 0);
+        trace_spool_measure(spool, SPOOL_CONFIRMED_CRITICAL_MAX,
+                            receipt->confirmed < possible ? receipt->confirmed : possible);
         trace_spool_measure(spool, SPOOL_EXPORT_NS, receipt->elapsed_ns);
         trace_spool_measure(spool, SPOOL_EXPORT_BODY_BYTES, receipt->body_bytes);
         uint64_t started = trace_now().mono_ns;
@@ -443,16 +484,6 @@ static void finish_export(struct telemetry *sink, struct trace_spool *spool,
             fputs("telemetry=otlp_export_failed\n", stderr);
         }
     }
-}
-
-static bool critical(const struct record *record)
-{
-    if (record->failed) {
-        return true;
-    }
-    const char *decision = mcp_string(record->attributes, "mcp.security.decision", 32);
-    return (decision && !strcmp(decision, "DENY")) ||
-           json_object_get_boolean(mcp_field(record->attributes, "fault.injected", json_type_boolean));
 }
 
 struct retained_span {
@@ -504,7 +535,7 @@ static void stage_record(struct telemetry *sink, struct reserve *reserve, const 
         atomic_fetch_add_explicit(&sink->backoff_dropped, 1, memory_order_relaxed);
     }
     struct staged_span *staged = &reserve->staged[reserve->stage_count++];
-    *staged = (struct staged_span){.item = {span(record, sink->spool_profile), critical(record)}};
+    *staged = (struct staged_span){.item = {span(record, sink->spool_profile), record->critical}};
     memcpy(staged->trace_id, record->trace.trace_id, sizeof(staged->trace_id));
     memcpy(staged->owner, owner, sizeof(staged->owner));
     if (!completed) {
@@ -553,6 +584,7 @@ static void publish_spool_health(struct telemetry *sink, struct trace_spool *spo
     atomic_store_explicit(&sink->spool_errors, health.errors, memory_order_relaxed);
     for (size_t i = 0; i < SPOOL_LOSS_COUNT; i++) {
         atomic_store_explicit(&sink->spool_loss_spans[i], health.loss_spans[i], memory_order_relaxed);
+        atomic_store_explicit(&sink->critical_losses[i], health.critical_losses[i], memory_order_relaxed);
     }
     for (size_t i = 0; i < SPOOL_STAGE_COUNT; i++) {
         atomic_store_explicit(&sink->spool_stages[i], health.stages[i], memory_order_relaxed);
@@ -717,12 +749,15 @@ static void *worker(void *context)
                 sampled++;
                 if (sink->spool_requested && !spool) {
                     atomic_fetch_add_explicit(&sink->spool_fallback, 1, memory_order_relaxed);
+                    if (r->critical) {
+                        atomic_fetch_add_explicit(&sink->critical_fallback, 1, memory_order_relaxed);
+                    }
                 }
                 if (spool) {
                     trace_spool_measure(spool, SPOOL_PRODUCER_WAIT_NS, now - r->queued_ns);
                     uint64_t started = trace_now().mono_ns;
                     struct spool_ingest item = spool_group_record(&groups, spool, r->trace.group_id, started, r->ordinal,
-                        r->terminal, critical(r), span(r, sink->spool_profile));
+                        r->terminal, r->critical, span(r, sink->spool_profile));
                     trace_spool_measure(spool, SPOOL_ASSEMBLY_NS, trace_now().mono_ns - started);
                     if (item.spans) {
                         items[items_count++] = item;
@@ -734,9 +769,9 @@ static void *worker(void *context)
                     stage_record(sink, &reserve, r);
                     sampled--;
                 } else if (backoff && !stopping && (sink->retention == RETAIN_UNFILTERED ||
-                           (sink->retention == RETAIN_CRITICAL && critical(r)))) {
+                           (sink->retention == RETAIN_CRITICAL && r->critical))) {
                     if (reserve.count < RETAINED_MAX) {
-                        retain(sink, &reserve, (struct retained_span){span(r, sink->spool_profile), critical(r)});
+                        retain(sink, &reserve, (struct retained_span){span(r, sink->spool_profile), r->critical});
                         sampled--;
                     } else {
                         atomic_fetch_add_explicit(&sink->retention_dropped, 1, memory_order_relaxed);
@@ -777,7 +812,6 @@ static void *worker(void *context)
         if (backoff) {
             atomic_fetch_add_explicit(&sink->backoff_dropped, sampled, memory_order_relaxed);
         } else if (spans && json_object_array_length(spans)) {
-            atomic_fetch_add_explicit(&sink->attempts, 1, memory_order_relaxed);
             if (parallel) {
                 inflight = true;
                 atomic_store_explicit(&sink->inflight_groups, disk.groups, memory_order_relaxed);
@@ -788,7 +822,7 @@ static void *worker(void *context)
                 pthread_mutex_unlock(&sink->lock);
             } else {
                 disk.spans = spans;
-                struct export_receipt receipt = transmit(easy, sink->port, disk);
+                struct export_receipt receipt = transmit(easy, sink, disk);
                 finish_export(sink, spool, &receipt, &schedule);
                 if (receipt.result == EXPORT_OK) {
                     atomic_fetch_add_explicit(&sink->retained_delivered, released_critical, memory_order_relaxed);
@@ -875,11 +909,17 @@ struct telemetry *telemetry_open(void)
     atomic_init(&sink->spool_errors, 0);
     for (size_t i = 0; i < SPOOL_LOSS_COUNT; i++) {
         atomic_init(&sink->spool_loss_spans[i], 0);
+        atomic_init(&sink->critical_losses[i], 0);
     }
     for (size_t i = 0; i < SPOOL_STAGE_COUNT; i++) {
         atomic_init(&sink->spool_stages[i], 0);
     }
     atomic_init(&sink->spool_producer_alloc, 0);
+    atomic_init(&sink->critical_alloc, 0);
+    atomic_init(&sink->critical_queue, 0);
+    atomic_init(&sink->critical_generated, 0);
+    atomic_init(&sink->critical_accepted, 0);
+    atomic_init(&sink->critical_fallback, 0);
     atomic_init(&sink->spool_producer_queue, 0);
     atomic_init(&sink->spool_generated, 0);
     atomic_init(&sink->spool_fallback, 0);
@@ -923,6 +963,14 @@ struct telemetry *telemetry_open(void)
         }
     }
     const char *spool_path = getenv("MCPGUARD_OTLP_SPOOL");
+    const char *wire_bytes = getenv("MCPGUARD_OTLP_SPOOL_WIRE_BYTES");
+    sink->wire_remaining = UINT64_MAX;
+    if (wire_bytes) {
+        sink->wire_remaining = spool_limit("MCPGUARD_OTLP_SPOOL_WIRE_BYTES", 0, UINT_MAX);
+        if (!sink->wire_remaining && strcmp(wire_bytes, "0")) {
+            fputs("telemetry=invalid_wire_budget_no_export\n", stderr);
+        }
+    }
     sink->spool_requested = spool_path && sink->port;
     const char *spool_profile = getenv("MCPGUARD_OTLP_SPOOL_PROFILE");
     if (spool_profile && !strcmp(spool_profile, "diagnostic")) {
@@ -1013,7 +1061,7 @@ uint64_t telemetry_group_start(struct telemetry *sink)
 }
 
 void telemetry_record(struct telemetry *sink, json_object *a, const struct trace *trace,
-                      const char *name, int kind, bool failed, uint64_t duration_ns)
+                      const char *name, int kind, bool failed, bool critical, uint64_t duration_ns)
 {
     pthread_mutex_lock(&sink->lock);
     bool managed = sink->spool_requested && trace->sampled;
@@ -1032,23 +1080,35 @@ void telemetry_record(struct telemetry *sink, json_object *a, const struct trace
     }
     if (managed) {
         atomic_fetch_add_explicit(&sink->spool_generated, 1, memory_order_relaxed);
+        if (critical) {
+            atomic_fetch_add_explicit(&sink->critical_generated, 1, memory_order_relaxed);
+        }
     }
     if (!a) {
         if (managed) {
             atomic_fetch_add_explicit(&sink->spool_producer_alloc, 1, memory_order_relaxed);
+            if (critical) {
+                atomic_fetch_add_explicit(&sink->critical_alloc, 1, memory_order_relaxed);
+            }
         }
     } else if (sink->count == QUEUE_SIZE) {
         atomic_fetch_add_explicit(&sink->dropped, 1, memory_order_relaxed);
         if (managed) {
             atomic_fetch_add_explicit(&sink->spool_producer_queue, 1, memory_order_relaxed);
+            if (critical) {
+                atomic_fetch_add_explicit(&sink->critical_queue, 1, memory_order_relaxed);
+            }
         }
     } else {
         size_t end = (sink->first + sink->count) % QUEUE_SIZE;
-        sink->queue[end] = (struct record){*trace, a, name, kind, failed, duration_ns, ordinal, terminal,
+        sink->queue[end] = (struct record){*trace, a, name, kind, failed, duration_ns, ordinal, terminal, critical,
                                            managed ? trace_now().mono_ns : 0};
         sink->count++;
         if (managed) {
             atomic_fetch_add_explicit(&sink->spool_accepted, 1, memory_order_relaxed);
+            if (critical) {
+                atomic_fetch_add_explicit(&sink->critical_accepted, 1, memory_order_relaxed);
+            }
         }
         atomic_store_explicit(&sink->queue_depth, sink->count, memory_order_relaxed);
         a = NULL;
@@ -1090,6 +1150,9 @@ struct telemetry_health telemetry_health(const struct telemetry *sink)
             .partial = atomic_load_explicit(&sink->spool_partial, memory_order_relaxed),
             .errors = atomic_load_explicit(&sink->spool_errors, memory_order_relaxed),
             .generated = atomic_load_explicit(&sink->spool_generated, memory_order_relaxed),
+            .generated_critical = atomic_load_explicit(&sink->critical_generated, memory_order_relaxed),
+            .accepted_critical = atomic_load_explicit(&sink->critical_accepted, memory_order_relaxed),
+            .fallback_critical = atomic_load_explicit(&sink->critical_fallback, memory_order_relaxed),
             .fallback_spans = atomic_load_explicit(&sink->spool_fallback, memory_order_relaxed),
             .producer_accepted = atomic_load_explicit(&sink->spool_accepted, memory_order_relaxed),
             .group_buffered = atomic_load_explicit(&sink->spool_group_buffered, memory_order_relaxed),
@@ -1106,6 +1169,7 @@ struct telemetry_health telemetry_health(const struct telemetry *sink)
         };
         for (size_t i = 0; i < SPOOL_LOSS_COUNT; i++) {
             health.spool.loss_spans[i] = atomic_load_explicit(&sink->spool_loss_spans[i], memory_order_relaxed);
+            health.spool.critical_losses[i] = atomic_load_explicit(&sink->critical_losses[i], memory_order_relaxed);
         }
         for (size_t i = 0; i < SPOOL_STAGE_COUNT; i++) {
             health.spool.stages[i] = atomic_load_explicit(&sink->spool_stages[i], memory_order_relaxed);
@@ -1113,6 +1177,9 @@ struct telemetry_health telemetry_health(const struct telemetry *sink)
         health.spool.loss_spans[SPOOL_LOSS_PRODUCER_QUEUE] +=
             atomic_load_explicit(&sink->spool_producer_queue, memory_order_relaxed);
         health.spool.producer_alloc_failed = atomic_load_explicit(&sink->spool_producer_alloc, memory_order_relaxed);
+        health.spool.critical_losses[SPOOL_LOSS_PRODUCER_QUEUE] += atomic_load_explicit(&sink->critical_queue, memory_order_relaxed);
+        health.spool.critical_alloc = atomic_load_explicit(&sink->critical_alloc, memory_order_relaxed);
+        health.spool.critical_losses[SPOOL_LOSS_ALLOC] += health.spool.critical_alloc;
         health.spool.loss_spans[SPOOL_LOSS_ALLOC] += health.spool.producer_alloc_failed;
     }
     return health;

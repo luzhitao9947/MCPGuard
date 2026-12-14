@@ -1,5 +1,15 @@
 # MCPGuard 协议矩阵
 
+## 2.4 已测增量
+
+| 范围 | 观测与限制 |
+|---|---|
+| 目录分支准入 | `MCPGUARD_QUEUE_POLICY=adaptive-branch` 使用已观测的占槽时间、剩余期限和空闲槽位。保留授权、指纹预检、主体与租户限制。默认 FIFO。[功能与负载边界](r3-results.md) |
+| OTLP 生成计量 | 在入队前识别关键跨度。排空后核对分阶段计数。部分确认只报告可证区间，旧库未分类跨度保留未知。版本 4 遥测库采用单写入者。[计量与迁移](r2-accounting.md) |
+| OTLP 发送限额 | `MCPGUARD_OTLP_SPOOL_WIRE_BYTES` 对该进程的 POST 正文计费。失败尝试仍扣费，0 禁止发送，未配置时不附加上限。跨进程限额需由外部控制剩余值。[字节和重放证据](r4-findings.md) |
+| 双主体及流式 | [新候选高负载短窗](../results/r9-preflight-20261214/pressure/report.json)实际发出 552 项，310 项语义完成，82 次首帧后取消，47 次排队超时，113 次主体上限拒绝。[控制面、订阅和 MRTR](../results/r9-preflight-20261214/outcomes.txt)分别验收 |
+| 离线诊断 | [同输入外部对照](r5-external-baselines.md)、[跨网关归属](r7-findings.md)和[模型输出评分](r8-findings.md)都在网关外完成。研究选择器未改动默认 MCP 行为，也未增加对外协议版本 |
+
 ## 长期研发中的增量能力
 
 | 范围 | 实测行为 |

@@ -33,6 +33,16 @@ def stages(snapshot):
     return {key[len(PREFIX):]: value for key, value in snapshot.items() if key.startswith(PREFIX)}
 
 
+def replay_snapshot(port):
+    # partial_batches is published before the stage counters. Wait for both parts
+    # of the first receipt, then check exact membership against the SQLite rows.
+    snapshot = metrics(port)
+    if (snapshot[PREFIX + "partial_batches_total"] == 1
+            and snapshot[PREFIX + "replayed_bytes_total"] > 0
+            and snapshot[PREFIX + "partial_confirmed_spans_total"] > 0):
+        return snapshot
+
+
 def run(binary, root, output):
     database = root / "spool.sqlite"
     with ExitStack() as stack:
@@ -76,7 +86,7 @@ def run(binary, root, output):
 
         receiver.mode = "partial"
         with gateway_process(str(binary), docs, env=env) as port:
-            resumed = wait(lambda: snapshot if (snapshot := metrics(port))[PREFIX + "partial_batches_total"] == 1 else None)
+            resumed = wait(lambda: replay_snapshot(port))
             assert resumed[PREFIX + "replayed_groups_total"] == 3
             assert resumed[PREFIX + "replayed_spans_total"] == 12
             assert resumed[PREFIX + "claimed_bytes_total"] == sum(row[2] for row in first_rows if row[0] == 0)

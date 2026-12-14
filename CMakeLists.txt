@@ -178,6 +178,30 @@ if(BUILD_TESTING)
     add_test(NAME l3.delivery_controls COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
         -s tests/unit -p l3_paired_test.py -v)
     set_tests_properties(l3.delivery_controls PROPERTIES TIMEOUT 20 WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    add_executable(r2_staging tests/unit/r2_staging.c src/trace/groups.c src/trace/spool.c
+        src/trace/context.c src/trace/sink.c)
+    target_include_directories(r2_staging PRIVATE src/trace)
+    target_compile_options(r2_staging PRIVATE -UNDEBUG)
+    target_link_libraries(r2_staging PRIVATE mcp_protocol PkgConfig::SQLITE PkgConfig::CURL Threads::Threads)
+    add_test(NAME r2.staging COMMAND r2_staging)
+    add_test(NAME r2.accounting COMMAND ${Python3_EXECUTABLE} -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/r2_accounting.py" $<TARGET_FILE:mcpguard>)
+    set_tests_properties(r2.accounting PROPERTIES TIMEOUT 65)
+    add_test(NAME r3.adaptive_admission COMMAND ${Python3_EXECUTABLE} -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/r3_admission.py" $<TARGET_FILE:mcpguard>)
+    set_tests_properties(r3.adaptive_admission PROPERTIES TIMEOUT 70)
+    add_test(NAME r4.wire_budget COMMAND ${Python3_EXECUTABLE} -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/r4_wire.py" $<TARGET_FILE:mcpguard>)
+    set_tests_properties(r4.wire_budget PROPERTIES TIMEOUT 45)
+    add_test(NAME r5.sampling COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
+        -s tests/unit -p "r5_*test.py" -v)
+    set_tests_properties(r5.sampling PROPERTIES TIMEOUT 45 WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME r7.attribution COMMAND ${Python3_EXECUTABLE} -B -m unittest discover
+        -s tests/unit -p "r7_*test.py" -v)
+    set_tests_properties(r7.attribution PROPERTIES TIMEOUT 45 WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME r8.scoring COMMAND ${Python3_EXECUTABLE} -I -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/r8_scoring_test.py" -v)
+    set_tests_properties(r8.scoring PROPERTIES TIMEOUT 45)
     add_test(NAME l3.spool_fallback COMMAND ${Python3_EXECUTABLE} -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/l3_fallback.py" $<TARGET_FILE:mcpguard>)
     set_tests_properties(l3.spool_fallback PROPERTIES TIMEOUT 45)

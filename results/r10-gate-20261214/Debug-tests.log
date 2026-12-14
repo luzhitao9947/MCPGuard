@@ -1,0 +1,304 @@
+Internal ctest changing into directory: /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Debug
+Test project /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Debug
+        Start   1: m1.protocol
+  1/122 Test   #1: m1.protocol ......................   Passed    0.24 sec
+        Start   2: s3.json_members
+  2/122 Test   #2: s3.json_members ..................   Passed    0.06 sec
+        Start   3: s3.json_differential
+  3/122 Test   #3: s3.json_differential .............   Passed    0.37 sec
+        Start   4: s3.http_input
+  4/122 Test   #4: s3.http_input ....................   Passed    0.01 sec
+        Start   5: s3.http_loopback
+  5/122 Test   #5: s3.http_loopback .................   Passed    5.60 sec
+        Start   6: s3.schema_composition
+  6/122 Test   #6: s3.schema_composition ............   Passed    0.78 sec
+        Start   7: s4.disjoint_queue
+  7/122 Test   #7: s4.disjoint_queue ................   Passed    4.29 sec
+        Start   8: s4.tenant_budget
+  8/122 Test   #8: s4.tenant_budget .................   Passed    1.26 sec
+        Start   9: s5.lifecycle_model
+  9/122 Test   #9: s5.lifecycle_model ...............   Passed    0.01 sec
+        Start  10: s5.lifecycle_loopback
+ 10/122 Test  #10: s5.lifecycle_loopback ............   Passed    1.69 sec
+        Start  11: s5.catalog_epoch
+ 11/122 Test  #11: s5.catalog_epoch .................   Passed    0.69 sec
+        Start  12: s6.tool_effect
+ 12/122 Test  #12: s6.tool_effect ...................   Passed    0.92 sec
+        Start  13: s6.operation_fence
+ 13/122 Test  #13: s6.operation_fence ...............   Passed    0.91 sec
+        Start  14: s6.composed_scope
+ 14/122 Test  #14: s6.composed_scope ................   Passed    1.26 sec
+        Start  15: s7.publication
+ 15/122 Test  #15: s7.publication ...................   Passed    2.82 sec
+        Start  16: s8.diagnostic_spool
+ 16/122 Test  #16: s8.diagnostic_spool ..............   Passed    1.15 sec
+        Start  17: s8.o7
+ 17/122 Test  #17: s8.o7 ............................   Passed    1.16 sec
+        Start  18: s9.downstream_pagination
+ 18/122 Test  #18: s9.downstream_pagination .........   Passed    5.94 sec
+        Start  19: s9.subscription_coalescing
+ 19/122 Test  #19: s9.subscription_coalescing .......   Passed    4.62 sec
+        Start  20: s10.model_claims
+ 20/122 Test  #20: s10.model_claims .................   Passed    1.68 sec
+        Start  21: s10.role_workflow
+ 21/122 Test  #21: s10.role_workflow ................   Passed    1.25 sec
+        Start  22: s11.late_write_permit
+ 22/122 Test  #22: s11.late_write_permit ............   Passed    1.77 sec
+        Start  23: s11.evidence_validators
+ 23/122 Test  #23: s11.evidence_validators ..........   Passed    0.09 sec
+        Start  24: l0.semantic_lifecycle
+ 24/122 Test  #24: l0.semantic_lifecycle ............   Passed    1.27 sec
+        Start  25: l0.semantic_verifier
+ 25/122 Test  #25: l0.semantic_verifier .............   Passed    0.08 sec
+        Start  26: l0.full_fault_window
+ 26/122 Test  #26: l0.full_fault_window .............   Passed    4.44 sec
+        Start  27: l2.catalog_branches
+ 27/122 Test  #27: l2.catalog_branches ..............   Passed    3.04 sec
+        Start  28: l2.catalog_refresh
+ 28/122 Test  #28: l2.catalog_refresh ...............   Passed    1.26 sec
+        Start  29: l2.catalog_freshness
+ 29/122 Test  #29: l2.catalog_freshness .............   Passed    2.58 sec
+        Start  30: l7.late_page
+ 30/122 Test  #30: l7.late_page .....................   Passed    1.39 sec
+        Start  31: l3.spool_stages
+ 31/122 Test  #31: l3.spool_stages ..................***Failed    1.62 sec
+telemetry=otlp_export_failed
+telemetry=summary queue_dropped=0 export_failures=4 otlp_backoff_dropped=0
+telemetry=otlp_export_failed
+telemetry=summary queue_dropped=0 export_failures=1 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/home/lzt/.cache/mcpguard/r4-eMCZbt/tests/integration/l3_spool_stages.py", line 130, in <module>
+    run(args.gateway.resolve(strict=True), root, directory)
+  File "/home/lzt/.cache/mcpguard/r4-eMCZbt/tests/integration/l3_spool_stages.py", line 80, in run
+    assert resumed[PREFIX + "replayed_groups_total"] == 3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+        Start  32: l3.async_export
+ 32/122 Test  #32: l3.async_export ..................   Passed    3.26 sec
+        Start  33: l3.async_capacity
+ 33/122 Test  #33: l3.async_capacity ................   Passed    3.12 sec
+        Start  34: l3.delivery_controls
+ 34/122 Test  #34: l3.delivery_controls .............   Passed    0.05 sec
+        Start  35: r2.staging
+ 35/122 Test  #35: r2.staging .......................   Passed    0.05 sec
+        Start  36: r2.accounting
+ 36/122 Test  #36: r2.accounting ....................   Passed    2.04 sec
+        Start  37: r3.adaptive_admission
+ 37/122 Test  #37: r3.adaptive_admission ............   Passed    5.88 sec
+        Start  38: r4.wire_budget
+ 38/122 Test  #38: r4.wire_budget ...................   Passed    1.50 sec
+        Start  39: r5.sampling
+ 39/122 Test  #39: r5.sampling ......................***Failed    0.08 sec
+test_disjoint_process_input (r5_relay_test.RelayTest.test_disjoint_process_input) ... ok
+test_frontier_strict_dominance (r5_relay_test.RelayTest.test_frontier_strict_dominance) ... ok
+test_preflight_budget (r5_relay_test.RelayTest.test_preflight_budget) ... ok
+test_projection (r5_relay_test.RelayTest.test_projection) ... ok
+test_real_source_and_fabricated_receipt (r5_relay_test.RelayTest.test_real_source_and_fabricated_receipt) ... ERROR
+test_short_spool_and_wrong_hash (r5_relay_test.RelayTest.test_short_spool_and_wrong_hash) ... ok
+test_bad_ancestry_or_time (r5_sampling_test.TailSelection.test_bad_ancestry_or_time) ... ok
+test_child_error_preserves_entire_post (r5_sampling_test.TailSelection.test_child_error_preserves_entire_post) ... ok
+test_familiar_error_versus_rare_success (r5_sampling_test.TailSelection.test_familiar_error_versus_rare_success) ... ok
+test_invalid_admission (r5_sampling_test.TailSelection.test_invalid_admission) ... ok
+test_missing_does_not_earn_healthy_credit (r5_sampling_test.TailSelection.test_missing_does_not_earn_healthy_credit) ... ok
+test_one_large_group_cannot_starve_later_fitting_group (r5_sampling_test.TailSelection.test_one_large_group_cannot_starve_later_fitting_group) ... ok
+test_rarest_first_and_no_labels (r5_sampling_test.TailSelection.test_rarest_first_and_no_labels) ... ok
+test_raw_latency_and_equal_paths (r5_sampling_test.TailSelection.test_raw_latency_and_equal_paths) ... ok
+test_status_vectors (r5_sampling_test.TailSelection.test_status_vectors) ... ok
+test_topology_uses_best_path (r5_sampling_test.TailSelection.test_topology_uses_best_path) ... ok
+
+======================================================================
+ERROR: test_real_source_and_fabricated_receipt (r5_relay_test.RelayTest.test_real_source_and_fabricated_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzt/.cache/mcpguard/r4-eMCZbt/tests/unit/r5_relay_test.py", line 65, in test_real_source_and_fabricated_receipt
+    manifest = json.loads((root / "manifest.json").read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/lzt/.cache/mcpguard/r4-eMCZbt/results/r5-validation-20261214/source/manifest.json'
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.011s
+
+FAILED (errors=1)
+
+        Start  40: r7.attribution
+ 40/122 Test  #40: r7.attribution ...................   Passed    0.04 sec
+        Start  41: r8.scoring
+ 41/122 Test  #41: r8.scoring .......................   Passed    0.04 sec
+        Start  42: l3.spool_fallback
+ 42/122 Test  #42: l3.spool_fallback ................   Passed    3.40 sec
+        Start  43: l4.boundary
+ 43/122 Test  #43: l4.boundary ......................   Passed    2.14 sec
+        Start  44: l4.decision_sites
+ 44/122 Test  #44: l4.decision_sites ................   Passed    0.04 sec
+        Start  45: l5.security_pairs
+ 45/122 Test  #45: l5.security_pairs ................   Passed    1.47 sec
+        Start  46: l2.same_work
+ 46/122 Test  #46: l2.same_work .....................   Passed    2.18 sec
+        Start  47: l1.capacity_smoke
+ 47/122 Test  #47: l1.capacity_smoke ................   Passed    3.88 sec
+        Start  48: l1.scoped_capacity
+ 48/122 Test  #48: l1.scoped_capacity ...............   Passed    2.14 sec
+        Start  49: l1.pair_controls
+ 49/122 Test  #49: l1.pair_controls .................   Passed    0.09 sec
+        Start  50: l1.timing_controls
+ 50/122 Test  #50: l1.timing_controls ...............   Passed    0.13 sec
+        Start  51: l1.cancel_output
+ 51/122 Test  #51: l1.cancel_output .................   Passed    2.12 sec
+        Start  52: l1.checkpoint_delivery
+ 52/122 Test  #52: l1.checkpoint_delivery ...........   Passed    3.70 sec
+        Start  53: l7.catalog_model
+ 53/122 Test  #53: l7.catalog_model .................   Passed    0.04 sec
+        Start  54: l7.credential_handoff
+ 54/122 Test  #54: l7.credential_handoff ............   Passed    0.84 sec
+        Start  55: l7.terminal_writeback
+ 55/122 Test  #55: l7.terminal_writeback ............   Passed    0.80 sec
+        Start  56: l7.business_error
+ 56/122 Test  #56: l7.business_error ................   Passed    0.80 sec
+        Start  57: l7.export_init
+ 57/122 Test  #57: l7.export_init ...................   Passed    1.97 sec
+        Start  58: l8.claims_preflight
+ 58/122 Test  #58: l8.claims_preflight ..............   Passed    3.33 sec
+        Start  59: l6.commit_publication
+ 59/122 Test  #59: l6.commit_publication ............   Passed    0.95 sec
+        Start  60: m2.sse
+ 60/122 Test  #60: m2.sse ...........................   Passed    0.01 sec
+        Start  61: m1.integration
+ 61/122 Test  #61: m1.integration ...................   Passed    0.61 sec
+        Start  62: m2.integration
+ 62/122 Test  #62: m2.integration ...................   Passed    3.65 sec
+        Start  63: m3.integration
+ 63/122 Test  #63: m3.integration ...................   Passed    0.91 sec
+        Start  64: m4.integration
+ 64/122 Test  #64: m4.integration ...................   Passed    1.81 sec
+        Start  65: m5.integration
+ 65/122 Test  #65: m5.integration ...................   Passed    1.77 sec
+        Start  66: m6.recovery
+ 66/122 Test  #66: m6.recovery ......................   Passed    1.17 sec
+        Start  67: m6.experiments
+ 67/122 Test  #67: m6.experiments ...................   Passed    3.65 sec
+        Start  68: u1.capacity
+ 68/122 Test  #68: u1.capacity ......................   Passed    3.16 sec
+        Start  69: u2.interop
+ 69/122 Test  #69: u2.interop .......................   Passed    5.65 sec
+        Start  70: u3.startup_config
+ 70/122 Test  #70: u3.startup_config ................   Passed    1.59 sec
+        Start  71: u3.registry
+ 71/122 Test  #71: u3.registry ......................   Passed    6.21 sec
+        Start  72: u3.multitool
+ 72/122 Test  #72: u3.multitool .....................   Passed    1.30 sec
+        Start  73: u3.snapshot
+ 73/122 Test  #73: u3.snapshot ......................   Passed    1.23 sec
+        Start  74: s5.approval_epoch
+ 74/122 Test  #74: s5.approval_epoch ................   Passed    0.82 sec
+        Start  75: u3.approval_worker
+ 75/122 Test  #75: u3.approval_worker ...............   Passed    2.41 sec
+        Start  76: u3.policy_snapshot
+ 76/122 Test  #76: u3.policy_snapshot ...............   Passed    1.02 sec
+        Start  77: u3.registry_live
+ 77/122 Test  #77: u3.registry_live .................   Passed    1.42 sec
+        Start  78: u3.fault_snapshot
+ 78/122 Test  #78: u3.fault_snapshot ................   Passed    0.89 sec
+        Start  79: u3.revocation
+ 79/122 Test  #79: u3.revocation ....................   Passed    1.38 sec
+        Start  80: u3.admin
+ 80/122 Test  #80: u3.admin .........................   Passed    0.76 sec
+        Start  81: u4.pin_history
+ 81/122 Test  #81: u4.pin_history ...................   Passed    0.93 sec
+        Start  82: u4.secure_stream
+ 82/122 Test  #82: u4.secure_stream .................   Passed    0.75 sec
+        Start  83: u4.sink_scope
+ 83/122 Test  #83: u4.sink_scope ....................   Passed    0.68 sec
+        Start  84: u4.sink_executor
+ 84/122 Test  #84: u4.sink_executor .................   Passed    1.26 sec
+        Start  85: u5.fault_points
+ 85/122 Test  #85: u5.fault_points ..................   Passed    0.63 sec
+        Start  86: u5.workflow_fault
+ 86/122 Test  #86: u5.workflow_fault ................   Passed    0.63 sec
+        Start  87: u5.circuit
+ 87/122 Test  #87: u5.circuit .......................   Passed    3.69 sec
+        Start  88: u5.deadline
+ 88/122 Test  #88: u5.deadline ......................   Passed    1.42 sec
+        Start  89: u5.catalog_retry
+ 89/122 Test  #89: u5.catalog_retry .................   Passed    0.97 sec
+        Start  90: u6.process_trace
+ 90/122 Test  #90: u6.process_trace .................   Passed    0.18 sec
+        Start  91: u6.metrics
+ 91/122 Test  #91: u6.metrics .......................   Passed    0.59 sec
+        Start  92: u6.trace_graph
+ 92/122 Test  #92: u6.trace_graph ...................   Passed    1.14 sec
+        Start  93: u6.diagnosis
+ 93/122 Test  #93: u6.diagnosis .....................   Passed    0.75 sec
+        Start  94: u7.diagnosis_workflow
+ 94/122 Test  #94: u7.diagnosis_workflow ............   Passed    1.64 sec
+        Start  95: u7.model_adapter
+ 95/122 Test  #95: u7.model_adapter .................   Passed    1.62 sec
+        Start  96: u8.roles_audit
+ 96/122 Test  #96: u8.roles_audit ...................   Passed    0.58 sec
+        Start  97: u8.fault_stop
+ 97/122 Test  #97: u8.fault_stop ....................   Passed    0.78 sec
+        Start  98: u8.web
+ 98/122 Test  #98: u8.web ...........................   Passed    0.73 sec
+        Start  99: u8.approval
+ 99/122 Test  #99: u8.approval ......................   Passed    0.76 sec
+        Start 100: u8.experiments
+100/122 Test #100: u8.experiments ...................   Passed    4.11 sec
+        Start 101: u9.telemetry_backoff
+101/122 Test #101: u9.telemetry_backoff .............   Passed    7.16 sec
+        Start 102: h2.otlp_ack
+102/122 Test #102: h2.otlp_ack ......................   Passed    2.83 sec
+        Start 103: p1.otlp_spool
+103/122 Test #103: p1.otlp_spool ....................   Passed    8.52 sec
+        Start 104: s1.spool_groups
+104/122 Test #104: s1.spool_groups ..................   Passed    4.71 sec
+        Start 105: s1.spool_ingest
+105/122 Test #105: s1.spool_ingest ..................   Passed    0.72 sec
+        Start 106: s1.spool_wire
+106/122 Test #106: s1.spool_wire ....................   Passed    0.71 sec
+        Start 107: s2.principals
+107/122 Test #107: s2.principals ....................   Passed    1.26 sec
+        Start 108: s2.authorization_publish
+108/122 Test #108: s2.authorization_publish .........   Passed    1.34 sec
+        Start 109: p3.mrtr_registry
+109/122 Test #109: p3.mrtr_registry .................   Passed    2.63 sec
+        Start 110: p4.schema
+110/122 Test #110: p4.schema ........................   Passed    0.76 sec
+        Start 111: p4.catalog_budget
+111/122 Test #111: p4.catalog_budget ................   Passed    5.23 sec
+        Start 112: p5.upstream_bearer
+112/122 Test #112: p5.upstream_bearer ...............   Passed    1.62 sec
+        Start 113: p5.trusted_dns
+113/122 Test #113: p5.trusted_dns ...................   Passed    6.03 sec
+        Start 114: p7.subscriptions
+114/122 Test #114: p7.subscriptions .................   Passed    4.72 sec
+        Start 115: h4.pagination
+115/122 Test #115: h4.pagination ....................   Passed    0.90 sec
+        Start 116: h4.mrtr
+116/122 Test #116: h4.mrtr ..........................   Passed    1.84 sec
+        Start 117: h4.param_headers
+117/122 Test #117: h4.param_headers .................   Passed    1.28 sec
+        Start 118: h5.https
+118/122 Test #118: h5.https .........................   Passed    2.88 sec
+        Start 119: h6.history
+119/122 Test #119: h6.history .......................   Passed   15.60 sec
+        Start 120: u5.fault_transport
+120/122 Test #120: u5.fault_transport ...............   Passed    0.60 sec
+        Start 121: u5.workflow_replay
+121/122 Test #121: u5.workflow_replay ...............   Passed    0.67 sec
+        Start 122: u7.catalog_fixture
+122/122 Test #122: u7.catalog_fixture ...............   Passed    0.24 sec
+
+98% tests passed, 2 tests failed out of 122
+
+Total Test time (real) = 238.07 sec
+
+The following tests FAILED:
+	 31 - l3.spool_stages (Failed)
+	 39 - r5.sampling (Failed)
+Errors while running CTest

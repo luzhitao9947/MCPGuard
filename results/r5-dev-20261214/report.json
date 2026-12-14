@@ -1,0 +1,361 @@
+{
+  "scope": "development only, original POST sizes, offline selection",
+  "history_spans": 34,
+  "history_traces": 8,
+  "received_groups": 5,
+  "received_bytes": 14714,
+  "received_spans": 29,
+  "absent_groups": 5,
+  "runs": [
+    {
+      "policy": "otel-error",
+      "byte_limit": 8192,
+      "selected": [
+        "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "a04ba18f6aa04d38a94a490879609332",
+        "efe7c158ffd14dbab4f69e6fcb5d528d"
+      ],
+      "predictions": [
+        {
+          "trace_id": "a04ba18f6aa04d38a94a490879609332",
+          "request_span": "23ff04b06c282273",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "authentication_denied",
+              "phase": "authorization",
+              "server": "gateway",
+              "supporting_span": "4721beff2f08bc31",
+              "evidence": "observed",
+              "competing_explanation": null
+            }
+          ],
+          "observation_gaps": [],
+          "root_cause": "unresolved"
+        },
+        {
+          "trace_id": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+          "request_span": "df046cb85243e429",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "policy_denied",
+              "phase": "authorization",
+              "server": "gateway",
+              "supporting_span": "7ae203291a77f150",
+              "evidence": "observed",
+              "competing_explanation": null
+            },
+            {
+              "boundary": "upstream_failure",
+              "server": "svc",
+              "supporting_span": "4680a365e2712f4f",
+              "evidence": "possible",
+              "competing_explanation": "transport or application"
+            }
+          ],
+          "observation_gaps": [
+            "failed_span_without_boundary_details"
+          ],
+          "root_cause": "unresolved"
+        },
+        {
+          "trace_id": "efe7c158ffd14dbab4f69e6fcb5d528d",
+          "request_span": "1105b0e63b5d6d7b",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "policy_denied",
+              "phase": "authorization",
+              "server": "svc",
+              "supporting_span": "a2202ff789faf6f9",
+              "evidence": "observed",
+              "competing_explanation": null
+            }
+          ],
+          "observation_gaps": [],
+          "root_cause": "unresolved"
+        }
+      ],
+      "kept_bytes": 6458,
+      "kept_spans": 13,
+      "score": {
+        "requests": 10,
+        "exact": 2,
+        "tp": 2,
+        "fp": 1,
+        "fn": 4,
+        "false_alarms": 0,
+        "f1": 0.4444444444444444,
+        "missing": 7,
+        "explicit_abstentions": 0,
+        "coverage": 0.3
+      }
+    },
+    {
+      "policy": "unisage-edge",
+      "byte_limit": 8192,
+      "selected": [
+        "a04ba18f6aa04d38a94a490879609332",
+        "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "efe7c158ffd14dbab4f69e6fcb5d528d"
+      ],
+      "predictions": [
+        {
+          "trace_id": "a04ba18f6aa04d38a94a490879609332",
+          "request_span": "23ff04b06c282273",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "authentication_denied",
+              "phase": "authorization",
+              "server": "gateway",
+              "supporting_span": "4721beff2f08bc31",
+              "evidence": "observed",
+              "competing_explanation": null
+            }
+          ],
+          "observation_gaps": [],
+          "root_cause": "unresolved"
+        },
+        {
+          "trace_id": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+          "request_span": "df046cb85243e429",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "policy_denied",
+              "phase": "authorization",
+              "server": "gateway",
+              "supporting_span": "7ae203291a77f150",
+              "evidence": "observed",
+              "competing_explanation": null
+            },
+            {
+              "boundary": "upstream_failure",
+              "server": "svc",
+              "supporting_span": "4680a365e2712f4f",
+              "evidence": "possible",
+              "competing_explanation": "transport or application"
+            }
+          ],
+          "observation_gaps": [
+            "failed_span_without_boundary_details"
+          ],
+          "root_cause": "unresolved"
+        },
+        {
+          "trace_id": "efe7c158ffd14dbab4f69e6fcb5d528d",
+          "request_span": "1105b0e63b5d6d7b",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "policy_denied",
+              "phase": "authorization",
+              "server": "svc",
+              "supporting_span": "a2202ff789faf6f9",
+              "evidence": "observed",
+              "competing_explanation": null
+            }
+          ],
+          "observation_gaps": [],
+          "root_cause": "unresolved"
+        }
+      ],
+      "kept_bytes": 6458,
+      "kept_spans": 13,
+      "score": {
+        "requests": 10,
+        "exact": 2,
+        "tp": 2,
+        "fp": 1,
+        "fn": 4,
+        "false_alarms": 0,
+        "f1": 0.4444444444444444,
+        "missing": 7,
+        "explicit_abstentions": 0,
+        "coverage": 0.3
+      }
+    },
+    {
+      "policy": "otel-error",
+      "span_limit": 16,
+      "selected": [
+        "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "a04ba18f6aa04d38a94a490879609332",
+        "efe7c158ffd14dbab4f69e6fcb5d528d"
+      ],
+      "predictions": [
+        {
+          "trace_id": "a04ba18f6aa04d38a94a490879609332",
+          "request_span": "23ff04b06c282273",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "authentication_denied",
+              "phase": "authorization",
+              "server": "gateway",
+              "supporting_span": "4721beff2f08bc31",
+              "evidence": "observed",
+              "competing_explanation": null
+            }
+          ],
+          "observation_gaps": [],
+          "root_cause": "unresolved"
+        },
+        {
+          "trace_id": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+          "request_span": "df046cb85243e429",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "policy_denied",
+              "phase": "authorization",
+              "server": "gateway",
+              "supporting_span": "7ae203291a77f150",
+              "evidence": "observed",
+              "competing_explanation": null
+            },
+            {
+              "boundary": "upstream_failure",
+              "server": "svc",
+              "supporting_span": "4680a365e2712f4f",
+              "evidence": "possible",
+              "competing_explanation": "transport or application"
+            }
+          ],
+          "observation_gaps": [
+            "failed_span_without_boundary_details"
+          ],
+          "root_cause": "unresolved"
+        },
+        {
+          "trace_id": "efe7c158ffd14dbab4f69e6fcb5d528d",
+          "request_span": "1105b0e63b5d6d7b",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "policy_denied",
+              "phase": "authorization",
+              "server": "svc",
+              "supporting_span": "a2202ff789faf6f9",
+              "evidence": "observed",
+              "competing_explanation": null
+            }
+          ],
+          "observation_gaps": [],
+          "root_cause": "unresolved"
+        }
+      ],
+      "kept_bytes": 6458,
+      "kept_spans": 13,
+      "score": {
+        "requests": 10,
+        "exact": 2,
+        "tp": 2,
+        "fp": 1,
+        "fn": 4,
+        "false_alarms": 0,
+        "f1": 0.4444444444444444,
+        "missing": 7,
+        "explicit_abstentions": 0,
+        "coverage": 0.3
+      }
+    },
+    {
+      "policy": "unisage-edge",
+      "span_limit": 16,
+      "selected": [
+        "a04ba18f6aa04d38a94a490879609332",
+        "a684341c0e3840e7a8d2d6eb8a0d41d4",
+        "efe7c158ffd14dbab4f69e6fcb5d528d"
+      ],
+      "predictions": [
+        {
+          "trace_id": "a04ba18f6aa04d38a94a490879609332",
+          "request_span": "23ff04b06c282273",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "authentication_denied",
+              "phase": "authorization",
+              "server": "gateway",
+              "supporting_span": "4721beff2f08bc31",
+              "evidence": "observed",
+              "competing_explanation": null
+            }
+          ],
+          "observation_gaps": [],
+          "root_cause": "unresolved"
+        },
+        {
+          "trace_id": "a684341c0e3840e7a8d2d6eb8a0d41d4",
+          "request_span": "df046cb85243e429",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "policy_denied",
+              "phase": "authorization",
+              "server": "gateway",
+              "supporting_span": "7ae203291a77f150",
+              "evidence": "observed",
+              "competing_explanation": null
+            },
+            {
+              "boundary": "upstream_failure",
+              "server": "svc",
+              "supporting_span": "4680a365e2712f4f",
+              "evidence": "possible",
+              "competing_explanation": "transport or application"
+            }
+          ],
+          "observation_gaps": [
+            "failed_span_without_boundary_details"
+          ],
+          "root_cause": "unresolved"
+        },
+        {
+          "trace_id": "efe7c158ffd14dbab4f69e6fcb5d528d",
+          "request_span": "1105b0e63b5d6d7b",
+          "status": "LOCATED",
+          "candidates": [
+            {
+              "boundary": "policy_denied",
+              "phase": "authorization",
+              "server": "svc",
+              "supporting_span": "a2202ff789faf6f9",
+              "evidence": "observed",
+              "competing_explanation": null
+            }
+          ],
+          "observation_gaps": [],
+          "root_cause": "unresolved"
+        }
+      ],
+      "kept_bytes": 6458,
+      "kept_spans": 13,
+      "score": {
+        "requests": 10,
+        "exact": 2,
+        "tp": 2,
+        "fp": 1,
+        "fn": 4,
+        "false_alarms": 0,
+        "f1": 0.4444444444444444,
+        "missing": 7,
+        "explicit_abstentions": 0,
+        "coverage": 0.3
+      }
+    }
+  ],
+  "sha256": {
+    "design": "9ae706640a2c09f39b92a9e195cf20ad565ea04a159b1468e0b8e938dbbc35cb",
+    "history": "0dd91d1454787bde8da1d31021b715a2f946296ef30255b94132d29e3a00efb2",
+    "development": "3e935b8e7bc48a5f772befaf3c7993455ba4073f45e7bd4a2ed2869586f1961a",
+    "truth": "bd9a8330d9f2a58a75d24bd23583adedf81102e0fd5c94bb8b5355f20df7fac7",
+    "o7": "2f38d1800fad7c3ae3c2c73eb34144edfd25e76722bac65a2c099fed9ad3d16d",
+    "rules": "045229554f0057e6da0392fe544da1802e427210888707d94536cfd09d0c3ec0",
+    "sampling": "5f5edb536509213c543e1c5c35846064b87c16f5800c97f74b34f16f0dd7d682",
+    "runner": "c526fa6b30f64b4c02b42b15edbd7c90b0d420fb2d3c36607523b1f245568b5c"
+  }
+}

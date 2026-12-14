@@ -60,7 +60,7 @@ def run(binary, root, wire):
             if not file.exists():
                 return False
             with sqlite3.connect(file, timeout=2) as connection:
-                return connection.execute("PRAGMA user_version").fetchone()[0] == 3
+                return connection.execute("PRAGMA user_version").fetchone()[0] == 4
 
         wait(schema_ready)
 

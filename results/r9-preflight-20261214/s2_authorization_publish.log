@@ -1,0 +1,15 @@
+security=QUARANTINE tool=@registry/left__search port=0 reason=definition_changed fingerprint=652c6c3d6e2a3b0c4fd6033beaa1b91b5e6978590eee8dee845c9b43a9740d71
+security=DENY tool=left__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/right__search port=0 reason=definition_changed fingerprint=dcfd5ad0fad9cc23d4aa8b0d3ee960b6071c4914c4253e27e3dc02d2342b83a0
+security=DENY tool=right__search reason=definition_quarantined
+security=ALLOW tool=right__search reason=approved_definition
+security=DENY reason=invalid_token
+security=ALLOW tool=left__search reason=approved_definition
+security=DENY reason=invalid_token
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=DENY reason=invalid_token
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+security=DENY reason=invalid_token
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+{"gateway_sha256": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d", "rejected_invalid_publications": 2, "inflight_403": true, "queued_403": true, "queued_business_dispatches": 0, "old_subscription_closed": true, "other_principal_completed": true, "stale_ticket_denied": true, "rollback_cannot_restore_revoked_credential": true, "authorization_persisted_over_restart": true}

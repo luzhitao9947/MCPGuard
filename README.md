@@ -1,5 +1,9 @@
 # MCPGuard
 
+**2.4 本地交付** · [快速复核](START_HERE.md) · [发布说明与已知问题](docs/release-2.4.md) · [协议矩阵](docs/protocol.md) · [研究结果](docs/l10-research-findings.md) · [数据索引](docs/r10-data-index.md)
+
+本次增加可选的自适应目录分支准入、关键跨度生成计量和 OTLP 正文限额。默认仍使用 FIFO 与同步导出。数据库升级前请阅读[版本 4 遥测库迁移说明](docs/r2-accounting.md)。本次发布按用户要求使用短窗验收，未取得新版本四小时耐久结论。
+
 WSL2 上运行的 C11 MCP 网关。当前版本适用于本机实验，带确定性 Agent、只读文档检索和算术样例，支持单上游与双上游的现代 MCP JSON/SSE 链路。
 
 ## Ubuntu 24.04 部署
@@ -7,7 +11,7 @@ WSL2 上运行的 C11 MCP 网关。当前版本适用于本机实验，带确定
 在 WSL2 的 Ubuntu shell 中执行：
 
 ```bash
-cd /mnt/e/Ecode/MCPGuard
+# 在当前源码仓库根目录执行
 bash deploy/install-deps.sh
 bash deploy/check-env.sh
 export BUILD_DIR="$HOME/.cache/mcpguard/build"

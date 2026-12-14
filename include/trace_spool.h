@@ -27,18 +27,27 @@ enum spool_stage {
     SPOOL_BUFFERED_BYTES, SPOOL_CLAIMED_GROUPS, SPOOL_CLAIMED_SPANS, SPOOL_CLAIMED_BYTES,
     SPOOL_REPLAYED_GROUPS, SPOOL_REPLAYED_SPANS, SPOOL_PRODUCER_WAIT_NS, SPOOL_ASSEMBLY_NS,
     SPOOL_EXPORT_NS, SPOOL_EXPORT_BODY_BYTES, SPOOL_STAGE_RESIDENCE_NS, SPOOL_CLAIM_NS, SPOOL_FINISH_NS,
-    SPOOL_REPLAYED_BYTES, SPOOL_STAGE_COUNT
+    SPOOL_REPLAYED_BYTES, SPOOL_ASSEMBLED_SPANS, SPOOL_ASSEMBLED_CRITICAL, SPOOL_BUFFERED_CRITICAL,
+    SPOOL_OPENING_SPANS, SPOOL_OPENING_CRITICAL, SPOOL_OPENING_UNCLASSIFIED, SPOOL_RECOVERED_UNKNOWN,
+    SPOOL_CLAIMED_CRITICAL, SPOOL_CLAIMED_UNCLASSIFIED, SPOOL_REPLAYED_CRITICAL,
+    SPOOL_EXPIRED_SPANS, SPOOL_EXPIRED_CRITICAL, SPOOL_CORRUPT_SPANS, SPOOL_CORRUPT_CRITICAL,
+    SPOOL_FULL_SPANS, SPOOL_FULL_CRITICAL, SPOOL_PARTIAL_SPANS, SPOOL_PARTIAL_CRITICAL,
+    SPOOL_PARTIAL_CONFIRMED, SPOOL_UNKNOWN_SPANS, SPOOL_UNKNOWN_CRITICAL,
+    SPOOL_CONFIRMED_CRITICAL_MIN, SPOOL_CONFIRMED_CRITICAL_MAX, SPOOL_ATTEMPT_SPANS, SPOOL_ATTEMPT_CRITICAL,
+    SPOOL_BUDGET_SPANS, SPOOL_BUDGET_CRITICAL, SPOOL_STAGE_COUNT
 };
 extern const char *const trace_spool_stage_names[SPOOL_STAGE_COUNT];
 struct spool_batch {
     int64_t id;
     json_object *spans;
     size_t groups;
+    size_t critical, unclassified;
 };
 struct spool_ingest {
     json_object *spans;
     bool important;
     size_t bytes;
+    size_t critical;
 };
 struct spool_health {
     uint64_t pending, bytes, dropped, expired, corrupt, unknown, partial, errors;
@@ -46,6 +55,8 @@ struct spool_health {
     uint64_t loss_spans[SPOOL_LOSS_COUNT];
     uint64_t stages[SPOOL_STAGE_COUNT];
     uint64_t generated, producer_accepted, group_buffered, group_rejected, staging_spans, staging_bytes;
+    uint64_t generated_critical, accepted_critical, fallback_critical, critical_alloc;
+    uint64_t critical_losses[SPOOL_LOSS_COUNT];
     uint64_t buffered_spans, producer_alloc_failed, fallback_spans;
     uint64_t store_transactions, store_us;
     uint64_t disk_peak, database_peak, journal_peak, disk_full;
@@ -56,6 +67,7 @@ struct trace_spool *trace_spool_open(const char *path, unsigned rows, unsigned l
 void trace_spool_close(struct trace_spool *spool);
 size_t trace_spool_store_batch(struct trace_spool *spool, const struct spool_ingest *items, size_t count);
 void trace_spool_drop(struct trace_spool *spool, enum spool_loss_reason reason, size_t spans);
+void trace_spool_critical_loss(struct trace_spool *spool, enum spool_loss_reason reason, size_t count);
 void trace_spool_measure(struct trace_spool *spool, enum spool_stage stage, uint64_t amount);
 void trace_spool_prune(struct trace_spool *spool);
 struct spool_batch trace_spool_claim(struct trace_spool *spool, unsigned max_groups);

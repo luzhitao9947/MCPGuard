@@ -1,0 +1,21 @@
+cmake -S /home/lzt/.cache/mcpguard/r4-eMCZbt -B /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Release -DCMAKE_BUILD_TYPE=Release -DMCPGUARD_SANITIZE=OFF -DCMAKE_INSTALL_PREFIX=/home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed 
+cmake --build /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Release -j2 
+ctest --test-dir /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Release --output-on-failure --no-tests=error -j1 
+python3 -B tests/integration/r10_finish_lock.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Release/mcpguard /mnt/e/Ecode/MCPGuard-GitHub/results/r10-gate-20261214/Release-finish 
+cmake -S /home/lzt/.cache/mcpguard/r4-eMCZbt -B /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Debug -DCMAKE_BUILD_TYPE=Debug -DMCPGUARD_SANITIZE=ON -DCMAKE_INSTALL_PREFIX=/home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed 
+cmake --build /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Debug -j2 
+ctest --test-dir /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Debug --output-on-failure --no-tests=error -j1 
+python3 -B tests/integration/r10_finish_lock.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Debug/mcpguard /mnt/e/Ecode/MCPGuard-GitHub/results/r10-gate-20261214/Debug-finish 
+cmake --install /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Release 
+python3 -B tests/integration/s11_installed_workflow.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard 
+python3 -B tests/integration/u8_web.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard /mnt/e/Ecode/MCPGuard-GitHub/results/r10-web-20261214/dist 
+/home/lzt/.cache/mcpguard/u2-sdk/bin/python -B tests/integration/u2_sdk_probe.py --gateway /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard 
+/home/lzt/.cache/mcpguard/v21-official-sdk-20261204/bin/python -B tests/integration/s9_downstream_pagination.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard --sdk 
+/home/lzt/.cache/mcpguard/v21-official-sdk-20261204/bin/python -B tests/integration/p7_subscriptions.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard --sdk 
+/home/lzt/.cache/mcpguard/v21-official-sdk-20261204/bin/python -B tests/integration/p3_mrtr_registry.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard --sdk 
+python3 -B tests/integration/r3_admission.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard 
+python3 -B tests/integration/r4_wire.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard 
+python3 -B tools/dependency_inventory.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/Release/mcpguard /mnt/e/Ecode/MCPGuard-GitHub/results/r10-gate-20261214/Release-sbom --release-24 
+python3 -B -m jsonschema -i /mnt/e/Ecode/MCPGuard-GitHub/results/r10-gate-20261214/Release-sbom/mcpguard.spdx.json /mnt/e/Ecode/MCPGuard/results/v23-s11-sbom-20261212/official-spdx-2.3-schema.json 
+python3 -B tools/dependency_inventory.py /home/lzt/.cache/mcpguard/r10-gate-QpZMjz/installed/bin/mcpguard /mnt/e/Ecode/MCPGuard-GitHub/results/r10-gate-20261214/installed-sbom --release-24 
+python3 -B -m jsonschema -i /mnt/e/Ecode/MCPGuard-GitHub/results/r10-gate-20261214/installed-sbom/mcpguard.spdx.json /mnt/e/Ecode/MCPGuard/results/v23-s11-sbom-20261212/official-spdx-2.3-schema.json 

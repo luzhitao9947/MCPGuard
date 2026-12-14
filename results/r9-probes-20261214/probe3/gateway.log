@@ -1,0 +1,30 @@
+security=QUARANTINE tool=@registry/documents__search port=0 reason=definition_changed fingerprint=084394b1a4705748cafd9cb67f87030db9e52ad0a9f97b62dbbce9ed9831222c
+security=DENY tool=documents__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/operations__add port=0 reason=definition_changed fingerprint=1e129ebaf2ae4ffb59ea6924f442d1366dd1daaedeaf8226f008ffb03b252fe4
+security=DENY tool=operations__add reason=definition_quarantined
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=DENY tool=documents__search scope=1 rule=protected
+security=DENY tool=documents__search reason=protected
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=DENY tool=documents__search scope=1 rule=protected
+security=DENY tool=documents__search reason=protected
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=DENY tool=documents__search scope=1 rule=protected
+security=DENY tool=documents__search reason=protected
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=DENY tool=documents__search scope=1 rule=protected
+security=DENY tool=documents__search reason=protected
+security=ALLOW tool=operations__add reason=approved_definition
+request=cancelled count=4 queued=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0

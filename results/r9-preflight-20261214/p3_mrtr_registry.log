@@ -1,0 +1,32 @@
+security=QUARANTINE tool=@registry/left__search port=0 reason=definition_changed fingerprint=e272e88f7d11a46181fb71bec038cb67abfcd8d8e32bd614592cc7411ddc8cde
+security=DENY tool=left__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/right__search port=0 reason=definition_changed fingerprint=a50231705504723ff20fe2a4ca7d008048ecc6d6d425c11fad2b1372f83b467b
+security=DENY tool=right__search reason=definition_quarantined
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=DENY reason=invalid_token
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=DENY tool=left__search reason=mrtr_state_unavailable
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=left__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+security=DENY tool=left__search reason=tool_revoked
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+request=cancelled count=1 queued=0
+{"concurrent_statuses": [200, 400], "left_business": [["left-primary", null], ["left-secondary", null], ["consume-1", "left-1"], ["finish-secondary", "left-1"], ["left-chain", null], ["tool-round-cap", "left-1"], ["disconnect", null], ["after-disconnect", null], ["finish-after-disconnect", "left-1"], ["revoke-ticket", null]], "right_business": [["right-secondary", null], ["finish-right", "right-1"], ["right-chain", null], ["right-round-2", "right-1"], ["right-complete", "right-2"], ["deadline", null], ["snapshot-ticket", null], ["other-before-revoke", null], ["other-after-revoke", null], ["other-remains-available", "right-1"]]}

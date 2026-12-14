@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tools/r9_supervise.py", line 132, in <module>
+    report = supervise(args.gateway.resolve(strict=True), args.directory.resolve(), args.gateway_sha256,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tools/r9_supervise.py", line 101, in supervise
+    check(receipt["experiment"] == 0, "workload did not complete")
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tools/s11_semantic_acceptance.py", line 25, in check
+    raise ValueError(reason)
+ValueError: workload did not complete

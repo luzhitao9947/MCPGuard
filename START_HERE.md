@@ -1,4 +1,17 @@
-# MCPGuard 长期研发复现包 · 2026-12-13
+# MCPGuard 2.4 · 本地交付入口
+
+请先读[发布说明](docs/release-2.4.md)、[研究结论](docs/l10-research-findings.md)与[协议矩阵](docs/protocol.md)。[交付清单](results/r10-release-20261214/manifest.json)给出实测版本身份和独立归档摘要。[数据索引](docs/r10-data-index.md)区分随源码提供的证据和外部留存。
+
+在解压后的源码目录执行以下命令。Python 3.12 可直接运行，数据核算不需要启动服务或下载模型。
+
+~~~sh
+sha256sum -c --quiet SHA256SUMS
+python3 -B -m tools.r10_replay
+~~~
+
+如有独立解压的本轮原始数据，将第二条命令改为 `python3 -B -m tools.r10_replay --raw ../raw`。详见[组合包说明](docs/r10-unpack.md)与[安装方法](docs/r10-install.md)。用户取消了长窗要求。已完成的 12 秒和 60 秒探针各有终态，停止前核验的 3,120 个请求只代表该段日志。没有跑满四小时。
+
+## 2026-12-13 交接时的研究复现包
 
 这是研究复现包。包内有工作区源码、独立构建的 2.4 研究候选、实测时的冻结输入和 Linux 网关、原始记录、图表和核验脚本。四小时和八小时长窗与正式 2.3 交付物单独存档。实验进程不会随此压缩包迁移。请勿依据包内旧 PID 启动或停止任何进程。
 

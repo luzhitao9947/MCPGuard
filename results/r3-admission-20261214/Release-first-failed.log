@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/lzt/.cache/mcpguard/r3-9EcoW1/tests/integration/r3_admission.py", line 244, in <module>
+    report = run(args.gateway.resolve(strict=True), Path(scratch))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzt/.cache/mcpguard/r3-9EcoW1/tests/integration/r3_admission.py", line 227, in run
+    cases = [barrier(binary, routes, policy, "budget") for policy in ("disjoint", "branch", ADAPTIVE)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzt/.cache/mcpguard/r3-9EcoW1/tests/integration/r3_admission.py", line 99, in barrier
+    check_call(fast.result(timeout=2), "peer")
+  File "/home/lzt/.cache/mcpguard/r3-9EcoW1/tests/integration/r3_admission.py", line 38, in check_call
+    assert status == 200 and body["id"] == identity
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -197,7 +197,16 @@ void net_metrics_reply(struct evhttp_request *request, const struct proxy *proxy
         telemetry.spool.staging_spans, telemetry.spool.staging_bytes,
         telemetry.spool.store_transactions, telemetry.spool.store_us,
         telemetry.spool.database_peak, telemetry.spool.journal_peak, telemetry.spool.disk_peak, telemetry.spool.disk_full);
+    evbuffer_add_printf(out,
+        "mcpguard_telemetry_spool_generated_critical_spans_total %" PRIu64 "\n"
+        "mcpguard_telemetry_spool_accepted_critical_spans_total %" PRIu64 "\n"
+        "mcpguard_telemetry_spool_producer_alloc_failed_critical_spans_total %" PRIu64 "\n"
+        "mcpguard_telemetry_spool_fallback_critical_spans_total %" PRIu64 "\n",
+        telemetry.spool.generated_critical, telemetry.spool.accepted_critical, telemetry.spool.critical_alloc,
+        telemetry.spool.fallback_critical);
     for (size_t i = 0; i < SPOOL_LOSS_COUNT; i++) {
+        evbuffer_add_printf(out, "mcpguard_telemetry_spool_critical_loss_spans_total{reason=\"%s\"} %" PRIu64 "\n",
+                            trace_spool_loss_names[i], telemetry.spool.critical_losses[i]);
         evbuffer_add_printf(out, "mcpguard_telemetry_spool_loss_spans_total{reason=\"%s\"} %" PRIu64 "\n",
                             trace_spool_loss_names[i], telemetry.spool.loss_spans[i]);
     }

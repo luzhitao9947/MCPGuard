@@ -1,0 +1,26 @@
+{
+  "scope": "validation only, real single acquisition, bounded local re-encoding and two HTTP hops. No independent holdout.",
+  "gateway_sha256": "0b289d0d66de0e11d6f7a449d943bbe4ca17c303fd5c42e9f7f8a3b403ca1ec1",
+  "source_sha256": "e2a4c2ca6beb800b3b4db4a792cc3ced6d222dbd3431e67f91b90683658b0cec",
+  "base": "ff6806e09f4baee13ba1fa3eda9d14f6c05f290f",
+  "seed": 991487,
+  "warmup": 6,
+  "labels": ["healthy", "slow", "authentication_denied", "upstream_http", "response_missing", "tool_error", "connect_failure", "compound"],
+  "repeats": 2,
+  "parallel": 2,
+  "cases": "Random order and trace IDs. Two HTTP peers plus one closed loopback port. The catalog has one successful peer, one HTTP 503 peer and one connection failure. No test labels in decisions.",
+  "arms": ["A", "B-critical", "C-error-group", "D", "E", "E+", "F", "G", "G-audit", "otel-error", "unisage-edge", "G+otel-error", "G+unisage-edge"],
+  "meaning": "A represents healthy unfiltered exports, identical for native A/B/C before backoff. B-critical and C-error-group isolate the retention rule, without replaying a native backoff. E+ preserves failed upload size. F uses E plus local audit. External selectors act on the first-hop receipts. Repeat them under G encoding. F and G-audit alone opt into local audit where available.",
+  "limits": {
+    "span": {"span": 32},
+    "first": {"first": 16384},
+    "second": {"second": 16384},
+    "disk": {"disk": 16384},
+    "audit": {"second": 16384, "audit": 8192}
+  },
+  "default_limits": {"first": 262144, "second": 262144, "disk": 262144, "audit": 0, "span": 2048},
+  "admission": "Common observed terminal order, intact trace POSTs, skip groups that do not fit, no retrospective charging. Before first send enforce span and first-body caps. At relay stage length-prefixed bodies on disk under the disk cap, then select and enforce second-body cap before forwarding. Reject the first POST for the fifth completed ID with HTTP 503 on hop one if offered. Withhold unavailable groups from all selectors. Local audit stores complete groups under its own byte limit, in terminal order. Verify receiver lengths, digests and status, disk and audit rates.",
+  "primary": "Per-budget strict O7 exact count across 16 planned requests. Compare each external rule to A using full fields and to G under matched projection. No minimum uplift required at validation. No mutations based on outcome.",
+  "secondary": "F1, missing, false alarms, coverage and explicit abstention. Separate common C gateway CPU, RSS, lag, business p99, source OTLP and audit. Per-arm relay process CPU, peak RSS, timed encoding, admission and association, O7, both network bodies, spool peak and audit bytes. Equal-resource Pareto within a budget. No aggregate utility.",
+  "independence": "A single small low-priority loopback validation window, not 65 repetitions. No historical runs. No generalization or deployment performance conclusions."
+}

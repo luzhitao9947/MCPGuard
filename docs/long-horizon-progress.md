@@ -235,3 +235,45 @@ L0.4 仅修改 `src/net/proxy.c` 的注册表判断，旧源码和失败日志�
 Release 首轮 114/115，`p5.upstream_bearer` 在已批准预检之后出现 TLS 证书核验失败。保留失败日志。相同程序独立诊断和 `ctest -R '^p5[.]upstream_bearer$'` 都通过。诊断采到 1,370 个墙钟与单调时钟对，最大时差变化约 23 微秒，无法据此确定首次原因。没有关闭证书检查。Debug ASan/UBSan 首轮 115/115，完整安装、Web、SDK、SPDX 通过。安装程序启用分支刷新、异步导出、关键单发、boundary 字段和投放检查点，10 次 HTTP 200 对应 8 次业务完成、2 次主动取消，拒收两批，获确认关键跨度 6/6。[实际步骤和退出码](../results/l10-research-gate-20261213/steps.tsv) · [首次诊断](../results/l10-research-gate-20261213/tls-diagnostic.json) · [安装实测](../results/l10-research-gate-20261213/installed-smoke/branch-refresh/summary.json)
 
 执行 `python3 -B -m tools.l10_qualified_inputs`。受测源码、Release、Debug、安装入口、实验组件和前端归档共 435 个文件。逐项核对 CTest 名称集合、安装二进制和 SBOM 身份、归档摘要。[独立构建](../results/l10-qualified-20261213/checks.json)。未将研究候选标为稳定版，首轮 TLS 失败仍需保留。
+
+## 2026-12-14 · R1–R10 实际接续
+
+远端 main 与 archive-20261213 都解析为 ff6806e09f4baee13ba1fa3eda9d14f6c05f290f。原工程 L10.3 结果包 22,229,270 字节，经 Get-FileHash 核实与外部复现记录一致，摘要见 NEXT_TASK.json。保留旧 L3 判据 null。未复跑历史长窗。
+
+R1 在原资格网关和独立本机测试进程中实测，Release、ASan/UBSan 各 190 次有效证书传输，均无新核验失败。两构建各四类证书负例都返回 502，curl 60 相同而验证子码不同。已执行 `python -B results/r1-tls-design-20261214/verify.py`。首次异常保留 UNKNOWN_ROOT_CAUSE。[窗口与命令](../results/r1-tls-design-20261214/README.md)
+
+独立冻结任务同步推进。R3 以原始基准加调度改动测量，16,128 个计划全部实发。六个主窗的无效目录派发由 263 降为 0，慢调用减少 4，保留长尾反例。[判据、数据和方法](r3-results.md)。R5/R6 的新保留集用 96 个真实请求比较 13 个策略和 5 种预算，三个主比较 Holm 校正后均未达到门槛。[复核](r5-holdout.md)。R7 在同样持有跨网关链接时两种方法均判对 18/18，24 个缺失观测工作流均弃判。[边界](r7-findings.md)。R2 独立计量正在验证，R8 暂处于模型开发集。
+
+## R2 数量闭合、R4 预算与 R8 本机模型
+
+真实压力下 160 个生成关键跨度中，128 个进入队列，32 个在入队前丢失。9 个关键跨度的部分确认场景仅能确定 5 至 6 个获确认。SIGKILL 前首批已发送，重启恢复 4 个未知跨度并只重放未领取组。3 版库升级至 4 版后旧分类为未知。两构建通过 65 组暂存上限及过期测试，实际 SQL 页数用尽仍闭合。早期 Debug 启动超时单列。执行 `python3 -B tests/integration/r2_accounting.py <gateway> --output <新目录>` 及 `r4_wire.py`，同步与异步均严格执行 POST 正文上限。[计量规则、控制与结果](r2-accounting.md)。R4 预声明的受限实验采用同一独立 Release 0b139d25…，尚待终态。
+
+同步完成 [R8 新本机任务](r8-findings.md)。保留集 8 份语法约束报告都能解析，只有 2 份完整正确，原工具会话与普通报告均无可评分结构。错误角色 8 次均在网关被拒。首次开发集网络错误保留，验证与保留用同一冻结协议。R7 同信息链接对照 18/18 与候选持平。R5 六窗比较 G 为 51/96，G+UniSage 55/96，G+OTel 49/96，E+ 42/96；Holm 校正后三项主假设未通过。
+
+## R4 正式对照 VERIFIED，R9 新候选 RUNNING_EXPERIMENT
+
+48 臂共 7,488 次实发，单臂正文总量 242,256–262,119 字节。慢端关键单发四组合批对固定四组合批的关键确认率中位提高 25 个百分点，仍低于异步单组。间歇拒收下完整组比例下降 4.17 个百分点。[测量和独立核算](r4-findings.md)。
+
+新 2.4 候选经 12 秒和 60 秒预演、重算摘要的反例、完整安全和控制面等五项定向验证。阶梯短窗每秒 36、96、144 次，552 次实发，310 次语义完成，包含双主体、订阅、SSE、取消和间歇拒收。暂停后只读核查发现 WSL 发行版已停止，未出现 R9 正式进程或目录。恢复空闲 WSL 后核查输入和网关程序摘要，首次启动正式四小时窗口。实际进程链 351→353→358，启动标识和 nonce 见 NEXT_TASK.json。首次看到 60 项计划及实发。正在测量，不重启。
+
+## R10 离线工具与 R9 在途检查
+
+同一进程链的实发计数由 60 增至 1,800，尚无正式终态。长窗测量期间准备独立复核工具，不动冻结程序。Windows 执行 `python -B -m unittest discover -s tests/unit -p r10_accounting_test.py -v`，9 项通过，覆盖将 [5,6] 错改为精确数的反例和状态 1 的账本。13 份 R2、R4 快照另行核对。[持续无应答补充窗](r10-outage.md)的 5 项单元检查通过，实际测量待 R9 结束。新增网络写锁夹具、打包、Web、门禁与复核程序待实测。R3 逐表独立核算证实自适应策略减少 267 次上游派发，目录完成集合各得失 100 次。
+
+## R9 用户取消后续长窗，R10 正式门禁进行中
+
+用户取消长窗要求后，于 17:05 核实 nonce、启动时钟、映像与父子关系，通过 pidfd 向本次监督器发出 SIGTERM。监督器写入 interrupted，返回 1，原进程链已退出。四小时终态未取得，另行预声明的持续无应答实验未启动。两项均不续跑。
+
+`python3 -B -m tools.r10_prefix <capture>` 按最后完整检查点重核 3,120 个请求，2,080 个正确结果、520 次策略拒绝、520 次同连接首帧后取消及 EOF，上游 5,200 次。含登记 21,847 个跨度全部在接收日志中匹配，检查点时已确认 21,840 个，不推断停机后排空。后续 33 条客户端记录保留但不计分。[原始收据](../results/r9-formal-20261214/exit.json)与[前缀核算](../results/r9-formal-20261214/prefix.json)分列。
+
+`py -3.12 -B tools/r10_web.py results/r10-web-20261214` 构建与 9 项 Web 单测通过。`py -3.12 -B -m tools.r10_replay --raw <独立解压目录>` 已用本地原始包完成全量离线核算，未重投历史流量。门禁脚本见 results/r10-supervisor-20261214/run.sh。Release 重建摘要与短窗一致；R5 单元测试所需验证集文件在旧构建树内缺失，保留首轮，另建带归档数据的独立目录复测。
+
+## 2.4 本机交付 · VERIFIED（按用户调整后的短窗范围）
+
+`bash tools/r10_gate.sh` 的实际参数见[监督入口](../results/r10-supervisor-20261214/run.sh)。从冻结源码新构建，Release 摘要与受测候选相同。首轮 Release 121/122、Debug ASan/UBSan 120/122，原入口退出 1。未重跑全套。两者的 R5 缺失验证集，用 `bash tools/r10_fixture.sh results/r10-gate-20261214/fixture-recheck` 另行配置，分别按 `ctest -V -R '^r5\.sampling$'` 通过 16 项。Debug 重放检查出现计数尚不匹配，修改 tests/integration/l3_spool_stages.py 等待阶段指标发布，保留所有精确断言。在独立副本上关联原程序，`ctest -V -R '^l3\.spool_stages$'` 两套均核对 32 个唯一跨度和 3 个重放组。最终两套各 122 个用例均有通过证据。
+
+`python3 -B -m tools.r10_check results/r10-gate-20261214 results/r10-web-20261214` 核对首轮与定向复测、两种导出模式的真实事务竞争、安装应用、Web、SDK 和两份各 41 个依赖包的 SPDX 清单。初次校验脚本未区分 Debian 包架构后缀和 SPDX 包名，已改为分别核对包名、版本、架构与版权摘要。两份 schema 校验通过。[复核收据](../results/r10-release-20261214/checks.json)与[发布说明](release-2.4.md)保留适用范围。
+
+使用 `python3 -B -m tools.r10_archive` 的 raw、build、sums、source 和 bundle 子命令整理分层归档。当前无活动进程，不重启长窗。下一步仅作解压后的离线复核。旧版本、外部历史数据和远端标签保持原样。
+
+独立解压检查发现首次打包将 Web 步骤和测试日志留在源码层，单独读取二进制层时缺步骤文件。保留最初试包，修订 tools/r10_archive.py 在二进制层同时收齐步骤和日志。最终解压校验使用 docs/r10-unpack.md 所列命令，外部回执位于组合 ZIP 同目录的 MCPGuard-2.4-verification.txt。

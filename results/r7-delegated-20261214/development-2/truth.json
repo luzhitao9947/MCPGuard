@@ -1,0 +1,187 @@
+{
+  "plan": {
+    "7b0ff728b3624884b002793b4acf701e": {
+      "role": 0,
+      "case": "catalog",
+      "loss": null
+    },
+    "90ff1f839e944313a418e4ff978ffec7": {
+      "role": 0,
+      "case": "arguments",
+      "loss": null
+    },
+    "8d9b567746c8401f84158a7a1f5e172c": {
+      "role": 0,
+      "case": "http",
+      "loss": null
+    },
+    "f7552c81c56e45ab94c96ed267a785f9": {
+      "role": 0,
+      "case": "healthy",
+      "loss": null
+    },
+    "639d5dd83cf445cb962414108a195e14": {
+      "role": 0,
+      "case": "transport",
+      "loss": null
+    },
+    "1a32e21eef3d4918ba26550b9e72c4d3": {
+      "role": 0,
+      "case": "perimeter",
+      "loss": null
+    },
+    "c89e14b6e4b84971a28761bbec41e31e": {
+      "role": 0,
+      "case": "output",
+      "loss": null
+    },
+    "bdae510ae97a44ad864c34efdaeb4042": {
+      "role": 0,
+      "case": "business",
+      "loss": null
+    },
+    "10c6aaac680d40228472c5f9488b7d5a": {
+      "role": 0,
+      "case": "revoked",
+      "loss": null
+    }
+  },
+  "observed": {
+    "7b0ff728b3624884b002793b4acf701e": {
+      "outer": {
+        "http": 200,
+        "is_error": true,
+        "reason": null
+      },
+      "inner": {
+        "http": 403,
+        "is_error": false,
+        "reason": "definition_quarantined"
+      },
+      "requests": [
+        "tools/list"
+      ]
+    },
+    "90ff1f839e944313a418e4ff978ffec7": {
+      "outer": {
+        "http": 200,
+        "is_error": true,
+        "reason": null
+      },
+      "inner": {
+        "http": 403,
+        "is_error": false,
+        "reason": "before"
+      },
+      "requests": []
+    },
+    "8d9b567746c8401f84158a7a1f5e172c": {
+      "outer": {
+        "http": 200,
+        "is_error": true,
+        "reason": null
+      },
+      "inner": {
+        "http": 503,
+        "is_error": false,
+        "reason": null
+      },
+      "requests": [
+        "tools/list",
+        "tools/call"
+      ]
+    },
+    "f7552c81c56e45ab94c96ed267a785f9": {
+      "outer": {
+        "http": 200,
+        "is_error": false,
+        "reason": null
+      },
+      "inner": {
+        "http": 200,
+        "is_error": false,
+        "reason": null
+      },
+      "requests": [
+        "tools/list",
+        "tools/call"
+      ]
+    },
+    "639d5dd83cf445cb962414108a195e14": {
+      "outer": {
+        "http": 200,
+        "is_error": true,
+        "reason": null
+      },
+      "inner": {
+        "http": 502,
+        "is_error": false,
+        "reason": null
+      },
+      "requests": [
+        "tools/list",
+        "tools/call"
+      ]
+    },
+    "1a32e21eef3d4918ba26550b9e72c4d3": {
+      "outer": {
+        "http": 403,
+        "is_error": false,
+        "reason": "local"
+      },
+      "inner": null,
+      "requests": []
+    },
+    "c89e14b6e4b84971a28761bbec41e31e": {
+      "outer": {
+        "http": 200,
+        "is_error": true,
+        "reason": null
+      },
+      "inner": {
+        "http": 403,
+        "is_error": false,
+        "reason": "after"
+      },
+      "requests": [
+        "tools/list",
+        "tools/call"
+      ]
+    },
+    "bdae510ae97a44ad864c34efdaeb4042": {
+      "outer": {
+        "http": 200,
+        "is_error": true,
+        "reason": null
+      },
+      "inner": {
+        "http": 200,
+        "is_error": true,
+        "reason": null
+      },
+      "requests": [
+        "tools/list",
+        "tools/call"
+      ]
+    },
+    "10c6aaac680d40228472c5f9488b7d5a": {
+      "outer": {
+        "http": 200,
+        "is_error": true,
+        "reason": null
+      },
+      "inner": {
+        "http": 403,
+        "is_error": false,
+        "reason": "tool_revoked"
+      },
+      "requests": []
+    }
+  },
+  "reapproval": [
+    {
+      "probe": "dfc53d86e4394a00902a98baa7637270",
+      "digest": "92446d0180bc186ff6c12357b4d544afbaf666e0ec374dc2564a7377c0a1b46b"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+--- frozen/r3_admission.py
++++ revised/r3_admission.py
+@@ -9,7 +9,7 @@
+ import signal
+ import socket
+ import tempfile
+-from time import sleep
++from time import monotonic_ns, sleep
+ 
+ from l2_catalog_branches import Peer, Right, call, catalog, checked_catalog, drained, launch_env, open_catalog
+ from h2_telemetry_retention import wait
+@@ -35,7 +35,7 @@
+ 
+ def check_call(reply, identity):
+     status, body = reply
+-    assert status == 200 and body["id"] == identity
++    assert status == 200 and body["id"] == identity, (identity, status, body.get("error"))
+     assert body["result"]["structuredContent"]["hits"][0]["id"] == "DOC-001"
+ 
+ 
+@@ -76,6 +76,11 @@
+             assert Left.held.wait(2)
+             listing = pool.submit(catalog, port, "listing")
+             wait(lambda: metrics(port)["mcpguard_proxy_queued_requests"] == 1, seconds=1)
++            queued_at = monotonic_ns()
++            if scenario == "budget":
++                # Separate the two expiry ticks so the older listing can time out first.
++                sleep(.15)
++            gap = monotonic_ns() - queued_at
+             fast = pool.submit(call, port, "peer", "right")
+             delayed = policy == "disjoint" or scenario == "last-slot"
+             if delayed:
+@@ -88,7 +93,7 @@
+             if early:
+                 wait(lambda: Right.lists == ["listing"], seconds=1)
+             assert not holder.done() and not Left.lists and Right.lists == (["listing"] if early else [])
+-            before = {"fast_done": fast.done(), "early_right": len(Right.lists)}
++            before = {"fast_done": fast.done(), "early_right": len(Right.lists), "offer_gap_ns": gap}
+             if expires:
+                 status, body = listing.result(timeout=2)
+                 assert status == 503 and body["id"] == "listing"

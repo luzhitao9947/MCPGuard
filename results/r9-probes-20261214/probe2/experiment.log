@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/r9_mixed.py", line 281, in <module>
+    run(Path(sys.argv[1]), output, decode((output / "frozen.json").read_bytes()))
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/r9_mixed.py", line 214, in run
+    before = descriptor_snapshot(pid)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/l0_semantic_lifecycle.py", line 94, in descriptor_snapshot
+    return wait(targets)
+           ^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/h2_telemetry_retention.py", line 48, in wait
+    raise AssertionError("Timed out waiting for OTLP worker")
+AssertionError: Timed out waiting for OTLP worker

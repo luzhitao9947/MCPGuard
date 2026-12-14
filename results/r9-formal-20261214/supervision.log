@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/lzt/.cache/mcpguard/r9-final-QY8a74/tools/r9_supervise.py", line 132, in <module>
+    report = supervise(args.gateway.resolve(strict=True), args.directory.resolve(), args.gateway_sha256,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzt/.cache/mcpguard/r9-final-QY8a74/tools/r9_supervise.py", line 100, in supervise
+    receipt["experiment"] = bounded(args, directory, "experiment", seconds + 120, lock.fileno())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzt/.cache/mcpguard/r9-final-QY8a74/tools/r9_supervise.py", line 58, in bounded
+    return child.wait(timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2047, in _wait
+    time.sleep(delay)
+  File "/home/lzt/.cache/mcpguard/r9-final-QY8a74/tools/r9_supervise.py", line 94, in interrupt
+    raise RuntimeError(f"Supervisor signal {signum}")
+RuntimeError: Supervisor signal 15

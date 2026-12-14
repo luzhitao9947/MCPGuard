@@ -1,0 +1,83 @@
+{
+  "scope": "probe",
+  "seconds": 60,
+  "gateway_sha256": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d",
+  "planned": 120,
+  "sent": 120,
+  "actors": [
+    {
+      "documents": 10,
+      "add": 10,
+      "deny": 10,
+      "catalog": 10,
+      "stream": 10,
+      "cancel": 10
+    },
+    {
+      "catalog": 10,
+      "stream": 10,
+      "cancel": 10,
+      "documents": 10,
+      "add": 10,
+      "deny": 10
+    }
+  ],
+  "observed": {
+    "posts": 121,
+    "wire_bytes": 305367,
+    "spans": 847,
+    "critical": 102,
+    "upstream_requests": 200,
+    "correct_results": 80,
+    "rejections": 20,
+    "matched_eof": 20,
+    "catalog_early": 19
+  },
+  "goodput_per_s": 1.3333333333333333,
+  "including_enrollment": {
+    "generated": 847,
+    "critical_generated": 102,
+    "critical_accepted": 102,
+    "critical_losses": {
+      "producer_queue_full": 0,
+      "group_staging_full": 0,
+      "group_span_limit": 0,
+      "group_byte_limit": 0,
+      "span_serialization_limit": 0,
+      "group_incomplete": 0,
+      "allocation_failure": 0,
+      "spool_row_limit": 0,
+      "spool_byte_limit": 0,
+      "spool_priority_eviction": 0,
+      "spool_transaction_failure": 0,
+      "group_staging_expired": 0,
+      "shutdown_loss": 0
+    },
+    "claimed": 847,
+    "confirmed": 847,
+    "partial": 0,
+    "attempted": 847,
+    "budget_dropped": 0,
+    "unknown": 0,
+    "recovered_unknown": 0,
+    "critical_confirmed_range": [
+      102,
+      102
+    ],
+    "legacy_claimed": 0,
+    "critical_fraction": 1.0
+  },
+  "peak_resources": {
+    "cpu_ticks": 54,
+    "peak_rss_kib": 19240,
+    "rss_kib": 19240,
+    "threads": 4,
+    "descriptors": 18
+  },
+  "reactor_lag_us": 6248,
+  "fd": 17,
+  "footprint": {
+    "bytes": 1105774,
+    "allocated": 1126400
+  }
+}

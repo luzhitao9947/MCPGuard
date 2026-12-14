@@ -1,0 +1,878 @@
+{
+  "profile": "fresh",
+  "observer": false,
+  "certificates": {
+    "issuer": {
+      "sha256": "ba730f0e5da2695288b91df97a0e438e6f408fad00cbc67d2c6bf820537d1c7f",
+      "inode": 45,
+      "device": 65,
+      "bytes": 1107,
+      "not_before_s": 1797222674,
+      "not_after_s": 1797395474,
+      "san": [],
+      "wall_ns": 1797222674743623621,
+      "mono_ns": 395830832916
+    },
+    "leaf": {
+      "sha256": "9739360758671854bb618bdf1596dc3b11b1635474cf2b468911cd78bbd70db5",
+      "inode": 49,
+      "device": 65,
+      "bytes": 1155,
+      "not_before_s": 1797222674,
+      "not_after_s": 1797395474,
+      "san": [
+        [
+          "IP Address",
+          "127.0.0.1"
+        ]
+      ],
+      "wall_ns": 1797222674743863003,
+      "mono_ns": 395831072025
+    },
+    "configured": {
+      "sha256": "ba730f0e5da2695288b91df97a0e438e6f408fad00cbc67d2c6bf820537d1c7f",
+      "inode": 51,
+      "device": 65,
+      "bytes": 1107,
+      "not_before_s": 1797222674,
+      "not_after_s": 1797395474,
+      "san": [],
+      "wall_ns": 1797222674744140906,
+      "mono_ns": 395831349979
+    }
+  },
+  "gateway_transfers": [
+    {
+      "trace": "877f3ba6b21ba1228b12f0cac61b5a50",
+      "start_ns": 1797222674753674074,
+      "duration_us": 2915,
+      "method": "tools/list",
+      "server": "plain",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "877f3ba6b21ba1228b12f0cac61b5a50",
+      "start_ns": 1797222674753613379,
+      "duration_us": 3109,
+      "method": "tools/list",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "877f3ba6b21ba1228b12f0cac61b5a50",
+      "start_ns": 1797222674753655491,
+      "duration_us": 3596,
+      "method": "tools/list",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "34b37bfe7f3e4905a5766c3ea1dcae18",
+      "start_ns": 1797222674774189811,
+      "duration_us": 1810,
+      "method": "tools/list",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "34b37bfe7f3e4905a5766c3ea1dcae18",
+      "start_ns": 1797222674776299553,
+      "duration_us": 2301,
+      "method": "tools/call",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "f80bc5bdd7764ba88f6c6b398188da64",
+      "start_ns": 1797222674779049947,
+      "duration_us": 1660,
+      "method": "tools/list",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "f80bc5bdd7764ba88f6c6b398188da64",
+      "start_ns": 1797222674780959102,
+      "duration_us": 1912,
+      "method": "tools/call",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "c502abca90394b0d8a4d7a44de8226d2",
+      "start_ns": 1797222674783641277,
+      "duration_us": 598,
+      "method": "tools/list",
+      "server": "plain",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "c502abca90394b0d8a4d7a44de8226d2",
+      "start_ns": 1797222674784404532,
+      "duration_us": 484,
+      "method": "tools/call",
+      "server": "plain",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "2653d686aaa44d0dbda172bb9fa216e5",
+      "start_ns": 1797222674785906780,
+      "duration_us": 2909,
+      "method": "tools/list",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "d9b4a3fefdb745a9bdf932abe4348ee1",
+      "start_ns": 1797222674785732180,
+      "duration_us": 3288,
+      "method": "tools/list",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "2653d686aaa44d0dbda172bb9fa216e5",
+      "start_ns": 1797222674789127582,
+      "duration_us": 1904,
+      "method": "tools/call",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "d9b4a3fefdb745a9bdf932abe4348ee1",
+      "start_ns": 1797222674789245402,
+      "duration_us": 2105,
+      "method": "tools/call",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "7e99f9b7b1fa407ab80c68480f86c035",
+      "start_ns": 1797222674813360752,
+      "duration_us": 1830,
+      "method": "tools/list",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "7e99f9b7b1fa407ab80c68480f86c035",
+      "start_ns": 1797222674815508496,
+      "duration_us": 1890,
+      "method": "tools/call",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "fe3c2439f7534f7daf4418af793b02fa",
+      "start_ns": 1797222674817840136,
+      "duration_us": 1520,
+      "method": "tools/list",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 401
+    },
+    {
+      "trace": "0251f416c17e437294f448a11a56493f",
+      "start_ns": 1797222674819760515,
+      "duration_us": 1592,
+      "method": "tools/list",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "0251f416c17e437294f448a11a56493f",
+      "start_ns": 1797222674821585672,
+      "duration_us": 1837,
+      "method": "tools/call",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "c78b444a1ca64e738f869a57c1f8e936",
+      "start_ns": 1797222674834705858,
+      "duration_us": 2606,
+      "method": "tools/list",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "c78b444a1ca64e738f869a57c1f8e936",
+      "start_ns": 1797222674837594018,
+      "duration_us": 2395,
+      "method": "tools/call",
+      "server": "right",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "b99496947e0b44adb3b1d3fdcc68f8d9",
+      "start_ns": 1797222674840444804,
+      "duration_us": 1872,
+      "method": "tools/list",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    },
+    {
+      "trace": "b99496947e0b44adb3b1d3fdcc68f8d9",
+      "start_ns": 1797222674842559813,
+      "duration_us": 1790,
+      "method": "tools/call",
+      "server": "left",
+      "result": "ok",
+      "curl_code": 0,
+      "http": 200
+    }
+  ],
+  "endpoint_observations": [
+    {
+      "event": "listening",
+      "peer": "left",
+      "port": 36377,
+      "wall_ns": 1797222674745241626,
+      "mono_ns": 395832450759
+    },
+    {
+      "event": "listening",
+      "peer": "right",
+      "port": 44607,
+      "wall_ns": 1797222674745996503,
+      "mono_ns": 395833205597
+    },
+    {
+      "event": "gateway-ready",
+      "phase": 0,
+      "wall_ns": 1797222674753019989,
+      "mono_ns": 395840229355
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41848,
+      "wall_ns": 1797222674753949466,
+      "mono_ns": 395841158600,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41848,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "enroll",
+      "wall_ns": 1797222674756406462,
+      "mono_ns": 395843615556
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42442,
+      "wall_ns": 1797222674754161434,
+      "mono_ns": 395841370538,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42442,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "enroll",
+      "wall_ns": 1797222674756968258,
+      "mono_ns": 395844177362
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41856,
+      "wall_ns": 1797222674774345053,
+      "mono_ns": 395861554186,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41856,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "serial-left",
+      "wall_ns": 1797222674775732716,
+      "mono_ns": 395862941850
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41860,
+      "wall_ns": 1797222674776498246,
+      "mono_ns": 395863707400,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41860,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/call",
+      "id": "serial-left",
+      "wall_ns": 1797222674778343782,
+      "mono_ns": 395865552946
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42456,
+      "wall_ns": 1797222674779159394,
+      "mono_ns": 395866368487,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42456,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "serial-right",
+      "wall_ns": 1797222674780335868,
+      "mono_ns": 395867544961
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42472,
+      "wall_ns": 1797222674781070757,
+      "mono_ns": 395868279901,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42472,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/call",
+      "id": "serial-right",
+      "wall_ns": 1797222674782490422,
+      "mono_ns": 395869699526
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41862,
+      "wall_ns": 1797222674785855094,
+      "mono_ns": 395873064218,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41862,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "overlap-left",
+      "wall_ns": 1797222674787342392,
+      "mono_ns": 395874551688
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42482,
+      "wall_ns": 1797222674786007459,
+      "mono_ns": 395873216553,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42482,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "overlap-right",
+      "wall_ns": 1797222674788021006,
+      "mono_ns": 395875230322
+    },
+    {
+      "event": "overlap",
+      "upstream": 2,
+      "contexts": 2,
+      "wall_ns": 1797222674788399505,
+      "mono_ns": 395875608659
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42496,
+      "wall_ns": 1797222674789236776,
+      "mono_ns": 395876445940,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42496,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/call",
+      "id": "overlap-right",
+      "wall_ns": 1797222674790533197,
+      "mono_ns": 395877742291
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41870,
+      "wall_ns": 1797222674789351956,
+      "mono_ns": 395876561089,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41870,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/call",
+      "id": "overlap-left",
+      "wall_ns": 1797222674791063833,
+      "mono_ns": 395878272947
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41878,
+      "wall_ns": 1797222674813481959,
+      "mono_ns": 395900691103,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41878,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "after-rejected-reload-left",
+      "wall_ns": 1797222674814864716,
+      "mono_ns": 395902073982
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41880,
+      "wall_ns": 1797222674815661375,
+      "mono_ns": 395902870792,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41880,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/call",
+      "id": "after-rejected-reload-left",
+      "wall_ns": 1797222674817178391,
+      "mono_ns": 395904387494
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41894,
+      "wall_ns": 1797222674817947828,
+      "mono_ns": 395905156972,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41894,
+      "authorized": false,
+      "known_stale": true,
+      "method": null,
+      "id": null,
+      "wall_ns": 1797222674819216957,
+      "mono_ns": 395906426090
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42506,
+      "wall_ns": 1797222674819865587,
+      "mono_ns": 395907074680,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42506,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "unaffected-right",
+      "wall_ns": 1797222674821052769,
+      "mono_ns": 395908261882
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42516,
+      "wall_ns": 1797222674821696564,
+      "mono_ns": 395908905718,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42516,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/call",
+      "id": "unaffected-right",
+      "wall_ns": 1797222674823008984,
+      "mono_ns": 395910218087
+    },
+    {
+      "event": "drained",
+      "upstream": 0,
+      "contexts": 0,
+      "wall_ns": 1797222674823946038,
+      "mono_ns": 395911155182
+    },
+    {
+      "event": "gateway-stopped",
+      "phase": 0,
+      "wall_ns": 1797222674827178481,
+      "mono_ns": 395914387645
+    },
+    {
+      "event": "gateway-ready",
+      "phase": 1,
+      "wall_ns": 1797222674834075774,
+      "mono_ns": 395921284918
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42532,
+      "wall_ns": 1797222674835068876,
+      "mono_ns": 395922278445,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42532,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "restarted-right",
+      "wall_ns": 1797222674837056931,
+      "mono_ns": 395924266025
+    },
+    {
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42534,
+      "wall_ns": 1797222674838000186,
+      "mono_ns": 395925210867,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "right",
+      "port": 44607,
+      "client_port": 42534,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/call",
+      "id": "restarted-right",
+      "wall_ns": 1797222674839751499,
+      "mono_ns": 395926960602
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41910,
+      "wall_ns": 1797222674840628758,
+      "mono_ns": 395927838236,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41910,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/list",
+      "id": "restarted-left",
+      "wall_ns": 1797222674842099598,
+      "mono_ns": 395929308691
+    },
+    {
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41916,
+      "wall_ns": 1797222674842678368,
+      "mono_ns": 395929887512,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "request",
+      "peer": "left",
+      "port": 36377,
+      "client_port": 41916,
+      "authorized": true,
+      "known_stale": false,
+      "method": "tools/call",
+      "id": "restarted-left",
+      "wall_ns": 1797222674844022132,
+      "mono_ns": 395931231620
+    },
+    {
+      "event": "drained",
+      "upstream": 0,
+      "contexts": 0,
+      "wall_ns": 1797222674844971794,
+      "mono_ns": 395932180978
+    },
+    {
+      "event": "gateway-stopped",
+      "phase": 1,
+      "wall_ns": 1797222674848267201,
+      "mono_ns": 395935476720
+    },
+    {
+      "event": "stopped",
+      "peer": "right",
+      "port": 44607,
+      "wall_ns": 1797222675295123809,
+      "mono_ns": 396382333510
+    },
+    {
+      "event": "stopped",
+      "peer": "left",
+      "port": 36377,
+      "wall_ns": 1797222675297444379,
+      "mono_ns": 396384653655
+    },
+    {
+      "event": "tmp-removed",
+      "wall_ns": 1797222675297947582,
+      "mono_ns": 396385156807
+    }
+  ],
+  "client": [
+    {
+      "id": "serial-left",
+      "trace": "34b37bfe7f3e4905a5766c3ea1dcae18",
+      "http": 200,
+      "server": "left",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674773832501,
+      "mono_ns": 395861041766
+    },
+    {
+      "id": "serial-right",
+      "trace": "f80bc5bdd7764ba88f6c6b398188da64",
+      "http": 200,
+      "server": "right",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674778841077,
+      "mono_ns": 395866050241
+    },
+    {
+      "id": "serial-plain",
+      "trace": "c502abca90394b0d8a4d7a44de8226d2",
+      "http": 200,
+      "server": "plain",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674783236284,
+      "mono_ns": 395870445843
+    },
+    {
+      "id": "overlap-right",
+      "trace": "2653d686aaa44d0dbda172bb9fa216e5",
+      "http": 200,
+      "server": "right",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674785530965,
+      "mono_ns": 395872740139
+    },
+    {
+      "id": "overlap-left",
+      "trace": "d9b4a3fefdb745a9bdf932abe4348ee1",
+      "http": 200,
+      "server": "left",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674785365758,
+      "mono_ns": 395872574953
+    },
+    {
+      "id": "after-rejected-reload-left",
+      "trace": "7e99f9b7b1fa407ab80c68480f86c035",
+      "http": 200,
+      "server": "left",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674813064689,
+      "mono_ns": 395900274136
+    },
+    {
+      "id": "stale-left",
+      "trace": "fe3c2439f7534f7daf4418af793b02fa",
+      "http": 502,
+      "server": "left",
+      "semantic_ok": false,
+      "expected_rejection": true,
+      "wall_ns": 1797222674817642379,
+      "mono_ns": 395904851573
+    },
+    {
+      "id": "unaffected-right",
+      "trace": "0251f416c17e437294f448a11a56493f",
+      "http": 200,
+      "server": "right",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674819574583,
+      "mono_ns": 395906783758
+    },
+    {
+      "id": "restarted-right",
+      "trace": "c78b444a1ca64e738f869a57c1f8e936",
+      "http": 200,
+      "server": "right",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674834088298,
+      "mono_ns": 395921297249
+    },
+    {
+      "id": "restarted-left",
+      "trace": "b99496947e0b44adb3b1d3fdcc68f8d9",
+      "http": 200,
+      "server": "left",
+      "semantic_ok": true,
+      "expected_rejection": false,
+      "wall_ns": 1797222674840221968,
+      "mono_ns": 395927431153
+    }
+  ],
+  "handles": [],
+  "dns": [],
+  "summary": {
+    "tls_transfers": 19,
+    "verification_failures": 0,
+    "unanticipated_failures": [],
+    "expected_stale_rejections": 1,
+    "handshakes": 19,
+    "reuse_count": 0,
+    "ordinary_requests": 9,
+    "observed_handles": 0
+  }
+}

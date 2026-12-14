@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/m1.py", line 43, in gateway_process
+    raise RuntimeError("Gateway did not report its bound port")
+RuntimeError: Gateway did not report its bound port
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/r9_mixed.py", line 305, in <module>
+    run(Path(sys.argv[1]), output, decode((output / "frozen.json").read_bytes()))
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/r9_mixed.py", line 221, in run
+    port, pid = stack.enter_context(gateway_process(str(binary), env=env, stderr=errors, include_pid=True))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 526, in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/m1.py", line 57, in gateway_process
+    raise RuntimeError(f"Gateway exited with code {code}")
+RuntimeError: Gateway exited with code -15

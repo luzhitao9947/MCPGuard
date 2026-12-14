@@ -1,0 +1,113 @@
+{
+  "base": "ff6806e09f4baee13ba1fa3eda9d14f6c05f290f",
+  "head": "ff6806e09f4baee13ba1fa3eda9d14f6c05f290f",
+  "head_files": 2239,
+  "index_files": 2239,
+  "local_handoff_refs": [],
+  "next_task_sha256": "67db914e72bb4a5c789890ce31c2216d127d20dc7dee63251da0cf406a62cd95",
+  "evidence_paths": {
+    "handoff": {
+      "EXTERNAL_ZIP": 61,
+      "EXTERNAL_TREE": 91,
+      "HEAD": 87
+    },
+    "current": {
+      "EXTERNAL_ZIP": 61,
+      "EXTERNAL_TREE": 91,
+      "HEAD": 87,
+      "WORKSPACE_ONLY": 4
+    }
+  },
+  "base_files": 2239,
+  "base_results": 1841,
+  "head_results": 1841,
+  "index_results": 1841,
+  "archives": {
+    "MCPGuard-2.3-release.zip": {
+      "sha256": "e665e9d1054e11e857b26ea2f684c65f73b9d96d771d8458dbde0b1b0707cf42",
+      "status": "VERIFIED",
+      "bytes": 63341570,
+      "entries": 828,
+      "sidecar": true,
+      "matched_long_windows": 2
+    },
+    "MCPGuard-Long-Horizon-research-results-20261213.zip": {
+      "sha256": "f7aea811297e96c86918cdf852f4bd2ac24489b4edd1fc3ebfa36197a08a327e",
+      "status": "VERIFIED",
+      "bytes": 22229270,
+      "entries": 2239,
+      "sidecar": true,
+      "matched_git_blobs": 2239
+    },
+    "MCPGuard-Acceptance-and-Research-20261213.zip": {
+      "sha256": "3f3ede37bda84a84b00e3dea95cdd5b621ac854d334854947a4c7dd8baba8b17",
+      "status": "VERIFIED",
+      "bytes": 85610291,
+      "entries": 10,
+      "sidecar": true,
+      "matched_nested_zips": [
+        "MCPGuard-2.3-release.zip",
+        "MCPGuard-Long-Horizon-research-results-20261213.zip"
+      ]
+    },
+    "MCPGuard-Long-Horizon-research-snapshot-20261213.zip": {
+      "sha256": "e314a9dbef00d8df1fcfd9f234847803467d476822b6c4a6608f8c17a53b2334",
+      "status": "VERIFIED",
+      "bytes": 4972881,
+      "entries": 1209,
+      "sidecar": true
+    },
+    "MCPGuard-2.1-research-hardening-20261204.zip": {
+      "sha256": "5a5aace05a836c6b563ea9754756dd6756b0504360e020fc437808b39b5a2dbb",
+      "status": "LOCAL_PIN_MATCH",
+      "bytes": 9214106,
+      "entries": 504,
+      "sidecar": false
+    },
+    "MCPGuard-2.2-research-hardening-20261204.zip": {
+      "sha256": "069472a37f462203d9f7b4176745d90ff0556fc3dacfac1175236bba37c91a0b",
+      "status": "LOCAL_PIN_MATCH",
+      "bytes": 2048537,
+      "entries": 484,
+      "sidecar": false
+    },
+    "MCPGuard-2.3-acceptance-snapshot-20261212.zip": {
+      "sha256": "ae4a44739c4dcd2b0c2d0df7064d6db28cd920c5b749d6f6ed1e6ded53b68bfd",
+      "status": "LOCAL_PIN_MATCH",
+      "bytes": 10243473,
+      "entries": 1481,
+      "sidecar": false
+    }
+  },
+  "research_build": {
+    "release_first_pass": 114,
+    "release_total": 115,
+    "release_retest": [
+      "p5.upstream_bearer"
+    ],
+    "debug_first_pass": 115,
+    "first_tls_failure_root_cause": "undetermined",
+    "scope": "2.4 local research candidate",
+    "files": 435,
+    "zip_sha256": "ec42b3301a025ed0014a6ee668c22ccd5cf35b5385f1228a13017531c3853e4f",
+    "installed_sha256": "ac3d0c249d358e9c149219f91fa7da9d72c70d6b642c99481e55c05dd2d8453a",
+    "release_sha256": "0b289d0d66de0e11d6f7a449d943bbe4ca17c303fd5c42e9f7f8a3b403ca1ec1",
+    "source_manifest_sha256": "e2a4c2ca6beb800b3b4db4a792cc3ced6d222dbd3431e67f91b90683658b0cec"
+  },
+  "long_windows": [
+    {
+      "experiment_id": "v23-s11-cancel-4h-20261213-r2",
+      "binary_sha256": "5d25390a58a0e4fb453083cfdf9e9dfc56c5c28a97261380f964c5f30fd4e631",
+      "planned_offers": 2073600,
+      "recorded": 2073600,
+      "scope": "frozen aggregate saturation and drain only"
+    },
+    {
+      "experiment_id": "v23-s11-cancel-8h-20261213",
+      "binary_sha256": "5d25390a58a0e4fb453083cfdf9e9dfc56c5c28a97261380f964c5f30fd4e631",
+      "planned_offers": 4492800,
+      "recorded": 4492800,
+      "scope": "WSL monotonic clock, fixed cancellation mix; outcomes, hashes, telemetry totals and terminal drain. No per-offer semantic proof."
+    }
+  ]
+}

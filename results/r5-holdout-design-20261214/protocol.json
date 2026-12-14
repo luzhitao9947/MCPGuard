@@ -1,0 +1,16 @@
+{
+  "phase": "independent closed-window holdout, predeclared, no tuning or early success stop",
+  "inherits_sha256": "b57e5a46c60de9ebe75c41ae23c57dfc2cfefc90400ced23465680ab1eaa6605",
+  "inherits": "Use R5 validation protocol gateway, six warmups per new process, labels in original order, 13 arms, five limits and two real hops. Change only the window draws and refusal positions below. Ordinals are one-based in the observed gateway terminal order. Skipped POSTs never consume a refusal on behalf of another ID.",
+  "windows": [
+    {"seed": 2026411, "parallel": 1, "counts": [4,2,2,1,2,2,1,2], "refuse": [3]},
+    {"seed": 2026423, "parallel": 4, "counts": [1,1,1,3,3,2,2,3], "refuse": [4,5,6]},
+    {"seed": 2026447, "parallel": 2, "counts": [2,3,1,2,3,1,2,2], "refuse": [2,11]},
+    {"seed": 2026459, "parallel": 4, "counts": [3,1,2,2,1,2,1,4], "refuse": [8]},
+    {"seed": 2026471, "parallel": 1, "counts": [2,2,3,1,1,2,2,3], "refuse": [6,7,8]},
+    {"seed": 2026489, "parallel": 2, "counts": [2,1,1,3,2,3,2,2], "refuse": [1,13]}
+  ],
+  "primary": "Strict exact diagnoses per 16 requests at the 16384 byte second-hop limit, G minus each comparator over all six paired windows. Report per-window differences, aggregate counts and percentage-point change. Two-sided exact sign tests exclude zero differences. Apply Holm across the three prespecified contrasts. Require adjusted p <= 0.05, median improvement >= 1 request per window and no more healthy false alarms for a positive claim. With six pairs even unanimous wins cannot meet the Holm threshold. Treat directional effects as estimates.",
+  "comparators": ["G+unisage-edge", "G+otel-error", "E+"],
+  "secondary": "Other contrasts, F1 and resource frontiers are descriptive. No score feedback until all six windows finish. Interrupted windows retain all partial evidence and are never combined with a restart."
+}

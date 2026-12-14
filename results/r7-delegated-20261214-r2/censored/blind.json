@@ -1,0 +1,3222 @@
+[
+  {
+    "trace": "e7a64d883e5142e6a68f1fa6317413b3",
+    "parent": "fbfd8ba843c08ee4",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t153a7881",
+          "pa321879f",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "rd8401533"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t153a7881",
+          "pf2eb63a9",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "e7a64d883e5142e6a68f1fa6317413b3",
+          "span_id": "fb4657ba7dabb85b",
+          "parent_span_id": "e75dbe0ffc784cfd",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "e7a64d883e5142e6a68f1fa6317413b3",
+          "span_id": "8c5885afaf69d1f8",
+          "parent_span_id": "e75dbe0ffc784cfd",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "e7a64d883e5142e6a68f1fa6317413b3",
+          "span_id": "ab64573bf321ce41",
+          "parent_span_id": "e75dbe0ffc784cfd",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "e7a64d883e5142e6a68f1fa6317413b3",
+          "span_id": "6cbbb6ca8bf4457c",
+          "parent_span_id": "e75dbe0ffc784cfd",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "e7a64d883e5142e6a68f1fa6317413b3",
+          "span_id": "e75dbe0ffc784cfd",
+          "parent_span_id": "fbfd8ba843c08ee4",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "e7a64d883e5142e6a68f1fa6317413b3",
+          "span_id": "02f9282649b7d5b4",
+          "parent_span_id": "e75dbe0ffc784cfd",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "e7a64d883e5142e6a68f1fa6317413b3",
+          "span_id": "629289194ae29a16",
+          "parent_span_id": "f18d2ec9267e59c7",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "http.response.status_code": 403,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "e7a64d883e5142e6a68f1fa6317413b3",
+        "from": "6cbbb6ca8bf4457c",
+        "to": "f18d2ec9267e59c7",
+        "route": "rd8401533"
+      }
+    ]
+  },
+  {
+    "trace": "7c947a1d1414457b99e9b0a435a77602",
+    "parent": "0f41ce29f3ca946a",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t153a7881",
+          "pa321879f",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "rd8401533"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t153a7881",
+          "pf2eb63a9",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "5cc68e717bcf02af",
+          "parent_span_id": "2e75fcd08e6f9469",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "fe862097ba89b28b",
+          "parent_span_id": "2e75fcd08e6f9469",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "f6fab6d9025a366b",
+          "parent_span_id": "2e75fcd08e6f9469",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "2e75fcd08e6f9469",
+          "parent_span_id": "0f41ce29f3ca946a",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "0357cf21f03079c1",
+          "parent_span_id": "2e75fcd08e6f9469",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "7ee1f209e1c09541",
+          "parent_span_id": "2e75fcd08e6f9469",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "5bae2bd56a15f115",
+          "parent_span_id": "02578e13fd627336",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "6a942f04abe1bc6d",
+          "parent_span_id": "02578e13fd627336",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "DENY",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "7c947a1d1414457b99e9b0a435a77602",
+          "span_id": "a4b0b4fac7459a10",
+          "parent_span_id": "02578e13fd627336",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "7c947a1d1414457b99e9b0a435a77602",
+        "from": "f6fab6d9025a366b",
+        "to": "c89c3e59a2ba8005",
+        "route": "rd8401533"
+      }
+    ]
+  },
+  {
+    "trace": "a11790d431ed420c8b14464dcb2b7961",
+    "parent": "907b80fc99f03050",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t8f352555",
+          "pe297c629",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "r487f8cbe"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t8f352555",
+          "pfd2514ab",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "a11790d431ed420c8b14464dcb2b7961",
+          "span_id": "3c355fd8f1c980a8",
+          "parent_span_id": "24d85745aaf52716",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "a11790d431ed420c8b14464dcb2b7961",
+          "span_id": "ae61e9a19701aa76",
+          "parent_span_id": "24d85745aaf52716",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 445,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "a11790d431ed420c8b14464dcb2b7961",
+          "span_id": "24d85745aaf52716",
+          "parent_span_id": "907b80fc99f03050",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "a11790d431ed420c8b14464dcb2b7961",
+          "span_id": "6f84715564d39cdc",
+          "parent_span_id": "24d85745aaf52716",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "a11790d431ed420c8b14464dcb2b7961",
+          "span_id": "b259f043f2439ae1",
+          "parent_span_id": "24d85745aaf52716",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "a11790d431ed420c8b14464dcb2b7961",
+          "span_id": "7add5d45fb79311e",
+          "parent_span_id": "24d85745aaf52716",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "a11790d431ed420c8b14464dcb2b7961",
+          "span_id": "64d3938a65793571",
+          "parent_span_id": "394c7344221b42d6",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "http.response.status_code": 403,
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "a11790d431ed420c8b14464dcb2b7961",
+          "span_id": "82778d68511bf401",
+          "parent_span_id": "64d3938a65793571",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "DENY",
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": []
+  },
+  {
+    "trace": "430ef214f8be4a339d5d33d8730074c6",
+    "parent": "0e5060ca939787b1",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t153a7881",
+          "pa321879f",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "rd8401533"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t153a7881",
+          "pf2eb63a9",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "5732931f11c320c1",
+          "parent_span_id": "862bda912c8ad354",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "e131698395cfb37c",
+          "parent_span_id": "862bda912c8ad354",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "862bda912c8ad354",
+          "parent_span_id": "0e5060ca939787b1",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "cfb75c5e54bda17a",
+          "parent_span_id": "862bda912c8ad354",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "3c2d09a0c101006e",
+          "parent_span_id": "862bda912c8ad354",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "691c2e83fadb0995",
+          "parent_span_id": "862bda912c8ad354",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "49440a32f6082f00",
+          "parent_span_id": "60c580b7f66f1821",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "fb2f7d58c7edf8b3",
+          "parent_span_id": "60c580b7f66f1821",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "60c580b7f66f1821",
+          "parent_span_id": "d84059c4230975ec",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "http.response.status_code": 503,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "e31d0933287d2565",
+          "parent_span_id": "60c580b7f66f1821",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "cb966de7224fbbb2",
+          "parent_span_id": "60c580b7f66f1821",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "430ef214f8be4a339d5d33d8730074c6",
+          "span_id": "dc75e705b865be3c",
+          "parent_span_id": "60c580b7f66f1821",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "http.response.status_code": 503,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": []
+  },
+  {
+    "trace": "afb250ac4eb247bf9266f94256e7fd5f",
+    "parent": "75cbc041c9b8bd8a",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t8f352555",
+          "pe297c629",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "r487f8cbe"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t8f352555",
+          "pfd2514ab",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "afb250ac4eb247bf9266f94256e7fd5f",
+          "span_id": "1ec963e9ab2e2ea1",
+          "parent_span_id": "f0fc55706ee54714",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "afb250ac4eb247bf9266f94256e7fd5f",
+          "span_id": "6bcacbfacb81fd23",
+          "parent_span_id": "f0fc55706ee54714",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "afb250ac4eb247bf9266f94256e7fd5f",
+          "span_id": "61a2f55aaae56c61",
+          "parent_span_id": "f0fc55706ee54714",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "afb250ac4eb247bf9266f94256e7fd5f",
+          "span_id": "917437213b493f59",
+          "parent_span_id": "f0fc55706ee54714",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "afb250ac4eb247bf9266f94256e7fd5f",
+          "span_id": "f0fc55706ee54714",
+          "parent_span_id": "75cbc041c9b8bd8a",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "afb250ac4eb247bf9266f94256e7fd5f",
+          "span_id": "800ed72a4c33d40f",
+          "parent_span_id": "f0fc55706ee54714",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "afb250ac4eb247bf9266f94256e7fd5f",
+        "from": "917437213b493f59",
+        "to": "000ef7e23ca11db9",
+        "route": "r487f8cbe"
+      }
+    ]
+  },
+  {
+    "trace": "b5b25d022259436abadad48d6cb3d23f",
+    "parent": "54da85291eb5e03c",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t153a7881",
+          "pa321879f",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "rd8401533"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t153a7881",
+          "pf2eb63a9",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "447f32e6a2141acb",
+          "parent_span_id": "9414c8b95e8717d3",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "43bc6fb1d77c54a1",
+          "parent_span_id": "9414c8b95e8717d3",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "87e2f2b5d6377635",
+          "parent_span_id": "9414c8b95e8717d3",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "84c058b3a1e8a71b",
+          "parent_span_id": "9414c8b95e8717d3",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "9414c8b95e8717d3",
+          "parent_span_id": "54da85291eb5e03c",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "987ba8f03d4fcdb7",
+          "parent_span_id": "9414c8b95e8717d3",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "3a86dd9f0f434378",
+          "parent_span_id": "be5c2264a9f8751f",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "be5c2264a9f8751f",
+          "parent_span_id": "409a1f2f6d253bf6",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "394013f5608e47b4",
+          "parent_span_id": "be5c2264a9f8751f",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "d54f82c1387a4d07",
+          "parent_span_id": "be5c2264a9f8751f",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "1be1fe3b502eb8cf",
+          "parent_span_id": "be5c2264a9f8751f",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "b5b25d022259436abadad48d6cb3d23f",
+          "span_id": "532334cc448172a3",
+          "parent_span_id": "be5c2264a9f8751f",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": []
+  },
+  {
+    "trace": "fbb3ea23d7aa4d8296d49924e820fa7a",
+    "parent": "3a66bc2ec5fa3829",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t8f352555",
+          "pe297c629",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "r487f8cbe"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t8f352555",
+          "pfd2514ab",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "fbb3ea23d7aa4d8296d49924e820fa7a",
+          "span_id": "4e1c8d4d0baad6f6",
+          "parent_span_id": "b77c0283f8206f07",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "fbb3ea23d7aa4d8296d49924e820fa7a",
+          "span_id": "b77c0283f8206f07",
+          "parent_span_id": "3a66bc2ec5fa3829",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "fbb3ea23d7aa4d8296d49924e820fa7a",
+          "span_id": "71b67655d96b6170",
+          "parent_span_id": "b77c0283f8206f07",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "fbb3ea23d7aa4d8296d49924e820fa7a",
+          "span_id": "7d7edeb9b4377806",
+          "parent_span_id": "b77c0283f8206f07",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "fbb3ea23d7aa4d8296d49924e820fa7a",
+          "span_id": "c146d55213ef6dbe",
+          "parent_span_id": "b77c0283f8206f07",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "fbb3ea23d7aa4d8296d49924e820fa7a",
+          "span_id": "73ac834a90a96fe2",
+          "parent_span_id": "b77c0283f8206f07",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "fbb3ea23d7aa4d8296d49924e820fa7a",
+        "from": "4e1c8d4d0baad6f6",
+        "to": "9428b19e067bdc10",
+        "route": "r487f8cbe"
+      }
+    ]
+  },
+  {
+    "trace": "e76b89a057e04f308d9d8be41dcf2b4b",
+    "parent": "03fc4ef482d65725",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t8f352555",
+          "pe297c629",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "r487f8cbe"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t8f352555",
+          "pfd2514ab",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "cfc0421739af2241",
+          "parent_span_id": "6c7d556c9dd33288",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "bccd69e449ebf9cd",
+          "parent_span_id": "6c7d556c9dd33288",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "79f32f7dbdbdd532",
+          "parent_span_id": "6c7d556c9dd33288",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "e2fb4c6025a0e12b",
+          "parent_span_id": "6c7d556c9dd33288",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "960499a9ad080ee8",
+          "parent_span_id": "6c7d556c9dd33288",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "6c7d556c9dd33288",
+          "parent_span_id": "03fc4ef482d65725",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "54e11a3a9a120662",
+          "parent_span_id": "6660b3feeb9a144d",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "dd8e48147fbb18ca",
+          "parent_span_id": "6660b3feeb9a144d",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "e2663a34738a321a",
+          "parent_span_id": "6660b3feeb9a144d",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "6ee0ec5c0962c415",
+          "parent_span_id": "6660b3feeb9a144d",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.transport.result": "peer_closed",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": false,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "e76b89a057e04f308d9d8be41dcf2b4b",
+          "span_id": "6660b3feeb9a144d",
+          "parent_span_id": "df94fd63b2a689b7",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "http.response.status_code": 502,
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": []
+  },
+  {
+    "trace": "1b5d8f46406d45b384e4048f7d417cac",
+    "parent": "96bf7736df46a024",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t8f352555",
+          "pe297c629",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "r487f8cbe"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t8f352555",
+          "pfd2514ab",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "1b5d8f46406d45b384e4048f7d417cac",
+          "span_id": "b470555985d8c40b",
+          "parent_span_id": "723251f6eca30944",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "1b5d8f46406d45b384e4048f7d417cac",
+          "span_id": "a0666e27149502b6",
+          "parent_span_id": "723251f6eca30944",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "1b5d8f46406d45b384e4048f7d417cac",
+          "span_id": "61fd946070732759",
+          "parent_span_id": "723251f6eca30944",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "1b5d8f46406d45b384e4048f7d417cac",
+          "span_id": "ba58cddb25e05023",
+          "parent_span_id": "723251f6eca30944",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "1b5d8f46406d45b384e4048f7d417cac",
+          "span_id": "723251f6eca30944",
+          "parent_span_id": "96bf7736df46a024",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "1b5d8f46406d45b384e4048f7d417cac",
+          "span_id": "0ffa297066252f6b",
+          "parent_span_id": "723251f6eca30944",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "1b5d8f46406d45b384e4048f7d417cac",
+          "span_id": "a09dac2f35af2506",
+          "parent_span_id": "ead93c69e300a2ea",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "http.response.status_code": 403,
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "1b5d8f46406d45b384e4048f7d417cac",
+        "from": "0ffa297066252f6b",
+        "to": "ead93c69e300a2ea",
+        "route": "r487f8cbe"
+      }
+    ]
+  },
+  {
+    "trace": "2ac654fbbf774b0e9b98210c6a905274",
+    "parent": "814258a6b42bced5",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t153a7881",
+          "pa321879f",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "rd8401533"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t153a7881",
+          "pf2eb63a9",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "ab44afc5c0c05b64",
+          "parent_span_id": "0c7e8da0ea2e1dd2",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "ef8fc73f7efd4fc4",
+          "parent_span_id": "0c7e8da0ea2e1dd2",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "eb7197058c0902c2",
+          "parent_span_id": "0c7e8da0ea2e1dd2",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "2760095067972de5",
+          "parent_span_id": "0c7e8da0ea2e1dd2",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "3019c44d747a6320",
+          "parent_span_id": "0c7e8da0ea2e1dd2",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "0c7e8da0ea2e1dd2",
+          "parent_span_id": "814258a6b42bced5",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "beafde5f6ec41468",
+          "parent_span_id": "1ac3976ad514b7a3",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.transport.result": "peer_closed",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": false,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "4b029b81e3680af9",
+          "parent_span_id": "1ac3976ad514b7a3",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "f66f352186d7160b",
+          "parent_span_id": "1ac3976ad514b7a3",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "2ac654fbbf774b0e9b98210c6a905274",
+          "span_id": "0228d5e6b25c6830",
+          "parent_span_id": "1ac3976ad514b7a3",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "2ac654fbbf774b0e9b98210c6a905274",
+        "from": "ab44afc5c0c05b64",
+        "to": "ff818837c4f92076",
+        "route": "rd8401533"
+      }
+    ]
+  },
+  {
+    "trace": "88deb0ba500e48e9a886bd089a99875c",
+    "parent": "583d7cae7768aa77",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t8f352555",
+          "pe297c629",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "r487f8cbe"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t8f352555",
+          "pfd2514ab",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 1,
+      "authorization_generation": "v03c02dc8",
+      "result": "published",
+      "completed": 1,
+      "submitted": 1,
+      "revocation_generation": "b4d2bf8e0be09530274a923989e9244e67a0a6911ad92a0a9ada15f9769d0468",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "88deb0ba500e48e9a886bd089a99875c",
+          "span_id": "cb940c4fb15455e7",
+          "parent_span_id": "583d7cae7768aa77",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "88deb0ba500e48e9a886bd089a99875c",
+          "span_id": "a8bb0e715796fc53",
+          "parent_span_id": "cb940c4fb15455e7",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "88deb0ba500e48e9a886bd089a99875c",
+          "span_id": "fbdb28743103d019",
+          "parent_span_id": "cb940c4fb15455e7",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "88deb0ba500e48e9a886bd089a99875c",
+          "span_id": "2f8e31812d642469",
+          "parent_span_id": "cb940c4fb15455e7",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "88deb0ba500e48e9a886bd089a99875c",
+          "span_id": "7445327f8549b930",
+          "parent_span_id": "cb940c4fb15455e7",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "88deb0ba500e48e9a886bd089a99875c",
+          "span_id": "e0428e79ab34149e",
+          "parent_span_id": "cb940c4fb15455e7",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "88deb0ba500e48e9a886bd089a99875c",
+          "span_id": "6fe0d50a11b117e5",
+          "parent_span_id": "30353e185917966d",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "DENY",
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "88deb0ba500e48e9a886bd089a99875c",
+        "from": "fbdb28743103d019",
+        "to": "428ae0be2c4b742e",
+        "route": "r487f8cbe"
+      }
+    ]
+  },
+  {
+    "trace": "25c8ff3f68474d129d978f3c4fadbe01",
+    "parent": "50e3c3e8d42de95f",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t153a7881",
+          "pa321879f",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "rd8401533"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t153a7881",
+          "pf2eb63a9",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 1,
+      "authorization_generation": "v03c02dc8",
+      "result": "published",
+      "completed": 1,
+      "submitted": 1,
+      "revocation_generation": "b4d2bf8e0be09530274a923989e9244e67a0a6911ad92a0a9ada15f9769d0468",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "25c8ff3f68474d129d978f3c4fadbe01",
+          "span_id": "a7506097cf313ea5",
+          "parent_span_id": "3abf162257bf2931",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "25c8ff3f68474d129d978f3c4fadbe01",
+          "span_id": "4b146e74cc3d737b",
+          "parent_span_id": "3abf162257bf2931",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "25c8ff3f68474d129d978f3c4fadbe01",
+          "span_id": "895139ab6c641452",
+          "parent_span_id": "3abf162257bf2931",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "25c8ff3f68474d129d978f3c4fadbe01",
+          "span_id": "d34bec7aabc2e1c2",
+          "parent_span_id": "3abf162257bf2931",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "25c8ff3f68474d129d978f3c4fadbe01",
+          "span_id": "6e0978f397a08a0d",
+          "parent_span_id": "3abf162257bf2931",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "25c8ff3f68474d129d978f3c4fadbe01",
+          "span_id": "3abf162257bf2931",
+          "parent_span_id": "50e3c3e8d42de95f",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "25c8ff3f68474d129d978f3c4fadbe01",
+        "from": "4b146e74cc3d737b",
+        "to": "1f46f3480cbf666e",
+        "route": "rd8401533"
+      }
+    ]
+  },
+  {
+    "trace": "c128e193d9f64e01adec1cedb4a54159",
+    "parent": "5404867d4e46efee",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t153a7881",
+          "pa321879f",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "rd8401533"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t153a7881",
+          "pf2eb63a9",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "c128e193d9f64e01adec1cedb4a54159",
+          "span_id": "d27ac4727a0355b6",
+          "parent_span_id": "86159d58169424c5",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "c128e193d9f64e01adec1cedb4a54159",
+          "span_id": "7c625d5e91e16ba7",
+          "parent_span_id": "86159d58169424c5",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "c128e193d9f64e01adec1cedb4a54159",
+          "span_id": "c72f0ae9d7a553a6",
+          "parent_span_id": "86159d58169424c5",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "c128e193d9f64e01adec1cedb4a54159",
+          "span_id": "4e00fc0cf1ed2b09",
+          "parent_span_id": "86159d58169424c5",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "c128e193d9f64e01adec1cedb4a54159",
+          "span_id": "86159d58169424c5",
+          "parent_span_id": "5404867d4e46efee",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "c128e193d9f64e01adec1cedb4a54159",
+          "span_id": "f633084ffd11dd8f",
+          "parent_span_id": "86159d58169424c5",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 445,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "c128e193d9f64e01adec1cedb4a54159",
+          "span_id": "f8acebb9a3dd414e",
+          "parent_span_id": "fcd299acd4f38cbb",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "mcp.upstream.name": "r8a232e6c",
+            "mcp.security.decision": "DENY",
+            "mcp.client.id": "pf2eb63a9",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "c128e193d9f64e01adec1cedb4a54159",
+        "from": "f633084ffd11dd8f",
+        "to": "1242d995d93aca3b",
+        "route": "rd8401533"
+      }
+    ]
+  },
+  {
+    "trace": "1ee4f0b023374c3c826a90065718f9d6",
+    "parent": "def1fb328c5e52dd",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t153a7881",
+          "pa321879f",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "rd8401533"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t153a7881",
+          "pf2eb63a9",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "1ee4f0b023374c3c826a90065718f9d6",
+          "span_id": "afe4b0e29c10739b",
+          "parent_span_id": "def1fb328c5e52dd",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "1ee4f0b023374c3c826a90065718f9d6",
+          "span_id": "85afc22b658e340b",
+          "parent_span_id": "afe4b0e29c10739b",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "1ee4f0b023374c3c826a90065718f9d6",
+          "span_id": "696bf0ac95af0b25",
+          "parent_span_id": "afe4b0e29c10739b",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "1ee4f0b023374c3c826a90065718f9d6",
+          "span_id": "c5f84e9443c7e395",
+          "parent_span_id": "afe4b0e29c10739b",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "1ee4f0b023374c3c826a90065718f9d6",
+          "span_id": "f394e5b08415e4d0",
+          "parent_span_id": "afe4b0e29c10739b",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "1ee4f0b023374c3c826a90065718f9d6",
+          "span_id": "2abaa155029b610d",
+          "parent_span_id": "afe4b0e29c10739b",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "rd8401533__search",
+            "mcp.upstream.name": "rd8401533",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pa321879f",
+            "mcp.tenant.id": "t153a7881",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "1ee4f0b023374c3c826a90065718f9d6",
+        "from": "c5f84e9443c7e395",
+        "to": "31a59e8e50358227",
+        "route": "rd8401533"
+      }
+    ]
+  },
+  {
+    "trace": "d916ece3fee94655a180060bd78579ef",
+    "parent": "ebe3d6c6a98e86db",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t8f352555",
+          "pe297c629",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "r487f8cbe"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t8f352555",
+          "pfd2514ab",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "d916ece3fee94655a180060bd78579ef",
+          "span_id": "160086252115b54c",
+          "parent_span_id": "ad41fe04a6b1c979",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "d916ece3fee94655a180060bd78579ef",
+          "span_id": "4f163ce158b5105d",
+          "parent_span_id": "ad41fe04a6b1c979",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "d916ece3fee94655a180060bd78579ef",
+          "span_id": "23e331f82d42cb0a",
+          "parent_span_id": "ad41fe04a6b1c979",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "d916ece3fee94655a180060bd78579ef",
+          "span_id": "ad41fe04a6b1c979",
+          "parent_span_id": "ebe3d6c6a98e86db",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "d916ece3fee94655a180060bd78579ef",
+          "span_id": "8a9c4ad07bd42b75",
+          "parent_span_id": "ad41fe04a6b1c979",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "d916ece3fee94655a180060bd78579ef",
+          "span_id": "98538082d1417fda",
+          "parent_span_id": "ad41fe04a6b1c979",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "d916ece3fee94655a180060bd78579ef",
+          "span_id": "c17ab2253163e47c",
+          "parent_span_id": "1b2540d99912681b",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "d916ece3fee94655a180060bd78579ef",
+        "from": "23e331f82d42cb0a",
+        "to": "1b2540d99912681b",
+        "route": "r487f8cbe"
+      }
+    ]
+  },
+  {
+    "trace": "a4437c06bfae45a7ac61f0fa1b49d569",
+    "parent": "ded24afc14087b24",
+    "bindings": [
+      {
+        "identity": [
+          "g8270aa71",
+          "t8f352555",
+          "pe297c629",
+          "vd58d45ec",
+          2
+        ],
+        "resource": "r487f8cbe"
+      },
+      {
+        "identity": [
+          "g5eb82961",
+          "t8f352555",
+          "pfd2514ab",
+          "v03c02dc8",
+          2
+        ],
+        "resource": "r8a232e6c"
+      }
+    ],
+    "control": {
+      "instance_id": "g5eb82961",
+      "revoked_tools": 0,
+      "authorization_generation": "v03c02dc8",
+      "result": "idle",
+      "completed": 0,
+      "submitted": 0,
+      "revocation_generation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sole_resource": "r8a232e6c"
+    },
+    "channels": {
+      "g8270aa71": [
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "a4437c06bfae45a7ac61f0fa1b49d569",
+          "span_id": "80ea9739a8d7a599",
+          "parent_span_id": "8383246247bd27cc",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/list",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 352,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "a4437c06bfae45a7ac61f0fa1b49d569",
+          "span_id": "4ce5abb6e1b68f7b",
+          "parent_span_id": "8383246247bd27cc",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "a4437c06bfae45a7ac61f0fa1b49d569",
+          "span_id": "96c59ade3c6def5d",
+          "parent_span_id": "8383246247bd27cc",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.security.inspect",
+          "trace_id": "a4437c06bfae45a7ac61f0fa1b49d569",
+          "span_id": "9334562a4124a86e",
+          "parent_span_id": "8383246247bd27cc",
+          "failed": false,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "mcp.security.decision": "ALLOW",
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.upstream.request",
+          "trace_id": "a4437c06bfae45a7ac61f0fa1b49d569",
+          "span_id": "a9b342fa9bbf1c8c",
+          "parent_span_id": "8383246247bd27cc",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "mcp.upstream.name": "r487f8cbe",
+            "http.response.status_code": 200,
+            "mcp.transport.result": "ok",
+            "mcp.transport.submitted": true,
+            "mcp.transport.response_headers": true,
+            "mcp.transport.uploaded_bytes": 442,
+            "mcp.upstream.tool_error": true,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        },
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "a4437c06bfae45a7ac61f0fa1b49d569",
+          "span_id": "8383246247bd27cc",
+          "parent_span_id": "ded24afc14087b24",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g8270aa71",
+            "mcp.tool.name": "r487f8cbe__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pe297c629",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "vd58d45ec",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ],
+      "g5eb82961": [
+        {
+          "event": "mcp.gateway.receive",
+          "trace_id": "a4437c06bfae45a7ac61f0fa1b49d569",
+          "span_id": "91bca3678ee94b53",
+          "parent_span_id": "f273564184c12465",
+          "failed": true,
+          "attributes": {
+            "mcp.method": "tools/call",
+            "mcpguard.instance.id": "g5eb82961",
+            "mcp.tool.name": "r8a232e6c__search",
+            "http.response.status_code": 200,
+            "mcp.client.id": "pfd2514ab",
+            "mcp.tenant.id": "t8f352555",
+            "mcpguard.authorization.generation": "v03c02dc8",
+            "mcpguard.credential.generation": 2
+          }
+        }
+      ]
+    },
+    "handoffs": [
+      {
+        "trace": "a4437c06bfae45a7ac61f0fa1b49d569",
+        "from": "a9b342fa9bbf1c8c",
+        "to": "f273564184c12465",
+        "route": "r487f8cbe"
+      }
+    ]
+  }
+]

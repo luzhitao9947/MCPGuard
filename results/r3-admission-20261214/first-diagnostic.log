@@ -1,0 +1,17 @@
+disjoint
+long-sample 200 long-sample None
+holder 200 holder None
+peer 503 peer {'code': -32603, 'message': 'Gateway queue wait exceeded'}
+AssertionError 
+branch
+long-sample 200 long-sample None
+peer 200 peer None
+holder 200 holder None
+peer 200 peer None
+{'policy': 'branch', 'scenario': 'budget', 'before_release': {'fast_done': True, 'early_right': 1}, 'final': {'active_peak': 2, 'queued_peak': 1, 'admitted': 5, 'cancelled': 0, 'timeouts': 1, 'right_catalog': ['listing'], 'left_catalog': [], 'right_calls': ['peer'], 'left_calls': ['long-sample', 'holder']}}
+adaptive-branch
+long-sample 200 long-sample None
+peer 200 peer None
+holder 200 holder None
+peer 200 peer None
+{'policy': 'adaptive-branch', 'scenario': 'budget', 'before_release': {'fast_done': True, 'early_right': 0}, 'final': {'active_peak': 2, 'queued_peak': 1, 'admitted': 4, 'cancelled': 0, 'timeouts': 1, 'right_catalog': [], 'left_catalog': [], 'right_calls': ['peer'], 'left_calls': ['long-sample', 'holder']}}

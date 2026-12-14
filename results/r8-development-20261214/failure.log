@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "E:\Ecode\MCPGuard-GitHub\tools\r8_runner.py", line 127, in <module>
+    measure(folder, args.action, args.gateway, args.prior)
+  File "E:\Ecode\MCPGuard-GitHub\tools\r8_runner.py", line 108, in measure
+    score(folder, group)
+  File "E:\Ecode\MCPGuard-GitHub\tools\r8_scoring.py", line 119, in score
+    json.dump(compute(folder, group), stream, indent=2)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Ecode\MCPGuard-GitHub\tools\r8_scoring.py", line 103, in compute
+    outcomes = {r["node"]: reconcile(network, r, truth[r["node"]], executed) for r in raw}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Ecode\MCPGuard-GitHub\tools\r8_scoring.py", line 50, in reconcile
+    check(wanted == observed and len(actions) <= 8, "Gateway role or HTTP result mismatch")
+  File "E:\Ecode\MCPGuard-GitHub\tools\r8_scoring.py", line 20, in check
+    raise ValueError(detail)
+ValueError: Gateway role or HTTP result mismatch

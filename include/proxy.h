@@ -61,8 +61,11 @@ struct proxy {
     bool faults_stopped;
     bool queue_disjoint;
     bool catalog_branches;
+    bool adaptive_branches;
     bool single_refresh;
     unsigned refreshing_routes;
+    uint64_t last_catalog_ns[MCP_UPSTREAMS_MAX];
+    uint64_t last_call_ns[MCP_UPSTREAMS_MAX];
     struct proxy_request *active;
     struct proxy_request *queued_head;
     struct proxy_request *queued_tail;

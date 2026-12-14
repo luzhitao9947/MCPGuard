@@ -1,0 +1,18 @@
+{
+  "phase": "R5 development only, independent verification and holdout excluded",
+  "question": "Can two published selection rules run on identical accepted request groups, preserve raw POST accounting and leave absent evidence unclassified?",
+  "repository_base": "ff6806e09f4baee13ba1fa3eda9d14f6c05f290f",
+  "policies": ["otel-error", "unisage-edge"],
+  "mechanism_refs": {
+    "https://github.com/zhouruixingzhu/UniSage_Sampling": "0175dc55bb77606204b09dc751035765b81976eb",
+    "https://github.com/open-telemetry/opentelemetry-collector-contrib": "575caa96947f096d4bbf8a8765b8b82186ae5aa5"
+  },
+  "history": "results/l1-cancel-output-20261213/Release-semantic/collector.json",
+  "history_filter": "Use prior traces with no observed ERROR spans, without labels. Keep operations at gateway. Unmodified raw durations in microseconds, sample standard deviation.",
+  "development": "results/l4-revocation-gaps-20261213/diagnostic-upload/receipts.json",
+  "observations": "Exclude the first enrollment POST, then drop refused batches before either selection. Both policies see identical successful batches. No role labels, fault plan, audit or downstream truth. Unchanged O7 receives only selected spans.",
+  "limits": [{"byte_limit": 8192}, {"span_limit": 16}],
+  "admission": "Closed window of complete one-trace POSTs. Apply the same whole-group fit-or-skip adapter in policy order to both methods. No splitting, repacking or network replay.",
+  "primary": "Exact observed server-boundary set or correct HEALTHY over all ten planned requests, including five upstream collector refusals.",
+  "secondary": "Observed TP/FP/FN, F1, coverage, missing outputs, explicit abstentions, normal alarms, retained POST bytes and spans. No performance or generalization claim."
+}

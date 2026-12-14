@@ -32,6 +32,31 @@ const char *const trace_spool_loss_names[SPOOL_LOSS_COUNT] = {
 };
 
 const char *const trace_spool_stage_names[SPOOL_STAGE_COUNT] = {
+    [SPOOL_ATTEMPT_SPANS] = "attempt_spans", [SPOOL_ATTEMPT_CRITICAL] = "attempt_critical_spans",
+    [SPOOL_BUDGET_SPANS] = "budget_spans", [SPOOL_BUDGET_CRITICAL] = "budget_critical_spans",
+    [SPOOL_ASSEMBLED_SPANS] = "assembled_spans",
+    [SPOOL_ASSEMBLED_CRITICAL] = "assembled_critical_spans",
+    [SPOOL_BUFFERED_CRITICAL] = "buffered_critical_spans",
+    [SPOOL_OPENING_SPANS] = "opening_spans",
+    [SPOOL_OPENING_CRITICAL] = "opening_critical_spans",
+    [SPOOL_OPENING_UNCLASSIFIED] = "opening_unclassified_spans",
+    [SPOOL_RECOVERED_UNKNOWN] = "recovered_unknown_spans",
+    [SPOOL_CLAIMED_CRITICAL] = "claimed_critical_spans",
+    [SPOOL_CLAIMED_UNCLASSIFIED] = "claimed_unclassified_spans",
+    [SPOOL_REPLAYED_CRITICAL] = "replayed_critical_spans",
+    [SPOOL_EXPIRED_SPANS] = "expired_spans",
+    [SPOOL_EXPIRED_CRITICAL] = "expired_critical_spans",
+    [SPOOL_CORRUPT_SPANS] = "corrupt_spans",
+    [SPOOL_CORRUPT_CRITICAL] = "corrupt_critical_spans",
+    [SPOOL_FULL_SPANS] = "fully_confirmed_spans",
+    [SPOOL_FULL_CRITICAL] = "fully_confirmed_critical_spans",
+    [SPOOL_PARTIAL_SPANS] = "partial_batch_spans",
+    [SPOOL_PARTIAL_CRITICAL] = "partial_batch_critical_spans",
+    [SPOOL_PARTIAL_CONFIRMED] = "partial_confirmed_spans",
+    [SPOOL_UNKNOWN_SPANS] = "unknown_spans",
+    [SPOOL_UNKNOWN_CRITICAL] = "unknown_critical_spans",
+    [SPOOL_CONFIRMED_CRITICAL_MIN] = "confirmed_critical_min",
+    [SPOOL_CONFIRMED_CRITICAL_MAX] = "confirmed_critical_max",
     [SPOOL_SERIALIZED_SPANS] = "serialized_spans", [SPOOL_SERIALIZED_BYTES] = "serialized_bytes",
     [SPOOL_ASSEMBLED_GROUPS] = "assembled_groups", [SPOOL_ASSEMBLED_BYTES] = "assembled_bytes",
     [SPOOL_BUFFERED_BYTES] = "buffered_bytes", [SPOOL_CLAIMED_GROUPS] = "claimed_groups",
@@ -129,21 +154,39 @@ static void refresh(struct trace_spool *spool)
     }
 }
 
-static bool expire(struct trace_spool *spool, uint64_t *expired)
+struct expired_rows {
+    uint64_t groups, spans, critical;
+};
+
+static void count_expiry(struct trace_spool *spool, struct expired_rows expired)
+{
+    spool->health.expired += expired.groups;
+    spool->health.stages[SPOOL_EXPIRED_SPANS] += expired.spans;
+    spool->health.stages[SPOOL_EXPIRED_CRITICAL] += expired.critical;
+}
+
+static bool expire(struct trace_spool *spool, struct expired_rows *expired)
 {
     int64_t now = spool_seconds(spool);
     int64_t cutoff = now - spool->lifetime;
     /* Release the payload in the same update so a full page can still expire a row. */
     sqlite3_stmt *stmt = prepare(spool, "UPDATE batches SET state=6,payload=x'',sha=x''"
-        " WHERE state=0 AND (created<=? OR created>?)");
-    if (stmt) {
-        sqlite3_bind_int64(stmt, 1, cutoff);
-        sqlite3_bind_int64(stmt, 2, now);
-    }
-    if (!done(stmt)) {
+        " WHERE state=0 AND (created<=? OR created>?) RETURNING spans,critical_count");
+    if (!stmt) {
         return false;
     }
-    *expired = (uint64_t)sqlite3_changes(spool->db);
+    sqlite3_bind_int64(stmt, 1, cutoff);
+    sqlite3_bind_int64(stmt, 2, now);
+    int step;
+    while ((step = sqlite3_step(stmt)) == SQLITE_ROW) {
+        expired->groups++;
+        expired->spans += (uint64_t)sqlite3_column_int64(stmt, 0);
+        expired->critical += (uint64_t)sqlite3_column_int64(stmt, 1);
+    }
+    sqlite3_finalize(stmt);
+    if (step != SQLITE_DONE) {
+        return false;
+    }
     stmt = prepare(spool, "UPDATE batches SET payload=x'',sha=x''"
         " WHERE state>=2 AND (created<=? OR created>?) AND length(payload)>0");
     if (stmt) {
@@ -186,7 +229,7 @@ struct trace_spool *trace_spool_open(const char *path, unsigned rows, unsigned l
     snprintf(set_pages, sizeof(set_pages), "PRAGMA max_page_count=%u", database_kib / 4);
     if ((owner != SPOOL_APPLICATION_ID &&
          (owner != 0 || scalar(spool, "SELECT count(*) FROM sqlite_schema") != 0)) ||
-        (owner == SPOOL_APPLICATION_ID && version != 1 && version != 2 && version != 3) ||
+        (owner == SPOOL_APPLICATION_ID && (version < 1 || version > 4)) ||
         !sql(spool, "PRAGMA trusted_schema=OFF; PRAGMA page_size=4096; PRAGMA journal_mode=DELETE;"
                     "PRAGMA synchronous=FULL; PRAGMA temp_store=MEMORY; PRAGMA cache_size=-256;"
                     "PRAGMA cache_spill=OFF; PRAGMA secure_delete=ON;") ||
@@ -199,7 +242,19 @@ struct trace_spool *trace_spool_open(const char *path, unsigned rows, unsigned l
                     "CREATE TABLE IF NOT EXISTS deliveries(id INTEGER PRIMARY KEY, created INTEGER NOT NULL,"
                     "state INTEGER NOT NULL, groups INTEGER NOT NULL, spans INTEGER NOT NULL, confirmed INTEGER);") ||
         (owner == SPOOL_APPLICATION_ID && version < 3 && !sql(spool, "ALTER TABLE batches ADD COLUMN wire_id INTEGER")) ||
-        !sql(spool, "PRAGMA user_version=3; UPDATE batches SET state=4 WHERE state=1 AND wire_id IS NULL")) {
+        ((owner == 0 || version < 4) && !sql(spool, "ALTER TABLE batches ADD COLUMN critical_count INTEGER"
+             " CHECK(critical_count BETWEEN 0 AND spans)")) ||
+        !sql(spool, "PRAGMA user_version=4")) {
+        trace_spool_close(spool);
+        return NULL;
+    }
+    /* A pre-v4 priority bit cannot recover the number of critical spans. */
+    int64_t opening = scalar(spool, "SELECT coalesce(sum(spans),0) FROM batches WHERE state=0");
+    int64_t critical = scalar(spool, "SELECT coalesce(sum(critical_count),0) FROM batches WHERE state=0");
+    int64_t legacy = scalar(spool, "SELECT coalesce(sum(spans),0) FROM batches WHERE state=0 AND critical_count IS NULL");
+    int64_t interrupted = scalar(spool, "SELECT coalesce(sum(spans),0) FROM batches WHERE state=1");
+    if (opening < 0 || critical < 0 || legacy < 0 || interrupted < 0 ||
+        !sql(spool, "UPDATE batches SET state=4 WHERE state=1 AND wire_id IS NULL")) {
         trace_spool_close(spool);
         return NULL;
     }
@@ -211,6 +266,10 @@ struct trace_spool *trace_spool_open(const char *path, unsigned rows, unsigned l
         return NULL;
     }
     spool->health.unknown += unknown;
+    spool->health.stages[SPOOL_OPENING_SPANS] = (uint64_t)opening;
+    spool->health.stages[SPOOL_OPENING_CRITICAL] = (uint64_t)critical;
+    spool->health.stages[SPOOL_OPENING_UNCLASSIFIED] = (uint64_t)legacy;
+    spool->health.stages[SPOOL_RECOVERED_UNKNOWN] = (uint64_t)interrupted;
     /* AUTOINCREMENT keeps rows created after opening above the recovery boundary. */
     spool->opening_id = scalar(spool, "SELECT coalesce(max(id),0) FROM batches");
     if (spool->opening_id < 0) {
@@ -314,14 +373,15 @@ static enum spool_loss_reason insert_item(struct trace_spool *spool, struct spoo
         }
         return room == ROOM_ROWS ? SPOOL_LOSS_ROWS : SPOOL_LOSS_BYTES;
     }
-    sqlite3_stmt *stmt = prepare(spool, "INSERT INTO batches(created,important,state,spans,payload,sha)"
-        " VALUES(?,?,0,?,?,?)");
+    sqlite3_stmt *stmt = prepare(spool, "INSERT INTO batches(created,important,state,spans,payload,sha,critical_count)"
+        " VALUES(?,?,0,?,?,?,?)");
     if (stmt) {
         sqlite3_bind_int64(stmt, 1, spool_seconds(spool));
         sqlite3_bind_int(stmt, 2, item.important);
         sqlite3_bind_int(stmt, 3, (int)count);
         sqlite3_bind_blob(stmt, 4, payload, (int)bytes, SQLITE_STATIC);
         sqlite3_bind_blob(stmt, 5, digest, sizeof(digest), SQLITE_STATIC);
+        sqlite3_bind_int(stmt, 6, (int)item.critical);
     }
     if (!done(stmt) || sqlite3_changes(spool->db) != 1 || !sql(spool, "RELEASE ingest_group")) {
         return SPOOL_LOSS_TRANSACTION;
@@ -350,7 +410,8 @@ size_t trace_spool_store_batch(struct trace_spool *spool, const struct spool_ing
     }
     uint64_t started = trace_now().mono_ns;
     enum spool_loss_reason outcomes[TRACE_SPOOL_INGEST_MAX];
-    uint64_t expired = 0, evictions = 0;
+    struct expired_rows expired = {0};
+    uint64_t evictions = 0;
     bool began = sql(spool, "BEGIN IMMEDIATE");
     /* A group buffered in this transaction must still exist when it commits. */
     int64_t evict_through = began ? scalar(spool, "SELECT coalesce(max(id),0) FROM batches") : -1;
@@ -371,7 +432,7 @@ size_t trace_spool_store_batch(struct trace_spool *spool, const struct spool_ing
     }
     if (committed) {
         spool->health.store_transactions++;
-        spool->health.expired += expired;
+        count_expiry(spool, expired);
         trace_spool_drop(spool, SPOOL_LOSS_EVICTION, (size_t)evictions);
     }
     size_t stored = 0;
@@ -380,6 +441,7 @@ size_t trace_spool_store_batch(struct trace_spool *spool, const struct spool_ing
         enum spool_loss_reason reason = outcomes[i];
         if (reason == SPOOL_LOSS_COUNT && committed) {
             spool->health.buffered_spans += spans;
+            spool->health.stages[SPOOL_BUFFERED_CRITICAL] += items[i].critical;
             spool->health.stages[SPOOL_BUFFERED_BYTES] += items[i].bytes;
             stored++;
         } else {
@@ -387,6 +449,7 @@ size_t trace_spool_store_batch(struct trace_spool *spool, const struct spool_ing
                 reason = SPOOL_LOSS_TRANSACTION;
             }
             trace_spool_drop(spool, reason, spans);
+            trace_spool_critical_loss(spool, reason, items[i].critical);
         }
     }
     spool->health.store_us += (trace_now().mono_ns - started) / 1000;
@@ -400,6 +463,11 @@ void trace_spool_drop(struct trace_spool *spool, enum spool_loss_reason reason, 
     spool->health.loss_spans[reason] += spans;
 }
 
+void trace_spool_critical_loss(struct trace_spool *spool, enum spool_loss_reason reason, size_t count)
+{
+    spool->health.critical_losses[reason] += count;
+}
+
 void trace_spool_measure(struct trace_spool *spool, enum spool_stage stage, uint64_t amount)
 {
     spool->health.stages[stage] += amount;
@@ -411,9 +479,9 @@ void trace_spool_prune(struct trace_spool *spool)
         spool->health.errors++;
         return;
     }
-    uint64_t expired = 0;
+    struct expired_rows expired = {0};
     if (commit(spool, expire(spool, &expired))) {
-        spool->health.expired += expired;
+        count_expiry(spool, expired);
     }
     refresh(spool);
 }
@@ -499,9 +567,10 @@ struct spool_batch trace_spool_claim_policy(struct trace_spool *spool, unsigned 
         spool->health.errors++;
         return batch;
     }
-    uint64_t expired = 0;
+    struct expired_rows expired = {0};
+    size_t damaged_spans = 0, damaged_critical = 0, replayed_critical = 0;
     bool ok = expire(spool, &expired);
-    sqlite3_stmt *stmt = ok ? prepare(spool, "SELECT id,spans,payload,sha,important FROM batches"
+    sqlite3_stmt *stmt = ok ? prepare(spool, "SELECT id,spans,payload,sha,important,critical_count FROM batches"
         " WHERE state=0 ORDER BY important DESC,id LIMIT 8") : NULL;
     int64_t rows[TRACE_SPOOL_WIRE_GROUPS_MAX], corrupt[TRACE_SPOOL_WIRE_GROUPS_MAX];
     size_t count = 0, damaged = 0, bytes = 0, total = 0;
@@ -510,7 +579,10 @@ struct spool_batch trace_spool_claim_policy(struct trace_spool *spool, unsigned 
     ok = stmt != NULL;
     while (ok && count < max_groups && (step = sqlite3_step(stmt)) == SQLITE_ROW) {
         json_object *spans = validated_payload(stmt);
+        size_t critical = (size_t)sqlite3_column_int(stmt, 5);
         if (!spans) {
+            damaged_spans += (size_t)sqlite3_column_int(stmt, 1);
+            damaged_critical += critical;
             corrupt[damaged++] = sqlite3_column_int64(stmt, 0);
             continue;
         }
@@ -533,7 +605,12 @@ struct spool_batch trace_spool_claim_policy(struct trace_spool *spool, unsigned 
         json_object_put(spans);
         int64_t id = sqlite3_column_int64(stmt, 0);
         rows[count++] = id;
+        batch.critical += critical;
+        if (sqlite3_column_type(stmt, 5) == SQLITE_NULL) {
+            batch.unclassified += length;
+        }
         if (id <= spool->opening_id) {
+            replayed_critical += critical;
             replayed_groups++;
             replayed_spans += length;
             replayed_bytes += size;
@@ -559,7 +636,12 @@ struct spool_batch trace_spool_claim_policy(struct trace_spool *spool, unsigned 
         json_object_put(batch.spans);
         batch = (struct spool_batch){0};
     } else {
-        spool->health.expired += expired;
+        count_expiry(spool, expired);
+        spool->health.stages[SPOOL_CORRUPT_SPANS] += damaged_spans;
+        spool->health.stages[SPOOL_CORRUPT_CRITICAL] += damaged_critical;
+        spool->health.stages[SPOOL_CLAIMED_CRITICAL] += batch.critical;
+        spool->health.stages[SPOOL_CLAIMED_UNCLASSIFIED] += batch.unclassified;
+        spool->health.stages[SPOOL_REPLAYED_CRITICAL] += replayed_critical;
         spool->health.corrupt += damaged;
         spool->health.stages[SPOOL_CLAIMED_GROUPS] += count;
         spool->health.stages[SPOOL_CLAIMED_SPANS] += total;

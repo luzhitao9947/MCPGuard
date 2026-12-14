@@ -1,0 +1,171 @@
+{
+  "gateway": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d",
+  "inputs": {
+    "tools/r4_paired.py": "6f331eba91f35b66db33270e2320aa979e6488a3180a28e5683519106b63ee8f",
+    "tests/integration/l1_capacity.py": "4294b8d13eb8cbee1f4538356ff245163596c55c35990b71f5a91b61000727ad",
+    "tests/integration/l3_collector.py": "9b8f49f255d9d8dced5ec8858295dd14b38fd0bbc6d20af0a5ab7bfba1c8744c",
+    "docs/r4-budget.md": "cab66bbe03c319f65b1ada6080185df87b176d12ea7a5adfd4a234a8a5e86f82",
+    "tools/l1_checkpoints.py": "33c9de5d99c256d6185ae8d1f593bea4ec31711b672af8ae04098fe03cf409c6",
+    "tools/r2_accounting.py": "46c2b7349866c5642edb7be3a6a1d05818f9ed1af3e2a768b85b7018e93fb5a2",
+    "tools/spool_accounting.py": "fb8b4d8af5bc5b40de17c097accb9c18635e3d634ee131280d64f6cf24cd2682"
+  },
+  "smoke": false,
+  "jobs": [
+    {
+      "seed": 841310,
+      "profile": "slow",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "sync",
+        "async",
+        "fixed4",
+        "critical4"
+      ]
+    },
+    {
+      "seed": 841311,
+      "profile": "slow",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "async",
+        "fixed4",
+        "critical4",
+        "sync"
+      ]
+    },
+    {
+      "seed": 841312,
+      "profile": "slow",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "fixed4",
+        "critical4",
+        "sync",
+        "async"
+      ]
+    },
+    {
+      "seed": 841313,
+      "profile": "healthy",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "critical4",
+        "sync",
+        "async",
+        "fixed4"
+      ]
+    },
+    {
+      "seed": 841314,
+      "profile": "healthy",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "sync",
+        "async",
+        "fixed4",
+        "critical4"
+      ]
+    },
+    {
+      "seed": 841315,
+      "profile": "healthy",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "async",
+        "fixed4",
+        "critical4",
+        "sync"
+      ]
+    },
+    {
+      "seed": 841316,
+      "profile": "intermittent",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "fixed4",
+        "critical4",
+        "sync",
+        "async"
+      ]
+    },
+    {
+      "seed": 841317,
+      "profile": "intermittent",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "critical4",
+        "sync",
+        "async",
+        "fixed4"
+      ]
+    },
+    {
+      "seed": 841318,
+      "profile": "intermittent",
+      "rate": 36,
+      "seconds": 4,
+      "limit": 262144,
+      "order": [
+        "sync",
+        "async",
+        "fixed4",
+        "critical4"
+      ]
+    },
+    {
+      "seed": 841319,
+      "profile": "offline-restart",
+      "rate": 24,
+      "seconds": 8,
+      "limit": 262144,
+      "order": [
+        "async",
+        "fixed4",
+        "critical4",
+        "sync"
+      ]
+    },
+    {
+      "seed": 841320,
+      "profile": "offline-restart",
+      "rate": 24,
+      "seconds": 8,
+      "limit": 262144,
+      "order": [
+        "fixed4",
+        "critical4",
+        "sync",
+        "async"
+      ]
+    },
+    {
+      "seed": 841321,
+      "profile": "offline-restart",
+      "rate": 24,
+      "seconds": 8,
+      "limit": 262144,
+      "order": [
+        "critical4",
+        "sync",
+        "async",
+        "fixed4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/r9_mixed.py", line 255, in <module>
+    run(Path(sys.argv[1]), output, decode((output / "frozen.json").read_bytes()))
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/r9_mixed.py", line 197, in run
+    initial = wait(lambda: drained(port), seconds=12)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/h2_telemetry_retention.py", line 44, in wait
+    result = predicate()
+             ^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/r9_mixed.py", line 197, in <lambda>
+    initial = wait(lambda: drained(port), seconds=12)
+                           ^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tests/integration/r9_mixed.py", line 158, in drained
+    outcome = close(current)
+              ^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tools/r2_accounting.py", line 53, in close
+    check(count("claimed") == count("budget") + count("attempt"), "claim " + suffix)
+                              ^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tools/r2_accounting.py", line 38, in count
+    return value(stage + "_" + suffix)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Ecode/MCPGuard-GitHub/tools/r2_accounting.py", line 16, in value
+    result = snapshot[PREFIX + field + "_total"]
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'mcpguard_telemetry_spool_budget_spans_total'

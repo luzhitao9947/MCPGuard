@@ -1,0 +1,47 @@
+{
+  "project": "MCPGuard",
+  "version": "2.4",
+  "scope": "Local WSL2 x86-64 release, short-window qualification with isolated rechecks",
+  "base_commit": "ff6806e09f4baee13ba1fa3eda9d14f6c05f290f",
+  "published": false,
+  "gateway_sha256": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d",
+  "checks_sha256": "7471519ea3b9fab9b9777192f473421b545a47af4a58534086397829c26ff2fa",
+  "archive_program_sha256": "55481dec482ccdad8d7f58760734e5766ab3ced04d53f132f22469661b847c88",
+  "first_pass": {
+    "Release": 121,
+    "Debug": 120
+  },
+  "after_rechecks": {
+    "Release": 122,
+    "Debug": 122
+  },
+  "original_gate_exit": 1,
+  "qualified_after_rechecks": [
+    "Release/r5.sampling",
+    "Debug/l3.spool_stages",
+    "Debug/r5.sampling"
+  ],
+  "artifacts": {
+    "WSL2": {
+      "name": "MCPGuard-2.4-WSL2.zip",
+      "sha256": "05ed0f17097434db3a6edc7ba22cad7712a26eb988d385cadf2d5a8c170909f2",
+      "bytes": 2181477,
+      "payload_files": 258
+    },
+    "raw": {
+      "name": "MCPGuard-2.4-raw.zip",
+      "sha256": "c58c4ce5a747bb95a64725fc5182d5347588d5b06156357048dafa4598536fd8",
+      "bytes": 10119063,
+      "payload_files": 1125
+    }
+  },
+  "known_limitations": [
+    "First historical TLS failure UNKNOWN_ROOT_CAUSE",
+    "Current four-hour trial stopped by user; only checkpoint prefix audited. No endurance claim.",
+    "No extra sustained-outage window requested after user scope change.",
+    "Same-host gateway instances only. No cloud model.",
+    "SQLite finish contention can leave a network-acknowledged row unsettled until restart."
+  ],
+  "replay": "python3 -B -m tools.r10_replay --raw ../raw",
+  "offline_replay_sha256": "87f971f6dd8d84ee747051d8e942768dfc6b66b15ff1a0ae5afe62f8db9f9d51"
+}

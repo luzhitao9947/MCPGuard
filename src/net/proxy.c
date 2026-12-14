@@ -251,8 +251,16 @@ static void release_route(struct branch *branch)
     if (proxy->single_refresh && request->list && request->routing == proxy->routing) {
         proxy->refreshing_routes &= ~(1U << route);
     }
-    if (proxy->expose_metrics) {
-        proxy->stats.slot_occupied_ns[route] += trace_now().mono_ns - branch->reserved_at;
+    if (proxy->expose_metrics || proxy->adaptive_branches) {
+        uint64_t occupied = trace_now().mono_ns - branch->reserved_at;
+        if (proxy->expose_metrics) {
+            proxy->stats.slot_occupied_ns[route] += occupied;
+        }
+        if (proxy->adaptive_branches && request->routing == proxy->routing &&
+            branch->status == 200 && !branch->from_cache) {
+            uint64_t *sample = request->list ? proxy->last_catalog_ns : proxy->last_call_ns;
+            sample[route] = occupied;
+        }
     }
 }
 
@@ -2117,8 +2125,8 @@ static void admit_request(struct proxy_request *request, unsigned ready)
             if (p->single_refresh && request->list && catalog_cache_enabled(request, route)) {
                 p->refreshing_routes |= 1U << route;
             }
+            branch->reserved_at = now;
             if (p->expose_metrics) {
-                branch->reserved_at = now;
                 p->stats.slot_acquisitions[route]++;
                 if (p->reserved[route] > p->stats.slot_peak[route]) {
                     p->stats.slot_peak[route] = p->reserved[route];
@@ -2136,9 +2144,66 @@ static unsigned competing_routes(const struct proxy *proxy, const struct proxy_r
         request->route_mask & ~proxy->refreshing_routes : request->route_mask;
 }
 
+/* A blocked listing keeps its last free slot on each other route. Only
+ * ordinary calls may borrow the surplus while it waits for a busy route. */
+static unsigned call_barrier(const struct proxy *proxy, const struct proxy_request *request, unsigned routes)
+{
+    if (!proxy->adaptive_branches || !request->list || request->routing != proxy->routing) {
+        return routes;
+    }
+    unsigned spare = 0;
+    bool blocked = false;
+    for (unsigned i = 0; i < MCP_UPSTREAMS_MAX; i++) {
+        if (routes & (1U << i)) {
+            if (proxy->reserved[i] >= proxy->upstream_limit[i]) {
+                blocked = true;
+            } else if (proxy->reserved[i] + 1 < proxy->upstream_limit[i]) {
+                spare |= 1U << i;
+            }
+        }
+    }
+    return blocked ? routes & ~spare : routes;
+}
+
+static bool can_start_partial(const struct proxy_request *request, unsigned ready, uint64_t now)
+{
+    const struct proxy *p = request->proxy;
+    if (request->routing != p->routing || p->stats.active + (request->reserved ? 0U : 1U) >= p->max_active) {
+        return false;
+    }
+    uint64_t wait = 0, cost = 0;
+    for (unsigned i = 0; i < MCP_UPSTREAMS_MAX; i++) {
+        unsigned bit = 1U << i;
+        if (!(request->route_mask & bit)) {
+            continue;
+        }
+        if (!p->last_catalog_ns[i]) {
+            return false;
+        }
+        if (p->last_catalog_ns[i] > cost) {
+            cost = p->last_catalog_ns[i];
+        }
+        if (ready & bit) {
+            if (p->reserved[i] + 1 >= p->upstream_limit[i]) {
+                return false;
+            }
+        } else {
+            if (!p->last_call_ns[i]) {
+                return false;
+            }
+            if (p->last_call_ns[i] > wait) {
+                wait = p->last_call_ns[i];
+            }
+        }
+    }
+    /* Queued requests have a live timeout, checked on this same clock tick. */
+    uint64_t budget = request_deadline(request) - now;
+    return wait < budget && cost < budget - wait;
+}
+
 static struct proxy_request *select_waiter(struct proxy *proxy, uint64_t now, unsigned *ready)
 {
-    unsigned earlier_routes = 0;
+    unsigned earlier_routes = 0, earlier_calls = 0;
     for (struct proxy_request *request = proxy->queued_head; request; request = request->queue_next) {
         if (!request->connection || request_due(request, now)) {
             return request;
@@ -2151,13 +2216,14 @@ static struct proxy_request *select_waiter(struct proxy *proxy, uint64_t now, un
                         *ready &= ~(1U << i);
                     }
                 }
-                if (*ready) {
+                if (*ready && (!proxy->adaptive_branches || *ready == request->route_mask ||
+                               (!(earlier_routes & request->route_mask) && can_start_partial(request, *ready, now)))) {
                     return request;
                 }
             }
         } else {
             enum net_reason pressure = admission_pressure(proxy, request->route_mask);
-            if (pressure == NET_OK && !(earlier_routes & request->route_mask)) {
+            if (pressure == NET_OK && !(earlier_calls & request->route_mask)) {
                 *ready = request->route_mask;
                 return request;
             }
@@ -2165,19 +2231,23 @@ static struct proxy_request *select_waiter(struct proxy *proxy, uint64_t now, un
                 return NULL;
             }
         }
-        /* Preserve FIFO for any pair that competes for a route. */
-        earlier_routes |= competing_routes(proxy, request);
+        unsigned routes = competing_routes(proxy, request);
+        earlier_routes |= routes;
+        earlier_calls |= call_barrier(proxy, request, routes);
     }
     return NULL;
 }
 
-static bool disjoint_arrival(const struct proxy *proxy, unsigned mask)
+static bool disjoint_arrival(const struct proxy *proxy, unsigned mask, bool list)
 {
     if (!proxy->queue_disjoint || !proxy->queued_head) {
         return false;
     }
     for (const struct proxy_request *request = proxy->queued_head; request; request = request->queue_next) {
         unsigned routes = competing_routes(proxy, request);
+        if (!list) {
+            routes = call_barrier(proxy, request, routes);
+        }
         if ((routes & mask) || (routes && admission_pressure(proxy, routes) != NET_UPSTREAM_LIMIT)) {
             return false;
         }
@@ -2264,6 +2334,8 @@ void proxy_publish(struct proxy *proxy, struct route_snapshot *snapshot)
     proxy->snapshot = snapshot;
     proxy->routing = &snapshot->config;
     proxy->refreshing_routes = 0;
+    memset(proxy->last_catalog_ns, 0, sizeof(proxy->last_catalog_ns));
+    memset(proxy->last_call_ns, 0, sizeof(proxy->last_call_ns));
     if (snapshot->principals) {
         revalidate_authorization(proxy, snapshot->principals);
     }
@@ -2363,9 +2435,10 @@ bool proxy_init(struct proxy *p)
 {
     const char *queue_policy = getenv("MCPGUARD_QUEUE_POLICY");
     p->single_refresh = queue_policy && !strcmp(queue_policy, "branch-refresh");
-    p->catalog_branches = p->single_refresh || (queue_policy && !strcmp(queue_policy, "branch"));
+    p->adaptive_branches = queue_policy && !strcmp(queue_policy, "adaptive-branch");
+    p->catalog_branches = p->single_refresh || p->adaptive_branches || (queue_policy && !strcmp(queue_policy, "branch"));
     if (queue_policy && strcmp(queue_policy, "fifo") && strcmp(queue_policy, "disjoint") && !p->catalog_branches) {
-        fputs("MCPGUARD_QUEUE_POLICY must be fifo, disjoint, branch or branch-refresh\n", stderr);
+        fputs("MCPGUARD_QUEUE_POLICY must be fifo, disjoint, branch, branch-refresh or adaptive-branch\n", stderr);
         return false;
     }
     p->queue_disjoint = p->catalog_branches || (queue_policy && !strcmp(queue_policy, "disjoint"));
@@ -2574,7 +2647,7 @@ bool proxy_forward(struct proxy *proxy, struct evhttp_request *http, json_object
     if (pressure == NET_OK && list && (proxy->refreshing_routes & mask)) {
         pressure = NET_UPSTREAM_LIMIT;
     }
-    bool bypass = pressure == NET_OK && disjoint_arrival(proxy, mask);
+    bool bypass = pressure == NET_OK && disjoint_arrival(proxy, mask, list);
     bool wait = pressure != NET_OK || (proxy->queued_head && !bypass);
     if ((wait && proxy->stats.queued >= proxy->max_queued) ||
         proxy->count >= proxy->max_active + proxy->max_queued) {

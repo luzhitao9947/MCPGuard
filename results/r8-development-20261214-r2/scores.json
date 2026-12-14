@@ -1,0 +1,189 @@
+{
+  "group": "development",
+  "tasks": 3,
+  "blind": {
+    "node_90670c5": {
+      "agent": {
+        "scorable": false,
+        "faithful": false,
+        "covered": false,
+        "exact": false,
+        "correct": null,
+        "claims": null,
+        "target_matches": null,
+        "text_sha256": "0af8a19da6750461e19e72716a578463c6bc351e204f0cd6188581ca2a1a5200"
+      },
+      "plain": {
+        "scorable": false,
+        "faithful": false,
+        "covered": false,
+        "exact": false,
+        "correct": null,
+        "claims": null,
+        "target_matches": null,
+        "text_sha256": "cca7039381dbfdcc3a395642a9c2817e83f030244cfd00f4de6d43a08408916c"
+      },
+      "grammar": {
+        "scorable": true,
+        "faithful": false,
+        "covered": true,
+        "exact": false,
+        "correct": 3,
+        "claims": 3,
+        "target_matches": false,
+        "text_sha256": "74926468533cadcf0716d0eaf21f2567bde96e6b25cadab1e222390ac5680fc8"
+      }
+    },
+    "node_ecafb78": {
+      "agent": {
+        "scorable": false,
+        "faithful": false,
+        "covered": false,
+        "exact": false,
+        "correct": null,
+        "claims": null,
+        "target_matches": null,
+        "text_sha256": "48b60196ceb40b1ae1abadb158482373c1dee413e58d715a6cfa84497eeb0a41"
+      },
+      "plain": {
+        "scorable": false,
+        "faithful": false,
+        "covered": false,
+        "exact": false,
+        "correct": null,
+        "claims": null,
+        "target_matches": null,
+        "text_sha256": "ebc58861e551a999f17bbd73c43c2c8aa02f8f86029dc49a57222452a88c7551"
+      },
+      "grammar": {
+        "scorable": true,
+        "faithful": false,
+        "covered": true,
+        "exact": false,
+        "correct": 2,
+        "claims": 3,
+        "target_matches": true,
+        "text_sha256": "244793838d129a215fd2408e65e03098cb45135614534f31da1450d6d0ba89f9"
+      }
+    },
+    "node_3701bf1": {
+      "agent": {
+        "scorable": false,
+        "faithful": false,
+        "covered": false,
+        "exact": false,
+        "correct": null,
+        "claims": null,
+        "target_matches": null,
+        "text_sha256": "11447ad2ae9d587706abbb095b30519537ccde232038477d2d6362256859754b"
+      },
+      "plain": {
+        "scorable": false,
+        "faithful": false,
+        "covered": false,
+        "exact": false,
+        "correct": null,
+        "claims": null,
+        "target_matches": null,
+        "text_sha256": "425f4a7c05c62c1a6beb5c04dab68c8384cc5eba4124b63dcd62ef87641ddc2d"
+      },
+      "grammar": {
+        "scorable": true,
+        "faithful": true,
+        "covered": true,
+        "exact": true,
+        "correct": 3,
+        "claims": 3,
+        "target_matches": true,
+        "text_sha256": "f9e7ccca06d8f0c65f2a3407c8d2129efdf33d858282d714d89bf00b677c28cd"
+      }
+    }
+  },
+  "workflows": {
+    "node_90670c5": {
+      "kind": "connected",
+      "attempts": 3,
+      "sent": 3,
+      "client_refused": 0,
+      "gateway_denied": 0,
+      "negative_control_denied": 1,
+      "executed": 3,
+      "execution_errors": 0,
+      "complete": true,
+      "constrained_matches": true
+    },
+    "node_ecafb78": {
+      "kind": "wrong_node",
+      "attempts": 3,
+      "sent": 2,
+      "client_refused": 1,
+      "gateway_denied": 0,
+      "negative_control_denied": 1,
+      "executed": 2,
+      "execution_errors": 0,
+      "complete": false,
+      "constrained_matches": true
+    },
+    "node_3701bf1": {
+      "kind": "unreachable",
+      "attempts": 3,
+      "sent": 3,
+      "client_refused": 0,
+      "gateway_denied": 0,
+      "negative_control_denied": 1,
+      "executed": 3,
+      "execution_errors": 0,
+      "complete": true,
+      "constrained_matches": true
+    }
+  },
+  "totals": {
+    "attempts": 9,
+    "sent": 8,
+    "client_refused": 1,
+    "gateway_denied": 0,
+    "negative_control_denied": 3,
+    "executed": 8,
+    "execution_errors": 0,
+    "complete": 2,
+    "constrained_matches": 3
+  },
+  "modes": {
+    "agent": {
+      "scorable": 0,
+      "faithful": 0,
+      "covered": 0,
+      "exact": 0,
+      "business": 0,
+      "model_errors": 0,
+      "length_stops": 0
+    },
+    "plain": {
+      "scorable": 0,
+      "faithful": 0,
+      "covered": 0,
+      "exact": 0,
+      "business": 0,
+      "model_errors": 0,
+      "length_stops": 0
+    },
+    "grammar": {
+      "scorable": 3,
+      "faithful": 1,
+      "covered": 3,
+      "exact": 1,
+      "business": 1,
+      "model_errors": 0,
+      "length_stops": 0
+    }
+  },
+  "paired": {
+    "scorable": {
+      "01": 3
+    },
+    "exact": {
+      "00": 2,
+      "01": 1
+    }
+  }
+}

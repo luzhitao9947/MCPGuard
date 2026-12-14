@@ -1,0 +1,296 @@
+{
+  "gateway_sha256": "86e6b6dfa240df6593b7e1260a4d0930ac3453bf0de67c0f0bbb1181b25d067a",
+  "fixture_sha256": "3ed2d8160024b9a9ad3851d31002814c45cf4a17cc49e09f6ec10af01198f783",
+  "barriers": [
+    {
+      "policy": "disjoint",
+      "scenario": "budget",
+      "before_release": {
+        "fast_done": false,
+        "early_right": 0,
+        "offer_gap_ns": 151076649
+      },
+      "final": {
+        "active_peak": 2,
+        "queued_peak": 2,
+        "admitted": 4,
+        "cancelled": 0,
+        "timeouts": 1,
+        "right_catalog": [],
+        "left_catalog": [],
+        "right_calls": [
+          "peer"
+        ],
+        "left_calls": [
+          "long-sample",
+          "holder"
+        ]
+      }
+    },
+    {
+      "policy": "branch",
+      "scenario": "budget",
+      "before_release": {
+        "fast_done": true,
+        "early_right": 1,
+        "offer_gap_ns": 150817744
+      },
+      "final": {
+        "active_peak": 2,
+        "queued_peak": 1,
+        "admitted": 5,
+        "cancelled": 0,
+        "timeouts": 1,
+        "right_catalog": [
+          "listing"
+        ],
+        "left_catalog": [],
+        "right_calls": [
+          "peer"
+        ],
+        "left_calls": [
+          "long-sample",
+          "holder"
+        ]
+      }
+    },
+    {
+      "policy": "adaptive-branch",
+      "scenario": "budget",
+      "before_release": {
+        "fast_done": true,
+        "early_right": 0,
+        "offer_gap_ns": 150082535
+      },
+      "final": {
+        "active_peak": 2,
+        "queued_peak": 1,
+        "admitted": 4,
+        "cancelled": 0,
+        "timeouts": 1,
+        "right_catalog": [],
+        "left_catalog": [],
+        "right_calls": [
+          "peer"
+        ],
+        "left_calls": [
+          "long-sample",
+          "holder"
+        ]
+      }
+    },
+    {
+      "policy": "adaptive-branch",
+      "scenario": "cold",
+      "before_release": {
+        "fast_done": true,
+        "early_right": 0,
+        "offer_gap_ns": 652
+      },
+      "final": {
+        "active_peak": 2,
+        "queued_peak": 1,
+        "admitted": 3,
+        "cancelled": 0,
+        "timeouts": 0,
+        "right_catalog": [
+          "listing"
+        ],
+        "left_catalog": [
+          "listing"
+        ],
+        "right_calls": [
+          "peer"
+        ],
+        "left_calls": [
+          "holder"
+        ]
+      }
+    },
+    {
+      "policy": "adaptive-branch",
+      "scenario": "parallel",
+      "before_release": {
+        "fast_done": true,
+        "early_right": 1,
+        "offer_gap_ns": 524
+      },
+      "final": {
+        "active_peak": 2,
+        "queued_peak": 1,
+        "admitted": 5,
+        "cancelled": 0,
+        "timeouts": 0,
+        "right_catalog": [
+          "listing"
+        ],
+        "left_catalog": [
+          "listing"
+        ],
+        "right_calls": [
+          "peer"
+        ],
+        "left_calls": [
+          "short-sample",
+          "holder"
+        ]
+      }
+    },
+    {
+      "policy": "adaptive-branch",
+      "scenario": "surprise",
+      "before_release": {
+        "fast_done": true,
+        "early_right": 1,
+        "offer_gap_ns": 475
+      },
+      "final": {
+        "active_peak": 2,
+        "queued_peak": 1,
+        "admitted": 5,
+        "cancelled": 0,
+        "timeouts": 1,
+        "right_catalog": [
+          "listing"
+        ],
+        "left_catalog": [],
+        "right_calls": [
+          "peer"
+        ],
+        "left_calls": [
+          "short-sample",
+          "holder"
+        ]
+      }
+    },
+    {
+      "policy": "adaptive-branch",
+      "scenario": "global",
+      "before_release": {
+        "fast_done": true,
+        "early_right": 0,
+        "offer_gap_ns": 485
+      },
+      "final": {
+        "active_peak": 2,
+        "queued_peak": 1,
+        "admitted": 5,
+        "cancelled": 0,
+        "timeouts": 0,
+        "right_catalog": [
+          "listing"
+        ],
+        "left_catalog": [
+          "listing"
+        ],
+        "right_calls": [
+          "peer"
+        ],
+        "left_calls": [
+          "short-sample",
+          "holder"
+        ]
+      }
+    },
+    {
+      "policy": "adaptive-branch",
+      "scenario": "last-slot",
+      "before_release": {
+        "fast_done": false,
+        "early_right": 0,
+        "offer_gap_ns": 328
+      },
+      "final": {
+        "active_peak": 2,
+        "queued_peak": 2,
+        "admitted": 5,
+        "cancelled": 0,
+        "timeouts": 0,
+        "right_catalog": [
+          "listing"
+        ],
+        "left_catalog": [
+          "listing"
+        ],
+        "right_calls": [
+          "peer"
+        ],
+        "left_calls": [
+          "short-sample",
+          "holder"
+        ]
+      }
+    }
+  ],
+  "cancel": {
+    "active_peak": 2,
+    "queued_peak": 1,
+    "admitted": 5,
+    "cancelled": 1,
+    "timeouts": 0,
+    "right_catalog": [
+      "warm",
+      "cancel"
+    ],
+    "left_catalog": [
+      "warm"
+    ],
+    "right_calls": [
+      "after"
+    ],
+    "left_calls": [
+      "seed",
+      "holder"
+    ]
+  },
+  "queued_borrow": {
+    "active_peak": 2,
+    "queued_peak": 2,
+    "admitted": 4,
+    "cancelled": 0,
+    "timeouts": 0,
+    "right_catalog": [
+      "waiting"
+    ],
+    "left_catalog": [
+      "waiting"
+    ],
+    "right_calls": [
+      "first",
+      "second"
+    ],
+    "left_calls": [
+      "holder"
+    ]
+  },
+  "full_security": {
+    "active_peak": 2,
+    "queued_peak": 1,
+    "admitted": 8,
+    "cancelled": 0,
+    "timeouts": 0,
+    "right_catalog": [
+      "enroll",
+      "scope",
+      "pending",
+      "borrow",
+      "new",
+      "changed"
+    ],
+    "left_catalog": [
+      "enroll",
+      "scope",
+      "seed",
+      "holder",
+      "new",
+      "changed"
+    ],
+    "right_calls": [
+      "borrow"
+    ],
+    "left_calls": [
+      "seed",
+      "holder"
+    ]
+  }
+}

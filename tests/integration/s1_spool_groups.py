@@ -144,10 +144,10 @@ def migrate(binary, fixture):
         docs = stack.enter_context(documents_server())
         env = {**env_for("", "off"), "MCPGUARD_OTLP_SPOOL": str(db), "MCPGUARD_OTLP_PORT": "1"}
         stack.enter_context(gateway_process(str(binary), docs, env=env))
-        wait(lambda: rows(db)[0] == 3)
+        wait(lambda: rows(db)[0] == 4)
         _, upgraded = rows(db)
         assert upgraded == original
-        return {"old_version": before, "new_version": 3, "terminal_rows_preserved": len(upgraded),
+        return {"old_version": before, "new_version": 4, "terminal_rows_preserved": len(upgraded),
                 "input_sha256": digest(fixture)}
 
 

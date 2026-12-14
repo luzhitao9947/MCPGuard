@@ -1,0 +1,387 @@
+{
+  "job": {
+    "seed": 841314,
+    "profile": "healthy",
+    "rate": 36,
+    "seconds": 4,
+    "limit": 262144,
+    "order": [
+      "sync",
+      "async",
+      "fixed4",
+      "critical4"
+    ]
+  },
+  "arms": {
+    "sync": {
+      "plan_sha256": "5ca1ffac6aef5aa9e46275303d2ff8cb8f5c5266a117a2922fe72e3d57fad8a1",
+      "planned": 144,
+      "sent": 144,
+      "setup_generated": 7,
+      "setup_critical": 2,
+      "generated": 1150,
+      "critical_generated": 84,
+      "accepted": 1150,
+      "buffered": 1150,
+      "attempted": 503,
+      "confirmed": 503,
+      "critical_accepted": 84,
+      "critical_buffered": 84,
+      "critical_unknown": 0,
+      "critical_losses": {
+        "producer_queue_full": 0,
+        "group_staging_full": 0,
+        "group_span_limit": 0,
+        "group_byte_limit": 0,
+        "span_serialization_limit": 0,
+        "group_incomplete": 0,
+        "allocation_failure": 0,
+        "spool_row_limit": 0,
+        "spool_byte_limit": 0,
+        "spool_priority_eviction": 0,
+        "spool_transaction_failure": 0,
+        "group_staging_expired": 0,
+        "shutdown_loss": 0
+      },
+      "critical_confirmed": 42,
+      "critical_fraction": 0.5,
+      "budget": 647,
+      "budget_critical": 42,
+      "unknown": 0,
+      "replayed": 0,
+      "complete": 65,
+      "complete_fraction": 0.4513888888888889,
+      "traffic": {
+        "bytes": 259660,
+        "digest": "12a4d6ff31ec1ab8fc6aedc8afe0ca7a7059e526137a375a712b2590b5accd76",
+        "phases": {
+          "setup": {
+            "attempts": 1,
+            "bytes": 3471,
+            "confirmed": 7
+          },
+          "load": {
+            "attempts": 65,
+            "bytes": 256189,
+            "confirmed": 503
+          }
+        },
+        "seconds": {
+          "setup": {
+            "attempts": 1,
+            "bytes": 3471,
+            "confirmed": 7
+          },
+          "0": {
+            "attempts": 29,
+            "bytes": 112932,
+            "confirmed": 219
+          },
+          "1": {
+            "attempts": 36,
+            "bytes": 143257,
+            "confirmed": 284
+          }
+        }
+      },
+      "omissions": 0.0,
+      "client": {
+        "answered": 116,
+        "cancel_after_progress": 28
+      },
+      "goodput": 29.0,
+      "p99_us": 251712.4,
+      "disk_peak": 635464,
+      "database_peak": 602112,
+      "lag_us": 2383,
+      "cpu_ticks": 49,
+      "peak_rss_kib": 19292,
+      "drain_ns": 412903706,
+      "replay_ns": null
+    },
+    "async": {
+      "plan_sha256": "5ca1ffac6aef5aa9e46275303d2ff8cb8f5c5266a117a2922fe72e3d57fad8a1",
+      "planned": 144,
+      "sent": 144,
+      "setup_generated": 7,
+      "setup_critical": 2,
+      "generated": 1150,
+      "critical_generated": 84,
+      "accepted": 1150,
+      "buffered": 1150,
+      "attempted": 505,
+      "confirmed": 505,
+      "critical_accepted": 84,
+      "critical_buffered": 84,
+      "critical_unknown": 0,
+      "critical_losses": {
+        "producer_queue_full": 0,
+        "group_staging_full": 0,
+        "group_span_limit": 0,
+        "group_byte_limit": 0,
+        "span_serialization_limit": 0,
+        "group_incomplete": 0,
+        "allocation_failure": 0,
+        "spool_row_limit": 0,
+        "spool_byte_limit": 0,
+        "spool_priority_eviction": 0,
+        "spool_transaction_failure": 0,
+        "group_staging_expired": 0,
+        "shutdown_loss": 0
+      },
+      "critical_confirmed": 39,
+      "critical_fraction": 0.4642857142857143,
+      "budget": 645,
+      "budget_critical": 45,
+      "unknown": 0,
+      "replayed": 0,
+      "complete": 65,
+      "complete_fraction": 0.4513888888888889,
+      "traffic": {
+        "bytes": 260325,
+        "digest": "0b0ecdaea949ba5d7144b7c9667249798e3e0414d0d80f23bcc8f5ae47caa059",
+        "phases": {
+          "setup": {
+            "attempts": 1,
+            "bytes": 3471,
+            "confirmed": 7
+          },
+          "load": {
+            "attempts": 65,
+            "bytes": 256854,
+            "confirmed": 505
+          }
+        },
+        "seconds": {
+          "setup": {
+            "attempts": 1,
+            "bytes": 3471,
+            "confirmed": 7
+          },
+          "0": {
+            "attempts": 32,
+            "bytes": 125925,
+            "confirmed": 245
+          },
+          "1": {
+            "attempts": 33,
+            "bytes": 130929,
+            "confirmed": 260
+          }
+        }
+      },
+      "omissions": 0.0,
+      "client": {
+        "answered": 116,
+        "cancel_after_progress": 28
+      },
+      "goodput": 29.0,
+      "p99_us": 252721.9,
+      "disk_peak": 635456,
+      "database_peak": 602112,
+      "lag_us": 3588,
+      "cpu_ticks": 51,
+      "peak_rss_kib": 19420,
+      "drain_ns": 415721655,
+      "replay_ns": null
+    },
+    "fixed4": {
+      "plan_sha256": "5ca1ffac6aef5aa9e46275303d2ff8cb8f5c5266a117a2922fe72e3d57fad8a1",
+      "planned": 144,
+      "sent": 144,
+      "setup_generated": 7,
+      "setup_critical": 2,
+      "generated": 1149,
+      "critical_generated": 84,
+      "accepted": 1149,
+      "buffered": 1149,
+      "attempted": 512,
+      "confirmed": 512,
+      "critical_accepted": 84,
+      "critical_buffered": 84,
+      "critical_unknown": 0,
+      "critical_losses": {
+        "producer_queue_full": 0,
+        "group_staging_full": 0,
+        "group_span_limit": 0,
+        "group_byte_limit": 0,
+        "span_serialization_limit": 0,
+        "group_incomplete": 0,
+        "allocation_failure": 0,
+        "spool_row_limit": 0,
+        "spool_byte_limit": 0,
+        "spool_priority_eviction": 0,
+        "spool_transaction_failure": 0,
+        "group_staging_expired": 0,
+        "shutdown_loss": 0
+      },
+      "critical_confirmed": 39,
+      "critical_fraction": 0.4642857142857143,
+      "budget": 637,
+      "budget_critical": 45,
+      "unknown": 0,
+      "replayed": 0,
+      "complete": 66,
+      "complete_fraction": 0.4583333333333333,
+      "traffic": {
+        "bytes": 260818,
+        "digest": "b0ad790c66ffbcf0dbfa52f6a4c2f2c9e347d5d3395202583f079e58e4efe295",
+        "phases": {
+          "setup": {
+            "attempts": 1,
+            "bytes": 3471,
+            "confirmed": 7
+          },
+          "load": {
+            "attempts": 49,
+            "bytes": 257347,
+            "confirmed": 512
+          }
+        },
+        "seconds": {
+          "setup": {
+            "attempts": 1,
+            "bytes": 3471,
+            "confirmed": 7
+          },
+          "0": {
+            "attempts": 25,
+            "bytes": 132739,
+            "confirmed": 261
+          },
+          "1": {
+            "attempts": 24,
+            "bytes": 124608,
+            "confirmed": 251
+          }
+        }
+      },
+      "omissions": 0.0,
+      "client": {
+        "answered": 116,
+        "cancel_after_progress": 28
+      },
+      "goodput": 29.0,
+      "p99_us": 252863.0,
+      "disk_peak": 635456,
+      "database_peak": 602112,
+      "lag_us": 3821,
+      "cpu_ticks": 45,
+      "peak_rss_kib": 19488,
+      "drain_ns": 42018053,
+      "replay_ns": null
+    },
+    "critical4": {
+      "plan_sha256": "5ca1ffac6aef5aa9e46275303d2ff8cb8f5c5266a117a2922fe72e3d57fad8a1",
+      "planned": 144,
+      "sent": 144,
+      "setup_generated": 7,
+      "setup_critical": 2,
+      "generated": 1150,
+      "critical_generated": 84,
+      "accepted": 1150,
+      "buffered": 1150,
+      "attempted": 512,
+      "confirmed": 512,
+      "critical_accepted": 84,
+      "critical_buffered": 84,
+      "critical_unknown": 0,
+      "critical_losses": {
+        "producer_queue_full": 0,
+        "group_staging_full": 0,
+        "group_span_limit": 0,
+        "group_byte_limit": 0,
+        "span_serialization_limit": 0,
+        "group_incomplete": 0,
+        "allocation_failure": 0,
+        "spool_row_limit": 0,
+        "spool_byte_limit": 0,
+        "spool_priority_eviction": 0,
+        "spool_transaction_failure": 0,
+        "group_staging_expired": 0,
+        "shutdown_loss": 0
+      },
+      "critical_confirmed": 39,
+      "critical_fraction": 0.4642857142857143,
+      "budget": 638,
+      "budget_critical": 45,
+      "unknown": 0,
+      "replayed": 0,
+      "complete": 66,
+      "complete_fraction": 0.4583333333333333,
+      "traffic": {
+        "bytes": 261490,
+        "digest": "f8ce98b0215eb2a39fff98ab47e1a226c944a19d0241ec3d383db4b4559b14c2",
+        "phases": {
+          "setup": {
+            "attempts": 1,
+            "bytes": 3471,
+            "confirmed": 7
+          },
+          "load": {
+            "attempts": 53,
+            "bytes": 258019,
+            "confirmed": 512
+          }
+        },
+        "seconds": {
+          "setup": {
+            "attempts": 1,
+            "bytes": 3471,
+            "confirmed": 7
+          },
+          "0": {
+            "attempts": 29,
+            "bytes": 133411,
+            "confirmed": 261
+          },
+          "1": {
+            "attempts": 24,
+            "bytes": 124608,
+            "confirmed": 251
+          }
+        }
+      },
+      "omissions": 0.0,
+      "client": {
+        "answered": 116,
+        "cancel_after_progress": 28
+      },
+      "goodput": 29.0,
+      "p99_us": 250756.4,
+      "disk_peak": 635456,
+      "database_peak": 602112,
+      "lag_us": 3591,
+      "cpu_ticks": 47,
+      "peak_rss_kib": 19424,
+      "drain_ns": 21273003,
+      "replay_ns": null
+    }
+  },
+  "delta": {
+    "critical4": {
+      "control": "fixed4",
+      "groups": 0.0,
+      "critical": 0.0,
+      "goodput": 0.0,
+      "p99": -0.008330993462863368,
+      "wire_bytes": 672
+    },
+    "async": {
+      "control": "sync",
+      "groups": 0.0,
+      "critical": -0.0357142857142857,
+      "goodput": 0.0,
+      "p99": 0.004010529477292302,
+      "wire_bytes": 665
+    },
+    "fixed4": {
+      "control": "async",
+      "groups": 0.00694444444444442,
+      "critical": 0.0,
+      "goodput": 0.0,
+      "p99": 0.0005583212218649436,
+      "wire_bytes": 493
+    }
+  }
+}

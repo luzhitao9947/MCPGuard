@@ -1,0 +1,41 @@
+begin smoke
+security=QUARANTINE tool=@registry/documents__search port=0 reason=definition_changed fingerprint=2bdc4e787138bed131b12122cae4336274c31a57f890ba8d68c4e249d6f2816c
+security=DENY tool=documents__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/operations__add port=0 reason=definition_changed fingerprint=e7b7853559d2b3ac9a9daf2faf878e9a7852465bda88ffbfdff972a73e74960f
+security=DENY tool=operations__add reason=definition_quarantined
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+request=cancelled count=2 queued=0
+security=QUARANTINE tool=@registry/operations__add port=0 reason=definition_changed fingerprint=2295858289bc97997923846969be62f099e881b14aa7c73860efbbef0e95454b
+security=DENY tool=operations__add reason=definition_quarantined
+security=QUARANTINE tool=@registry/documents__search port=0 reason=definition_changed fingerprint=972ab6dc6ffde59f602983e142361c56860a281318619e4494f79241c2bfa4af
+security=DENY tool=documents__search reason=definition_quarantined
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+request=cancelled count=2 queued=0
+security=QUARANTINE tool=@registry/documents__search port=0 reason=definition_changed fingerprint=fe9ce5eccd631c5dd63fa8160b20d7541436d2226e389b6e4495af32994bc4e4
+security=DENY tool=documents__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/operations__add port=0 reason=definition_changed fingerprint=fa6809f8d3d2f9c8cc814912f3c8164c666050b4a0e1cfc9acf5a609ca886e22
+security=DENY tool=operations__add reason=definition_quarantined
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+request=cancelled count=2 queued=0
+verified smoke

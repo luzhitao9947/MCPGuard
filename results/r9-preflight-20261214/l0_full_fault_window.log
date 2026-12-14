@@ -1,0 +1,19 @@
+security=QUARANTINE tool=@registry/operations__add port=0 reason=definition_changed fingerprint=9671f6a025cedf2f6dea502a3b4882db22fabd8b79bb706ed8fb9faafb9bea17
+security=DENY tool=operations__add reason=definition_quarantined
+security=QUARANTINE tool=@registry/right__search port=0 reason=definition_changed fingerprint=aeb8813f61485a78b82c278a7a925becf224ccaf2fbaea12f589ce68905cb1f3
+security=DENY tool=right__search reason=definition_quarantined
+telemetry=otlp_export_failed
+security=ALLOW tool=operations__add reason=approved_definition
+security=DENY tool=right__search reason=baseline_unavailable
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+upstream_transport=Timeout was reached received=0
+upstream_tool=operations__add status=504
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=DENY reason=invalid_token
+security=ALLOW tool=right__search reason=approved_definition
+security=ALLOW tool=right__search reason=approved_definition
+request=cancelled count=2 queued=0
+telemetry=summary queue_dropped=0 export_failures=5 otlp_backoff_dropped=0
+{"gateway_sha256": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d", "security": "full", "operations_dispatched": ["cancel", "complete", "timeout", "rotate"], "mrtr_dispatched": ["pending", "first", "resumed"], "observed_catalog_reads": ["enroll", "authorized", "limited", "cancel", "complete", "timeout", "rotate"], "synthetic_total": 42, "accepted_spans": 70, "rejected_batches": 5, "observed_upstream_disconnects": ["cancel", "rotate", "timeout"], "active_at_end": {"mcpguard_proxy_active_requests": 0, "mcpguard_proxy_queued_requests": 0, "mcpguard_proxy_request_contexts": 0, "mcpguard_upstream_requests": 0, "mcpguard_pin_worker_pending": 0, "mcpguard_telemetry_queue_depth": 0, "mcpguard_telemetry_spool_pending": 0, "mcpguard_telemetry_spool_staging_bytes": 0, "mcpguard_telemetry_spool_staging_spans": 0, "mcpguard_buffer_bytes{kind=\"request\"}": 0, "mcpguard_buffer_bytes{kind=\"upstream_body\"}": 0, "mcpguard_buffer_bytes{kind=\"sse\"}": 0, "mcpguard_buffer_bytes{kind=\"downstream\"}": 0}}

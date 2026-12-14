@@ -1,0 +1,173 @@
+{
+  "before": {
+    "groups": [
+      [
+        1,
+        4,
+        null
+      ],
+      [
+        0,
+        4,
+        null
+      ]
+    ],
+    "wire": [
+      [
+        1,
+        1,
+        4,
+        null
+      ]
+    ]
+  },
+  "after": {
+    "groups": [
+      [
+        4,
+        4,
+        null
+      ],
+      [
+        2,
+        4,
+        4
+      ]
+    ],
+    "wire": [
+      [
+        4,
+        1,
+        4,
+        null
+      ],
+      [
+        2,
+        1,
+        4,
+        4
+      ]
+    ]
+  },
+  "posts": [
+    {
+      "arrived_ns": 2727196471510,
+      "action": "hold",
+      "body_bytes": 1207,
+      "spans": [
+        {
+          "name": "mcp.protocol.validate",
+          "traceId": "f74479c24c664ee09e66b44d5b98419f",
+          "spanId": "3678e5d978cd20cf",
+          "parentSpanId": "a4bc9cd173aef545",
+          "kind": 1,
+          "flags": 1,
+          "startTimeUnixNano": "1797225005685761315",
+          "endTimeUnixNano": "1797225005685805314",
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "name": "mcp.upstream.request",
+          "traceId": "f74479c24c664ee09e66b44d5b98419f",
+          "spanId": "d9a9dc90df431b14",
+          "parentSpanId": "a4bc9cd173aef545",
+          "kind": 3,
+          "flags": 1,
+          "startTimeUnixNano": "1797225005685921687",
+          "endTimeUnixNano": "1797225005686798524",
+          "status": {
+            "code": 2
+          }
+        },
+        {
+          "name": "mcp.gateway.respond",
+          "traceId": "f74479c24c664ee09e66b44d5b98419f",
+          "spanId": "39900e83209dfb1c",
+          "parentSpanId": "a4bc9cd173aef545",
+          "kind": 1,
+          "flags": 1,
+          "startTimeUnixNano": "1797225005686944896",
+          "endTimeUnixNano": "1797225005687071918",
+          "status": {
+            "code": 2
+          }
+        },
+        {
+          "name": "mcp.gateway.receive",
+          "traceId": "f74479c24c664ee09e66b44d5b98419f",
+          "spanId": "a4bc9cd173aef545",
+          "parentSpanId": "1234567890abcdef",
+          "kind": 2,
+          "flags": 1,
+          "startTimeUnixNano": "1797225005683482909",
+          "endTimeUnixNano": "1797225005687125910",
+          "status": {
+            "code": 2
+          }
+        }
+      ],
+      "released_by_test": true
+    },
+    {
+      "arrived_ns": 2727240498595,
+      "action": "confirm",
+      "body_bytes": 1207,
+      "spans": [
+        {
+          "name": "mcp.protocol.validate",
+          "traceId": "482195ba561a4ec9a6d9e050d040bfee",
+          "spanId": "acc9436db91c665c",
+          "parentSpanId": "7d7b02a8f47d3dc4",
+          "kind": 1,
+          "flags": 1,
+          "startTimeUnixNano": "1797225005689622643",
+          "endTimeUnixNano": "1797225005689652441",
+          "status": {
+            "code": 0
+          }
+        },
+        {
+          "name": "mcp.upstream.request",
+          "traceId": "482195ba561a4ec9a6d9e050d040bfee",
+          "spanId": "c74562230b858840",
+          "parentSpanId": "7d7b02a8f47d3dc4",
+          "kind": 3,
+          "flags": 1,
+          "startTimeUnixNano": "1797225005689716284",
+          "endTimeUnixNano": "1797225005690344983",
+          "status": {
+            "code": 2
+          }
+        },
+        {
+          "name": "mcp.gateway.respond",
+          "traceId": "482195ba561a4ec9a6d9e050d040bfee",
+          "spanId": "3531c06b545b2e05",
+          "parentSpanId": "7d7b02a8f47d3dc4",
+          "kind": 1,
+          "flags": 1,
+          "startTimeUnixNano": "1797225005690412643",
+          "endTimeUnixNano": "1797225005690498441",
+          "status": {
+            "code": 2
+          }
+        },
+        {
+          "name": "mcp.gateway.receive",
+          "traceId": "482195ba561a4ec9a6d9e050d040bfee",
+          "spanId": "7d7b02a8f47d3dc4",
+          "parentSpanId": "1234567890abcdef",
+          "kind": 2,
+          "flags": 1,
+          "startTimeUnixNano": "1797225005689593875",
+          "endTimeUnixNano": "1797225005690528340",
+          "status": {
+            "code": 2
+          }
+        }
+      ]
+    }
+  ]
+}

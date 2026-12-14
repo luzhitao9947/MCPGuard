@@ -1,0 +1,5 @@
+security=QUARANTINE tool=@registry/operations__add port=0 reason=definition_changed fingerprint=f75a76966cca3ea2fc0b454d6e3f2e010ed2c3f8714dd730e9bcf2e407c696f7
+security=DENY tool=operations__add reason=definition_quarantined
+security=QUARANTINE tool=@registry/documents__search port=0 reason=definition_changed fingerprint=e2a35c74444fe131164fc711afcc242a727cab02f4e9817166964f5a37587388
+security=DENY tool=documents__search reason=definition_quarantined
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0

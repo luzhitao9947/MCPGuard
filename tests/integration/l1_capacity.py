@@ -9,6 +9,7 @@ from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
 from random import Random
+import sqlite3
 from statistics import quantiles
 import tempfile
 from threading import BoundedSemaphore, Lock
@@ -28,7 +29,7 @@ from servers.documents import DocumentsHandler
 from servers.operations import OperationsHandler
 from tools.l1_checkpoints import MAX_OFFERS, OfferJournal, verify_journal
 from tools.s11_semantic_acceptance import require_result
-from tools.spool_accounting import reconcile
+from tools.spool_accounting import PREFIX, reconcile
 from tools.v2_soak import resource_sample
 from tools.v2_stream_experiment import digest, tree_hash
 from u3_multitool import approval
@@ -197,6 +198,8 @@ def window(binary, output, plan, settings, mode):
     output.mkdir()
     behavior = getattr(settings, "collector", None)
     reference = getattr(settings, "reference_23", None)
+    wire_limit = getattr(settings, "wire_bytes", None)
+    replay = None
     dispatch = []
     gate = Lock()
 
@@ -269,6 +272,10 @@ def window(binary, output, plan, settings, mode):
                 env.update(MCPGUARD_OTLP_SPOOL_EXPORT=settings.spool_export,
                            MCPGUARD_OTLP_SPOOL_WIRE_GROUPS=str(settings.wire_groups),
                            MCPGUARD_OTLP_SPOOL_WIRE_POLICY=settings.wire_policy)
+                if wire_limit is not None:
+                    collector.byte_limit, collector.epoch, collector.active, collector.peak = wire_limit, 1, 0, 0
+                    env.update(MCPGUARD_OTLP_SPOOL_WIRE_BYTES=str(wire_limit), MCPGUARD_OTLP_SPOOL_ROWS="128",
+                               MCPGUARD_OTLP_SPOOL_PAYLOAD_KIB="512", MCPGUARD_OTLP_SPOOL_DATABASE_KIB="2048")
             start_collector(collector, stack)
             env.update(MCPGUARD_OTLP_PORT=str(collector.server_port), MCPGUARD_OTLP_SPOOL=str(scratch / "spool.sqlite"),
                        MCPGUARD_OTLP_SPOOL_PROFILE=settings.telemetry)
@@ -288,7 +295,8 @@ def window(binary, output, plan, settings, mode):
             if settings.subscriptions:
                 env.update(MCPGUARD_SUBSCRIPTIONS="on", MCPGUARD_SUBSCRIPTION_SECONDS="120")
         upstreams = () if settings.full else (slow, fast)
-        port, pid = stack.enter_context(gateway_process(str(binary), *upstreams, env=env, include_pid=True))
+        first = stack.enter_context(ExitStack()) if behavior == "offline-restart" else stack
+        port, pid = first.enter_context(gateway_process(str(binary), *upstreams, env=env, include_pid=True))
         if settings.full:
             assert exchange(port, message("tools/list", "enroll"), {"Authorization": "Bearer " + ALPHA})[0] == 200
             for tool in tools:
@@ -298,9 +306,11 @@ def window(binary, output, plan, settings, mode):
                     identity = f"subscription-{i}"
                     acknowledged(stack.enter_context(listen(port, identity, token)), identity)
             dispatch.clear()
-        def telemetry_drained():
-            current = metrics(port)
-            if any(current[name] for name in TELEMETRY_PENDING):
+        def telemetry_drained(endpoint=port, offline=False):
+            current = metrics(endpoint)
+            if any(current[name] for name in TELEMETRY_PENDING if not (offline and name == PREFIX + "pending")):
+                return None
+            if wire_limit is not None and current[PREFIX + "inflight_groups"]:
                 return None
             if settings.telemetry != "off":
                 try:
@@ -311,7 +321,13 @@ def window(binary, output, plan, settings, mode):
                 delivered = current["mcpguard_telemetry_export_spans_delivered_total"]
                 if behavior:
                     delivered += current["mcpguard_telemetry_failed_batch_spans_total"]
-                if delivered != accounting["buffered"] - accounting["post_buffer_eviction"]:
+                if wire_limit is not None:
+                    delivered += current[PREFIX + "budget_spans_total"]
+                    if offline:
+                        if not current[PREFIX + "pending"]:
+                            return None
+                        return current
+                if delivered != accounting["buffered"] - accounting["post_buffer_eviction"] + current.get(PREFIX + "opening_spans_total", 0):
                     return None
             return current
 
@@ -364,10 +380,43 @@ def window(binary, output, plan, settings, mode):
         service_window = monotonic_ns() - start
         after = resource_sample(pid)
         if settings.telemetry != "off":
-            final = wait(telemetry_drained, seconds=36)
+            if behavior == "offline-restart":
+                final = wait(lambda: telemetry_drained(offline=True), seconds=36)
+                usage = resource_sample(pid)
+                first.close()
+                with closing(sqlite3.connect((scratch / "spool.sqlite").as_uri() + "?mode=ro", uri=True)) as db:
+                    ledger = db.execute("SELECT state,count(*),sum(spans),sum(critical_count) FROM batches "
+                                        "GROUP BY state ORDER BY state").fetchall()
+                write(output / "before-restart.json", ledger)
+                pending, = [r for r in ledger if r[0] == 0]
+                if any(r[0] == 1 for r in ledger) or pending[1] != final[PREFIX + "pending"]:
+                    raise ValueError("Spool changed between observation and shutdown")
+                with collector.lock:
+                    spent = collector.totals["total_bytes"]
+                    if spent != final[PREFIX + "export_body_bytes_total"] or spent > wire_limit or collector.active:
+                        raise ValueError("Unsettled export at shutdown")
+                    collector.epoch, collector.behavior = 2, "healthy"
+                resumed = {**env, "MCPGUARD_OTLP_SPOOL_WIRE_BYTES": str(wire_limit - spent)}
+                resumed.pop("MCPGUARD_TRACE_LOG")
+                restart = monotonic_ns()
+                port2, pid2 = stack.enter_context(gateway_process(str(binary), *upstreams, env=resumed, include_pid=True))
+                def replayed():
+                    current = telemetry_drained(port2)
+                    return current if current and current[PREFIX + "opening_spans_total"] == pending[2] else None
+                replay = wait(replayed, seconds=36)
+                replay_usage = resource_sample(pid2)
+                write(output / "replay-metrics.json", replay)
+            else:
+                final = wait(telemetry_drained, seconds=36)
+                if wire_limit is not None:
+                    usage = resource_sample(pid)
             drained_ns = monotonic_ns() - start
             with collector.lock:
-                assert final["mcpguard_telemetry_export_spans_delivered_total"] == collector.totals["confirmed_spans"]
+                delivered = "mcpguard_telemetry_export_spans_delivered_total"
+                assert final[delivered] + (replay[delivered] if replay else 0) == collector.totals["confirmed_spans"]
+                if wire_limit is not None:
+                    assert collector.totals["total_bytes"] <= wire_limit and collector.peak <= 1 and not collector.active
+                    collector.totals["peak_inflight"] = collector.peak
                 write(output / "collector.json", {**collector.totals, "digest_chain": collector.wire_hash.hexdigest()})
 
     rows.sort(key=lambda row: row["id"])
@@ -392,7 +441,13 @@ def window(binary, output, plan, settings, mode):
         if behavior:
             write(output / "batches.json", collector.history)
             summary["telemetry_drain_ns"] = drained_ns - service_window
-            summary["delivery"] = delivery_counts(collector.history, output / "timings.jsonl", rows, final, bool(reference))
+            summary["delivery"] = delivery_counts(collector.history, output / "timings.jsonl", rows, final, bool(reference), replay)
+            if wire_limit is not None:
+                summary["resources"]["drained"] = usage
+                if replay is not None:
+                    summary["resources"]["replay"] = replay_usage
+                    summary["replay_ns"] = drained_ns - (restart - start)
+                    summary["replay_wire_limit"] = wire_limit - spent
     summary["slot_observation_ns"] = service_window
     budgets = (("documents", settings.slow_slots), ("operations", settings.fast_slots))
     for route, limit in (() if reference else budgets):
@@ -432,6 +487,8 @@ def run(settings, output):
     output.mkdir()
     write(output / "plan.json", plan)
     design = {key: value for key, value in vars(settings).items() if key not in {"output", "gateway"}}
+    if design.get("wire_bytes") is None:
+        design.pop("wire_bytes", None)
     design.update(plan_sha256=digest(output / "plan.json"), gateway_sha256=digest(binary),
                   source_tree_sha256=tree_hash(), runner_sha256=digest(Path(__file__)))
     if getattr(settings, "collector", None):
@@ -471,11 +528,12 @@ if __name__ == "__main__":
                      default=["fast", "slow", "fast", "catalog"])
     cli.add_argument("--full", action="store_true")
     cli.add_argument("--telemetry", choices=("off", "structure", "diagnostic", "boundary"), default="off")
-    cli.add_argument("--collector", choices=("healthy", "slow", "intermittent", "outage"),
-                     help="audit delivery with immediate replies, 80 ms delay, every fourth refusal or middle-half outage")
+    cli.add_argument("--collector", choices=("healthy", "slow", "intermittent", "outage", "offline-restart"),
+                     help="immediate, delayed, every fourth refusal, middle-half outage or loss of replies until restart")
     cli.add_argument("--spool-export", choices=("sync", "async"))
     cli.add_argument("--wire-groups", type=int, choices=range(1, 9))
     cli.add_argument("--wire-policy", choices=("fixed", "critical-single"))
+    cli.add_argument("--wire-bytes", type=int, help="hard cap on all metered OTLP bodies, including setup and replay")
     cli.add_argument("--reference-23", metavar="SHA256", help="pinned 2.3 telemetry control without slot and upload counters")
     cli.add_argument("--subscriptions", action="store_true")
     cli.add_argument("--require-complete", action="store_true", help="require all planned successes and cancellations")
@@ -490,6 +548,11 @@ if __name__ == "__main__":
         ("fault-delay-ms", 0, 0, 500)):
         cli.add_argument("--" + name, type=int, default=default, choices=range(minimum, maximum + 1), metavar=f"{minimum}..{maximum}")
     options = cli.parse_args()
+    if options.wire_bytes is not None and (not 0 <= options.wire_bytes <= 4294967295 or
+            not options.collector or options.reference_23):
+        cli.error("--wire-bytes requires a current measured collector and a limit in 0..4294967295")
+    if options.collector == "offline-restart" and (not options.wire_bytes or options.subscriptions or options.fixed_concurrency):
+        cli.error("offline-restart requires a positive wire cap and scheduled arrivals without subscriptions")
     if options.collector:
         if options.telemetry == "off" or (options.collector == "outage" and options.fixed_concurrency):
             cli.error("collector profiles require telemetry and an outage requires scheduled arrivals")

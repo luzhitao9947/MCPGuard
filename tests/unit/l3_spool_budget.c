@@ -53,7 +53,7 @@ static struct spool_ingest group(int size, bool important)
     assert(!json_object_array_add(spans, item));
     size_t bytes = 0;
     assert(json_object_to_json_string_length(spans, JSON_C_TO_STRING_PLAIN, &bytes));
-    return (struct spool_ingest){spans, important, bytes};
+    return (struct spool_ingest){spans, important, bytes, important ? 1U : 0U};
 }
 
 static void full_window(unsigned width)

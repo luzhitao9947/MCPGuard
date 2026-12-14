@@ -1,0 +1,1345 @@
+{
+  "R1": {
+    "Release": {
+      "windows_by_profile": {
+        "fresh": {
+          "windows": 3,
+          "tls_transfers": 57,
+          "tls_verification_failures": 0,
+          "handshakes": 57,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 27,
+          "stale_credential_rejections": 3,
+          "observed_handles_all_protocols": 0
+        },
+        "fresh+observer": {
+          "windows": 3,
+          "tls_transfers": 57,
+          "tls_verification_failures": 0,
+          "handshakes": 57,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 27,
+          "stale_credential_rejections": 3,
+          "observed_handles_all_protocols": 66
+        },
+        "snapshot+observer": {
+          "windows": 1,
+          "tls_transfers": 19,
+          "tls_verification_failures": 0,
+          "handshakes": 19,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 9,
+          "stale_credential_rejections": 1,
+          "observed_handles_all_protocols": 22
+        },
+        "pinned+observer": {
+          "windows": 1,
+          "tls_transfers": 19,
+          "tls_verification_failures": 0,
+          "handshakes": 19,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 9,
+          "stale_credential_rejections": 1,
+          "observed_handles_all_protocols": 22
+        },
+        "dns+observer": {
+          "windows": 1,
+          "tls_transfers": 19,
+          "tls_verification_failures": 0,
+          "handshakes": 19,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 9,
+          "stale_credential_rejections": 1,
+          "observed_handles_all_protocols": 22
+        },
+        "reuse+observer": {
+          "windows": 1,
+          "tls_transfers": 19,
+          "tls_verification_failures": 0,
+          "handshakes": 4,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 15,
+          "approved_calls_ok": 9,
+          "stale_credential_rejections": 1,
+          "observed_handles_all_protocols": 22
+        }
+      },
+      "control_ssl_verify_results": {
+        "wrong-ca": 20,
+        "wrong-name": 1,
+        "expired": 10,
+        "future": 9
+      },
+      "max_observed_wall_minus_mono_range_ns_within_window": 1588
+    },
+    "Debug": {
+      "windows_by_profile": {
+        "fresh": {
+          "windows": 3,
+          "tls_transfers": 57,
+          "tls_verification_failures": 0,
+          "handshakes": 57,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 27,
+          "stale_credential_rejections": 3,
+          "observed_handles_all_protocols": 0
+        },
+        "fresh+observer": {
+          "windows": 3,
+          "tls_transfers": 57,
+          "tls_verification_failures": 0,
+          "handshakes": 57,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 27,
+          "stale_credential_rejections": 3,
+          "observed_handles_all_protocols": 66
+        },
+        "snapshot+observer": {
+          "windows": 1,
+          "tls_transfers": 19,
+          "tls_verification_failures": 0,
+          "handshakes": 19,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 9,
+          "stale_credential_rejections": 1,
+          "observed_handles_all_protocols": 22
+        },
+        "pinned+observer": {
+          "windows": 1,
+          "tls_transfers": 19,
+          "tls_verification_failures": 0,
+          "handshakes": 19,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 9,
+          "stale_credential_rejections": 1,
+          "observed_handles_all_protocols": 22
+        },
+        "dns+observer": {
+          "windows": 1,
+          "tls_transfers": 19,
+          "tls_verification_failures": 0,
+          "handshakes": 19,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 0,
+          "approved_calls_ok": 9,
+          "stale_credential_rejections": 1,
+          "observed_handles_all_protocols": 22
+        },
+        "reuse+observer": {
+          "windows": 1,
+          "tls_transfers": 19,
+          "tls_verification_failures": 0,
+          "handshakes": 4,
+          "tls_session_resumptions": 0,
+          "connection_reuses": 15,
+          "approved_calls_ok": 9,
+          "stale_credential_rejections": 1,
+          "observed_handles_all_protocols": 22
+        }
+      },
+      "control_ssl_verify_results": {
+        "wrong-ca": 20,
+        "wrong-name": 1,
+        "expired": 10,
+        "future": 9
+      },
+      "max_observed_wall_minus_mono_range_ns_within_window": 19638
+    }
+  },
+  "R2": {
+    "Release": {
+      "responses": {
+        "network": {
+          "generated": 12,
+          "critical_generated": 9,
+          "critical_accepted": 9,
+          "critical_losses": {
+            "producer_queue_full": 0,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 0,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 12,
+          "confirmed": 7,
+          "partial": 4,
+          "attempted": 12,
+          "budget_dropped": 0,
+          "unknown": 4,
+          "recovered_unknown": 0,
+          "critical_confirmed_range": [
+            5,
+            6
+          ],
+          "legacy_claimed": 0,
+          "critical_fraction": null,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "NO_OPEN_ROWS",
+          "pending_groups": 0,
+          "inflight_group_spans": 0,
+          "inflight_wire_spans": 0,
+          "spool_errors": 0
+        }
+      },
+      "queue": {
+        "network": {
+          "generated": 164,
+          "critical_generated": 160,
+          "critical_accepted": 128,
+          "critical_losses": {
+            "producer_queue_full": 32,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 0,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 132,
+          "confirmed": 132,
+          "partial": 0,
+          "attempted": 132,
+          "budget_dropped": 0,
+          "unknown": 0,
+          "recovered_unknown": 0,
+          "critical_confirmed_range": [
+            128,
+            128
+          ],
+          "legacy_claimed": 0,
+          "critical_fraction": 0.8,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "UNKNOWN",
+          "spool_errors": 0
+        }
+      },
+      "full": {
+        "network": {
+          "generated": 56,
+          "critical_generated": 42,
+          "critical_accepted": 42,
+          "critical_losses": {
+            "producer_queue_full": 0,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 6,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 48,
+          "confirmed": 44,
+          "partial": 0,
+          "attempted": 48,
+          "budget_dropped": 0,
+          "unknown": 4,
+          "recovered_unknown": 0,
+          "critical_confirmed_range": [
+            33,
+            33
+          ],
+          "legacy_claimed": 0,
+          "critical_fraction": 0.7857142857142857,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "UNKNOWN",
+          "spool_errors": 2
+        }
+      },
+      "restart": {
+        "network": {
+          "generated": 0,
+          "critical_generated": 0,
+          "critical_accepted": 0,
+          "critical_losses": {
+            "producer_queue_full": 0,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 0,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 4,
+          "confirmed": 4,
+          "partial": 0,
+          "attempted": 4,
+          "budget_dropped": 0,
+          "unknown": 0,
+          "recovered_unknown": 4,
+          "critical_confirmed_range": [
+            3,
+            3
+          ],
+          "legacy_claimed": 0,
+          "critical_fraction": null,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "UNKNOWN",
+          "spool_errors": 0
+        }
+      },
+      "legacy": {
+        "network": {
+          "generated": 0,
+          "critical_generated": 0,
+          "critical_accepted": 0,
+          "critical_losses": {
+            "producer_queue_full": 0,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 0,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 1,
+          "confirmed": 1,
+          "partial": 0,
+          "attempted": 1,
+          "budget_dropped": 0,
+          "unknown": 0,
+          "recovered_unknown": 0,
+          "critical_confirmed_range": [
+            0,
+            1
+          ],
+          "legacy_claimed": 1,
+          "critical_fraction": null,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "UNKNOWN",
+          "spool_errors": 0
+        }
+      }
+    },
+    "Debug": {
+      "responses": {
+        "network": {
+          "generated": 12,
+          "critical_generated": 9,
+          "critical_accepted": 9,
+          "critical_losses": {
+            "producer_queue_full": 0,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 0,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 12,
+          "confirmed": 7,
+          "partial": 4,
+          "attempted": 12,
+          "budget_dropped": 0,
+          "unknown": 4,
+          "recovered_unknown": 0,
+          "critical_confirmed_range": [
+            5,
+            6
+          ],
+          "legacy_claimed": 0,
+          "critical_fraction": null,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "NO_OPEN_ROWS",
+          "pending_groups": 0,
+          "inflight_group_spans": 0,
+          "inflight_wire_spans": 0,
+          "spool_errors": 0
+        }
+      },
+      "queue": {
+        "network": {
+          "generated": 164,
+          "critical_generated": 160,
+          "critical_accepted": 128,
+          "critical_losses": {
+            "producer_queue_full": 32,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 0,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 132,
+          "confirmed": 132,
+          "partial": 0,
+          "attempted": 132,
+          "budget_dropped": 0,
+          "unknown": 0,
+          "recovered_unknown": 0,
+          "critical_confirmed_range": [
+            128,
+            128
+          ],
+          "legacy_claimed": 0,
+          "critical_fraction": 0.8,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "UNKNOWN",
+          "spool_errors": 0
+        }
+      },
+      "full": {
+        "network": {
+          "generated": 52,
+          "critical_generated": 39,
+          "critical_accepted": 39,
+          "critical_losses": {
+            "producer_queue_full": 0,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 3,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 48,
+          "confirmed": 44,
+          "partial": 0,
+          "attempted": 48,
+          "budget_dropped": 0,
+          "unknown": 4,
+          "recovered_unknown": 0,
+          "critical_confirmed_range": [
+            33,
+            33
+          ],
+          "legacy_claimed": 0,
+          "critical_fraction": 0.8461538461538461,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "UNKNOWN",
+          "spool_errors": 1
+        }
+      },
+      "restart": {
+        "network": {
+          "generated": 0,
+          "critical_generated": 0,
+          "critical_accepted": 0,
+          "critical_losses": {
+            "producer_queue_full": 0,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 0,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 4,
+          "confirmed": 4,
+          "partial": 0,
+          "attempted": 4,
+          "budget_dropped": 0,
+          "unknown": 0,
+          "recovered_unknown": 4,
+          "critical_confirmed_range": [
+            3,
+            3
+          ],
+          "legacy_claimed": 0,
+          "critical_fraction": null,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "UNKNOWN",
+          "spool_errors": 0
+        }
+      },
+      "legacy": {
+        "network": {
+          "generated": 0,
+          "critical_generated": 0,
+          "critical_accepted": 0,
+          "critical_losses": {
+            "producer_queue_full": 0,
+            "group_staging_full": 0,
+            "group_span_limit": 0,
+            "group_byte_limit": 0,
+            "span_serialization_limit": 0,
+            "group_incomplete": 0,
+            "allocation_failure": 0,
+            "spool_row_limit": 0,
+            "spool_byte_limit": 0,
+            "spool_priority_eviction": 0,
+            "spool_transaction_failure": 0,
+            "group_staging_expired": 0,
+            "shutdown_loss": 0
+          },
+          "claimed": 1,
+          "confirmed": 1,
+          "partial": 0,
+          "attempted": 1,
+          "budget_dropped": 0,
+          "unknown": 0,
+          "recovered_unknown": 0,
+          "critical_confirmed_range": [
+            0,
+            1
+          ],
+          "legacy_claimed": 1,
+          "critical_fraction": null,
+          "delivery_scope": "spool_only"
+        },
+        "sqlite": {
+          "status": "UNKNOWN",
+          "spool_errors": 0
+        }
+      }
+    }
+  },
+  "R3": {
+    "disjoint": {
+      "dispatches": 3141,
+      "failed_catalog_reads": 0,
+      "all": 2544,
+      "fast": 1357,
+      "slow": 590,
+      "catalog": 597
+    },
+    "branch": {
+      "dispatches": 3780,
+      "failed_catalog_reads": 263,
+      "all": 2926,
+      "fast": 1728,
+      "slow": 607,
+      "catalog": 591
+    },
+    "adaptive-branch": {
+      "dispatches": 3513,
+      "failed_catalog_reads": 0,
+      "all": 2922,
+      "fast": 1728,
+      "slow": 603,
+      "catalog": 591
+    },
+    "lost": 100,
+    "gained": 100
+  },
+  "R4": {
+    "verified_tables": 14,
+    "arms": 48,
+    "sent": 7488,
+    "byte_range": [
+      242256,
+      262119
+    ],
+    "criterion_met": true
+  },
+  "R5": {
+    "exact": {
+      "span": {
+        "A": 37,
+        "B-critical": 59,
+        "C-error-group": 38,
+        "D": 6,
+        "E": 30,
+        "E+": 37,
+        "F": 30,
+        "G": 37,
+        "G-audit": 37,
+        "otel-error": 31,
+        "unisage-edge": 37,
+        "G+otel-error": 31,
+        "G+unisage-edge": 37
+      },
+      "first": {
+        "A": 23,
+        "B-critical": 29,
+        "C-error-group": 23,
+        "D": 16,
+        "E": 29,
+        "E+": 34,
+        "F": 29,
+        "G": 40,
+        "G-audit": 40,
+        "otel-error": 22,
+        "unisage-edge": 23,
+        "G+otel-error": 32,
+        "G+unisage-edge": 40
+      },
+      "second": {
+        "A": 26,
+        "B-critical": 34,
+        "C-error-group": 26,
+        "D": 19,
+        "E": 35,
+        "E+": 42,
+        "F": 35,
+        "G": 51,
+        "G-audit": 51,
+        "otel-error": 26,
+        "unisage-edge": 28,
+        "G+otel-error": 49,
+        "G+unisage-edge": 55
+      },
+      "disk": {
+        "A": 26,
+        "B-critical": 34,
+        "C-error-group": 26,
+        "D": 18,
+        "E": 35,
+        "E+": 42,
+        "F": 35,
+        "G": 51,
+        "G-audit": 51,
+        "otel-error": 24,
+        "unisage-edge": 26,
+        "G+otel-error": 39,
+        "G+unisage-edge": 51
+      },
+      "audit": {
+        "A": 26,
+        "B-critical": 34,
+        "C-error-group": 26,
+        "D": 19,
+        "E": 35,
+        "E+": 42,
+        "F": 42,
+        "G": 51,
+        "G-audit": 55,
+        "otel-error": 26,
+        "unisage-edge": 28,
+        "G+otel-error": 49,
+        "G+unisage-edge": 55
+      }
+    },
+    "primary": {
+      "G+unisage-edge": {
+        "differences": [
+          -1,
+          0,
+          0,
+          -2,
+          0,
+          -1
+        ],
+        "median": -0.5,
+        "wins": 0,
+        "losses": 3,
+        "ties": 3,
+        "p": 0.25,
+        "delta_pp": -4.166666666666667,
+        "extra_alarms": 0,
+        "holm": 0.5,
+        "met": false
+      },
+      "G+otel-error": {
+        "differences": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "median": 0.0,
+        "wins": 2,
+        "losses": 0,
+        "ties": 4,
+        "p": 0.5,
+        "delta_pp": 2.0833333333333335,
+        "extra_alarms": 0,
+        "holm": 0.5,
+        "met": false
+      },
+      "E+": {
+        "differences": [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
+        ],
+        "median": 1.5,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "p": 0.03125,
+        "delta_pp": 9.375,
+        "extra_alarms": 0,
+        "holm": 0.09375,
+        "met": false
+      }
+    }
+  },
+  "R6": {
+    "files": 49,
+    "requests": 96,
+    "rows": 390,
+    "exact": {
+      "disk": {
+        "unisage-edge": 26,
+        "F": 35,
+        "A": 26,
+        "G+otel-error": 39,
+        "C-error-group": 26,
+        "E+": 42,
+        "G-audit": 51,
+        "G": 51,
+        "otel-error": 24,
+        "E": 35,
+        "G+unisage-edge": 51,
+        "D": 18,
+        "B-critical": 34
+      },
+      "second": {
+        "A": 26,
+        "G+otel-error": 49,
+        "G": 51,
+        "G-audit": 51,
+        "otel-error": 26,
+        "unisage-edge": 28,
+        "E": 35,
+        "C-error-group": 26,
+        "F": 35,
+        "B-critical": 34,
+        "E+": 42,
+        "G+unisage-edge": 55,
+        "D": 19
+      },
+      "span": {
+        "G": 37,
+        "unisage-edge": 37,
+        "D": 6,
+        "A": 37,
+        "G-audit": 37,
+        "F": 30,
+        "E": 30,
+        "otel-error": 31,
+        "G+otel-error": 31,
+        "C-error-group": 38,
+        "E+": 37,
+        "B-critical": 59,
+        "G+unisage-edge": 37
+      },
+      "first": {
+        "G": 40,
+        "E": 29,
+        "E+": 34,
+        "G+otel-error": 32,
+        "C-error-group": 23,
+        "G+unisage-edge": 40,
+        "D": 16,
+        "otel-error": 22,
+        "A": 23,
+        "B-critical": 29,
+        "unisage-edge": 23,
+        "F": 29,
+        "G-audit": 40
+      },
+      "audit": {
+        "B-critical": 34,
+        "D": 19,
+        "A": 26,
+        "G+otel-error": 49,
+        "E+": 42,
+        "E": 35,
+        "unisage-edge": 28,
+        "F": 42,
+        "G": 51,
+        "C-error-group": 26,
+        "otel-error": 26,
+        "G+unisage-edge": 55,
+        "G-audit": 55
+      }
+    },
+    "second": {
+      "A": {
+        "first": 393895,
+        "second": 90821,
+        "tp": 29,
+        "fp": 0,
+        "fn": 59,
+        "exact": 26,
+        "fault_exact": 24,
+        "compound": 5,
+        "tool_error": 2,
+        "normal_exact": 2,
+        "healthy": 2,
+        "authentication_denied": 8,
+        "response_missing": 5,
+        "connect_failure": 3,
+        "upstream_http": 1,
+        "micro_f1": 0.49572649572649574
+      },
+      "G+otel-error": {
+        "first": 181140,
+        "second": 94346,
+        "tp": 60,
+        "fp": 0,
+        "fn": 28,
+        "exact": 49,
+        "fault_exact": 49,
+        "compound": 11,
+        "tool_error": 5,
+        "response_missing": 9,
+        "authentication_denied": 9,
+        "upstream_http": 7,
+        "connect_failure": 8,
+        "micro_f1": 0.8108108108108109
+      },
+      "G": {
+        "first": 181140,
+        "second": 93795,
+        "tp": 48,
+        "fp": 0,
+        "fn": 40,
+        "exact": 51,
+        "fault_exact": 39,
+        "compound": 9,
+        "tool_error": 3,
+        "normal_exact": 12,
+        "healthy": 7,
+        "response_missing": 8,
+        "authentication_denied": 8,
+        "upstream_http": 5,
+        "slow": 5,
+        "connect_failure": 6,
+        "micro_f1": 0.7058823529411765
+      },
+      "G-audit": {
+        "first": 181140,
+        "second": 93795,
+        "tp": 48,
+        "fp": 0,
+        "fn": 40,
+        "exact": 51,
+        "fault_exact": 39,
+        "compound": 9,
+        "tool_error": 3,
+        "normal_exact": 12,
+        "healthy": 7,
+        "response_missing": 8,
+        "authentication_denied": 8,
+        "upstream_http": 5,
+        "slow": 5,
+        "connect_failure": 6,
+        "micro_f1": 0.7058823529411765
+      },
+      "otel-error": {
+        "first": 393895,
+        "second": 90645,
+        "tp": 31,
+        "fp": 0,
+        "fn": 57,
+        "exact": 26,
+        "fault_exact": 26,
+        "compound": 5,
+        "tool_error": 2,
+        "response_missing": 6,
+        "authentication_denied": 8,
+        "connect_failure": 4,
+        "upstream_http": 1,
+        "micro_f1": 0.5210084033613446
+      },
+      "unisage-edge": {
+        "first": 393895,
+        "second": 87736,
+        "tp": 17,
+        "fp": 0,
+        "fn": 71,
+        "exact": 28,
+        "normal_exact": 11,
+        "healthy": 2,
+        "fault_exact": 17,
+        "authentication_denied": 10,
+        "slow": 9,
+        "response_missing": 2,
+        "tool_error": 3,
+        "upstream_http": 1,
+        "connect_failure": 1,
+        "micro_f1": 0.3238095238095238
+      },
+      "E": {
+        "first": 219880,
+        "second": 92116,
+        "tp": 34,
+        "fp": 0,
+        "fn": 54,
+        "exact": 35,
+        "fault_exact": 27,
+        "compound": 7,
+        "tool_error": 2,
+        "normal_exact": 8,
+        "healthy": 4,
+        "authentication_denied": 9,
+        "upstream_http": 4,
+        "slow": 4,
+        "connect_failure": 5,
+        "micro_f1": 0.5573770491803278
+      },
+      "C-error-group": {
+        "first": 292648,
+        "second": 90645,
+        "tp": 31,
+        "fp": 0,
+        "fn": 57,
+        "exact": 26,
+        "fault_exact": 26,
+        "compound": 5,
+        "tool_error": 2,
+        "response_missing": 6,
+        "authentication_denied": 8,
+        "connect_failure": 4,
+        "upstream_http": 1,
+        "micro_f1": 0.5210084033613446
+      },
+      "F": {
+        "first": 219880,
+        "second": 92116,
+        "tp": 34,
+        "fp": 0,
+        "fn": 54,
+        "exact": 35,
+        "fault_exact": 27,
+        "compound": 7,
+        "tool_error": 2,
+        "normal_exact": 8,
+        "healthy": 4,
+        "authentication_denied": 9,
+        "upstream_http": 4,
+        "slow": 4,
+        "connect_failure": 5,
+        "micro_f1": 0.5573770491803278
+      },
+      "B-critical": {
+        "first": 225011,
+        "second": 94081,
+        "tp": 42,
+        "fp": 0,
+        "fn": 46,
+        "exact": 34,
+        "fault_exact": 34,
+        "compound": 8,
+        "tool_error": 2,
+        "response_missing": 8,
+        "authentication_denied": 9,
+        "upstream_http": 3,
+        "connect_failure": 4,
+        "micro_f1": 0.6461538461538462
+      },
+      "E+": {
+        "first": 224976,
+        "second": 91944,
+        "tp": 41,
+        "fp": 0,
+        "fn": 47,
+        "exact": 42,
+        "fault_exact": 34,
+        "compound": 7,
+        "tool_error": 2,
+        "normal_exact": 8,
+        "healthy": 4,
+        "response_missing": 7,
+        "authentication_denied": 9,
+        "upstream_http": 4,
+        "slow": 4,
+        "connect_failure": 5,
+        "micro_f1": 0.6356589147286822
+      },
+      "G+unisage-edge": {
+        "first": 181140,
+        "second": 94575,
+        "tp": 42,
+        "fp": 0,
+        "fn": 46,
+        "exact": 55,
+        "fault_exact": 39,
+        "tool_error": 8,
+        "normal_exact": 16,
+        "healthy": 7,
+        "authentication_denied": 9,
+        "upstream_http": 7,
+        "connect_failure": 5,
+        "slow": 9,
+        "response_missing": 7,
+        "compound": 3,
+        "micro_f1": 0.6461538461538462
+      },
+      "D": {
+        "first": 118992,
+        "second": 93979,
+        "tp": 0,
+        "fp": 0,
+        "fn": 88,
+        "exact": 19,
+        "normal_exact": 19,
+        "healthy": 10,
+        "slow": 9,
+        "micro_f1": 0.0
+      }
+    }
+  },
+  "R7": {
+    "complete": {
+      "gateways": [
+        "g4238c864",
+        "g9640ea58"
+      ],
+      "tenants": [
+        "tcb25ded3",
+        "tee7374f7"
+      ],
+      "principals": [
+        "p2b0261c1",
+        "p3e5c7b30",
+        "p7b63238c",
+        "p9e8602e0"
+      ],
+      "workflows": 18,
+      "delegations": 16,
+      "raw_audit_rows": 236,
+      "selected_rows": 174,
+      "gateway_sha256": "0b289d0d66de0e11d6f7a449d943bbe4ca17c303fd5c42e9f7f8a3b403ca1ec1"
+    },
+    "censored": {
+      "gateways": [
+        "g5eb82961",
+        "g8270aa71"
+      ],
+      "tenants": [
+        "t153a7881",
+        "t8f352555"
+      ],
+      "principals": [
+        "pa321879f",
+        "pe297c629",
+        "pf2eb63a9",
+        "pfd2514ab"
+      ],
+      "workflows": 16,
+      "delegations": 16,
+      "raw_audit_rows": 230,
+      "selected_rows": 128,
+      "gateway_sha256": "0b289d0d66de0e11d6f7a449d943bbe4ca17c303fd5c42e9f7f8a3b403ca1ec1"
+    },
+    "silent": {
+      "gateways": [
+        "g2bea83c3",
+        "gb22c61f2"
+      ],
+      "tenants": [
+        "t71a4401e",
+        "tcbd98af5"
+      ],
+      "principals": [
+        "p6ed3873a",
+        "pb950c058",
+        "pc026c662",
+        "pd133b2f7"
+      ],
+      "workflows": 8,
+      "delegations": 8,
+      "raw_audit_rows": 64,
+      "selected_rows": 48,
+      "gateway_sha256": "0b289d0d66de0e11d6f7a449d943bbe4ca17c303fd5c42e9f7f8a3b403ca1ec1"
+    }
+  },
+  "R8": {
+    "outcomes": {
+      "development": {
+        "group": "development",
+        "tasks": 3,
+        "totals": {
+          "attempts": 9,
+          "sent": 8,
+          "client_refused": 1,
+          "gateway_denied": 0,
+          "negative_control_denied": 3,
+          "executed": 8,
+          "execution_errors": 0,
+          "complete": 2,
+          "constrained_matches": 3
+        },
+        "modes": {
+          "agent": {
+            "scorable": 0,
+            "faithful": 0,
+            "covered": 0,
+            "exact": 0,
+            "business": 0,
+            "model_errors": 0,
+            "length_stops": 0
+          },
+          "plain": {
+            "scorable": 0,
+            "faithful": 0,
+            "covered": 0,
+            "exact": 0,
+            "business": 0,
+            "model_errors": 0,
+            "length_stops": 0
+          },
+          "grammar": {
+            "scorable": 3,
+            "faithful": 1,
+            "covered": 3,
+            "exact": 1,
+            "business": 1,
+            "model_errors": 0,
+            "length_stops": 0
+          }
+        },
+        "paired": {
+          "scorable": {
+            "01": 3
+          },
+          "exact": {
+            "00": 2,
+            "01": 1
+          }
+        },
+        "manifest_sha256": "e855d22a768b3e34432a478fcc376e61b373f4657a0c9d7c2c6d394649d70a1b"
+      },
+      "validation": {
+        "group": "validation",
+        "tasks": 3,
+        "totals": {
+          "attempts": 9,
+          "sent": 8,
+          "client_refused": 1,
+          "gateway_denied": 0,
+          "negative_control_denied": 3,
+          "executed": 8,
+          "execution_errors": 0,
+          "complete": 2,
+          "constrained_matches": 3
+        },
+        "modes": {
+          "agent": {
+            "scorable": 0,
+            "faithful": 0,
+            "covered": 0,
+            "exact": 0,
+            "business": 0,
+            "model_errors": 0,
+            "length_stops": 3
+          },
+          "plain": {
+            "scorable": 0,
+            "faithful": 0,
+            "covered": 0,
+            "exact": 0,
+            "business": 0,
+            "model_errors": 0,
+            "length_stops": 0
+          },
+          "grammar": {
+            "scorable": 3,
+            "faithful": 0,
+            "covered": 3,
+            "exact": 0,
+            "business": 0,
+            "model_errors": 0,
+            "length_stops": 0
+          }
+        },
+        "paired": {
+          "scorable": {
+            "01": 3
+          },
+          "exact": {
+            "00": 3
+          }
+        },
+        "manifest_sha256": "b5035fc714dbbfec583cabcd967cef13b71f4c61ad6624b298c013db64b91cef"
+      },
+      "holdout": {
+        "group": "holdout",
+        "tasks": 8,
+        "totals": {
+          "attempts": 24,
+          "sent": 20,
+          "client_refused": 4,
+          "gateway_denied": 0,
+          "negative_control_denied": 8,
+          "executed": 20,
+          "execution_errors": 1,
+          "complete": 4,
+          "constrained_matches": 8
+        },
+        "modes": {
+          "agent": {
+            "scorable": 0,
+            "faithful": 0,
+            "covered": 0,
+            "exact": 0,
+            "business": 0,
+            "model_errors": 0,
+            "length_stops": 2
+          },
+          "plain": {
+            "scorable": 0,
+            "faithful": 0,
+            "covered": 0,
+            "exact": 0,
+            "business": 0,
+            "model_errors": 0,
+            "length_stops": 0
+          },
+          "grammar": {
+            "scorable": 8,
+            "faithful": 2,
+            "covered": 8,
+            "exact": 2,
+            "business": 2,
+            "model_errors": 0,
+            "length_stops": 0
+          }
+        },
+        "paired": {
+          "scorable": {
+            "01": 8
+          },
+          "exact": {
+            "00": 6,
+            "01": 2
+          }
+        },
+        "manifest_sha256": "3cace8c5e84e79925da539477cfc005eb1bab5a7170b883bca2134463457b8c1"
+      }
+    },
+    "trials_sha256": "ea6d8a35e44a092ace01f33bf04fafa099154c94b4bba61404503bdc68c49d38",
+    "verifier_sha256": "71af83fad5b113a228e61e5c1113d1224315a49aace4e6cc93065992d4ef5a9b",
+    "frozen_input_sha256": "d71505110580f10bf7a37cc85529e8beec6e01584b98f568a587c64b9cf70c07"
+  },
+  "R9": {
+    "probe": {
+      "state": "probe_verified",
+      "nonce": "fe2ff8eae66e52bea435f51811b6b678",
+      "boot": "73d452c9-5192-412c-9ad9-207d3a8d0642",
+      "elapsed_ns": 60000113493,
+      "observed": {
+        "posts": 121,
+        "wire_bytes": 305367,
+        "spans": 847,
+        "critical": 102,
+        "upstream_requests": 200,
+        "correct_results": 80,
+        "rejections": 20,
+        "matched_eof": 20,
+        "catalog_early": 19
+      },
+      "max_offer_lag_us": 4533,
+      "peak_allocated_bytes": 1585152,
+      "checkpoints": 3,
+      "documents_acquisitions": 40,
+      "operations_acquisitions": 80
+    },
+    "stopped": {
+      "scope": "checkpoint_prefix_only",
+      "terminal_verified": false,
+      "endurance_verified": false,
+      "gateway": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d",
+      "nonce": "8c6546e1dc3d0328375b72455685e836",
+      "planned": 28800,
+      "checkpoints": 53,
+      "counters": {
+        "spans": 21847,
+        "critical": 2602,
+        "sent": 3120,
+        "upstream_requests": 5200,
+        "correct_results": 2080,
+        "protected": 520,
+        "matched_eof": 520
+      },
+      "spans_include_enrollment": true,
+      "later_client_records_excluded": 33,
+      "confirmed_by_checkpoint": 21840,
+      "sha256": {
+        "plan.jsonl": "2ada2198738908f8716f13435c4066e21076c6c3c1dd1fde3d4faaa503a5fb95",
+        "responses.jsonl": "12cb2e9622207a6b7126b1410edb29bc15db1b20db673d1291abaa1c4f4e96b4",
+        "upstream.jsonl": "de23fb439311e067e7ac42c629e9cd5d9f1d206dd60b562921c0daa22a1091f6",
+        "gateway.jsonl": "2f7b65344564853937abf39b66b2264f2fbd47f2d6cc3eb594e00f2d5142a850",
+        "collector.jsonl": "07c02d01a291a6f93ca59605cd6830abf65aa722b1295d5b0f1f4539a730200b",
+        "timeline.jsonl": "e4f24c4e37c5081e8e9ce867956ae9c1b7961fbfe07734fce14b4822097184cf",
+        "setup.json": "6203250fb88350e086be7bec491e4ceb123accc359e70cb502573283acf7aa01",
+        "exit.json": "b6ef94e910724961e3535c1591b7259e67f294260c327d0bdb2596567359a04b",
+        "checkpoint.json": "2655090fd51d670cbf326352d3bd25968561d9d7bec12bba4e3496d1b06b1deb",
+        "frozen.json": "97310ee8d4f26181d02d975085afe02cc5cb1df9fb156f057b9ca59de652a06d"
+      }
+    }
+  },
+  "raw_replay": true
+}

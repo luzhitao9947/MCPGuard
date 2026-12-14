@@ -1,0 +1,28 @@
+security=QUARANTINE tool=@registry/documents__search port=0 reason=definition_changed fingerprint=215b0fdacad514205ff99b21880acba5af9397f3c34676a2a77a6eb9e3b55725
+security=DENY tool=documents__search reason=definition_quarantined
+security=QUARANTINE tool=@registry/operations__add port=0 reason=definition_changed fingerprint=4d0a20f75854d03ffd84f8ff45ad856c701e3769a47484957c7d9c6cfab9c8c8
+security=DENY tool=operations__add reason=definition_quarantined
+security=ALLOW tool=operations__add reason=approved_definition
+telemetry=otlp_export_failed
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=documents__search reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+security=ALLOW tool=operations__add reason=approved_definition
+request=cancelled count=4 queued=0
+telemetry=summary queue_dropped=0 export_failures=5 otlp_backoff_dropped=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+{"policy": "disjoint", "offered": 24, "sent": 24, "http_200": 24, "rpc_success": 20, "semantic_success": 20, "goodput_per_s": 10.0, "deadline_success": 20, "client": {"cancel_after_progress": 4, "answered": 20}, "http": {"200": 24}, "rejections": {}, "success_p95_us": 82978.35, "success_p99_us": 83105.27}

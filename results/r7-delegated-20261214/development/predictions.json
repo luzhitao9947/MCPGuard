@@ -1,0 +1,796 @@
+[
+  {
+    "o7": [
+      {
+        "trace_id": "29ca2200f0854db886775842b855231d",
+        "request_span": "9496d7b9f1a359c7",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "r7fd68984",
+            "supporting_span": "ef58ff8ff7a7411d",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "29ca2200f0854db886775842b855231d",
+        "request_span": "97a7b72d1f3fff49",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "c3cbc2ad0ad7a428",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "29ca2200f0854db886775842b855231d",
+        "request_span": "9496d7b9f1a359c7",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "ef58ff8ff7a7411d",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "r7fd68984",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "29ca2200f0854db886775842b855231d",
+        "request_span": "97a7b72d1f3fff49",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "c3cbc2ad0ad7a428",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "29ca2200f0854db886775842b855231d",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "9496d7b9f1a359c7",
+      "decision_gateway": "g42ccdf10",
+      "protected_resource": [
+        "g42ccdf10",
+        "r7fd68984"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "catalog_gate",
+      "consequence": "propagated_tool_error",
+      "gateway_http": 403
+    }
+  },
+  {
+    "o7": [
+      {
+        "trace_id": "0673e9f6e393401d913558ed5f491c06",
+        "request_span": "904cd7725158beae",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "r7fd68984",
+            "supporting_span": "e55ad30af0e4c688",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "0673e9f6e393401d913558ed5f491c06",
+        "request_span": "9d2503c879e2a30f",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "6abb40e1e5421c71",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "0673e9f6e393401d913558ed5f491c06",
+        "request_span": "904cd7725158beae",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "e55ad30af0e4c688",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "r7fd68984",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "0673e9f6e393401d913558ed5f491c06",
+        "request_span": "9d2503c879e2a30f",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "6abb40e1e5421c71",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "0673e9f6e393401d913558ed5f491c06",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "904cd7725158beae",
+      "decision_gateway": "g42ccdf10",
+      "protected_resource": [
+        "g42ccdf10",
+        "r7fd68984"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "catalog_gate",
+      "consequence": "propagated_tool_error",
+      "gateway_http": 403
+    }
+  },
+  {
+    "o7": [
+      {
+        "trace_id": "b14849f1226e4ecc99970a18f01c1a90",
+        "request_span": "763e468e9893ad31",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "r7fd68984",
+            "supporting_span": "91a7e7bf0c831e3c",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "b14849f1226e4ecc99970a18f01c1a90",
+        "request_span": "cce6d9143811a708",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "9636ced0c582dac3",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "b14849f1226e4ecc99970a18f01c1a90",
+        "request_span": "763e468e9893ad31",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "91a7e7bf0c831e3c",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "r7fd68984",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "b14849f1226e4ecc99970a18f01c1a90",
+        "request_span": "cce6d9143811a708",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "9636ced0c582dac3",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "b14849f1226e4ecc99970a18f01c1a90",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "763e468e9893ad31",
+      "decision_gateway": "g42ccdf10",
+      "protected_resource": [
+        "g42ccdf10",
+        "r7fd68984"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "catalog_gate",
+      "consequence": "propagated_tool_error",
+      "gateway_http": 403
+    }
+  },
+  {
+    "o7": [
+      {
+        "trace_id": "81a9917d54ae43189b1a327e174b7515",
+        "request_span": "52230ddc68c659d7",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "r7fd68984",
+            "supporting_span": "b2fc40c9ed67eab6",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "81a9917d54ae43189b1a327e174b7515",
+        "request_span": "f8015871077f1f55",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "d937972df8e9df85",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "81a9917d54ae43189b1a327e174b7515",
+        "request_span": "52230ddc68c659d7",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "b2fc40c9ed67eab6",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "r7fd68984",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "81a9917d54ae43189b1a327e174b7515",
+        "request_span": "f8015871077f1f55",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "d937972df8e9df85",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "81a9917d54ae43189b1a327e174b7515",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "52230ddc68c659d7",
+      "decision_gateway": "g42ccdf10",
+      "protected_resource": [
+        "g42ccdf10",
+        "r7fd68984"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "catalog_gate",
+      "consequence": "propagated_tool_error",
+      "gateway_http": 403
+    }
+  },
+  {
+    "o7": [
+      {
+        "trace_id": "a3854f4bdbad4dde998a6ddb8a36d17b",
+        "request_span": "3c0cd6cf058eca6e",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "r7fd68984",
+            "supporting_span": "c1bdde4504ab0fe6",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "a3854f4bdbad4dde998a6ddb8a36d17b",
+        "request_span": "fcc8e3139c46560c",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "ac1a498891884fc8",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "a3854f4bdbad4dde998a6ddb8a36d17b",
+        "request_span": "3c0cd6cf058eca6e",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "c1bdde4504ab0fe6",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "r7fd68984",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "a3854f4bdbad4dde998a6ddb8a36d17b",
+        "request_span": "fcc8e3139c46560c",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "ac1a498891884fc8",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "a3854f4bdbad4dde998a6ddb8a36d17b",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "3c0cd6cf058eca6e",
+      "decision_gateway": "g42ccdf10",
+      "protected_resource": [
+        "g42ccdf10",
+        "r7fd68984"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "catalog_gate",
+      "consequence": "propagated_tool_error",
+      "gateway_http": 403
+    }
+  },
+  {
+    "o7": [
+      {
+        "trace_id": "67f82611349f481ba6ce261793c0a4fe",
+        "request_span": "2ce4598da27bb5a5",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "r7fd68984",
+            "supporting_span": "1a73f209679cebfc",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "67f82611349f481ba6ce261793c0a4fe",
+        "request_span": "609b09de35749a6f",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "3be7a97ed1c36074",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "67f82611349f481ba6ce261793c0a4fe",
+        "request_span": "2ce4598da27bb5a5",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "1a73f209679cebfc",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "r7fd68984",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "67f82611349f481ba6ce261793c0a4fe",
+        "request_span": "609b09de35749a6f",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "3be7a97ed1c36074",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "67f82611349f481ba6ce261793c0a4fe",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "2ce4598da27bb5a5",
+      "decision_gateway": "g42ccdf10",
+      "protected_resource": [
+        "g42ccdf10",
+        "r7fd68984"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "admission_policy",
+      "consequence": "propagated_tool_error",
+      "gateway_http": 403
+    }
+  },
+  {
+    "o7": [
+      {
+        "trace_id": "d03187b640ac43deaaf956262c94c758",
+        "request_span": "758804377109b4b8",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "0068c8d62076e123",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "d03187b640ac43deaaf956262c94c758",
+        "request_span": "e071bc908e45b3a1",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "r7fd68984",
+            "supporting_span": "773943ddd9a59098",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "d03187b640ac43deaaf956262c94c758",
+        "request_span": "758804377109b4b8",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "0068c8d62076e123",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "d03187b640ac43deaaf956262c94c758",
+        "request_span": "e071bc908e45b3a1",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "773943ddd9a59098",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "r7fd68984",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "d03187b640ac43deaaf956262c94c758",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "e071bc908e45b3a1",
+      "decision_gateway": "g42ccdf10",
+      "protected_resource": [
+        "g42ccdf10",
+        "r7fd68984"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "revoked",
+      "consequence": "propagated_tool_error",
+      "gateway_http": 403
+    }
+  },
+  {
+    "o7": [
+      {
+        "trace_id": "d31ffd5db53c4e10b481a1b800eea024",
+        "request_span": "d2461fd60d2f5689",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "rb143eeb6",
+            "supporting_span": "37eb51a18a11b1b7",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "d31ffd5db53c4e10b481a1b800eea024",
+        "request_span": "d2461fd60d2f5689",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "37eb51a18a11b1b7",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "rb143eeb6",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "d31ffd5db53c4e10b481a1b800eea024",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "d2461fd60d2f5689",
+      "decision_gateway": "g04175439",
+      "protected_resource": [
+        "g04175439",
+        "rb143eeb6"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "admission_policy",
+      "consequence": "entry_rejected",
+      "gateway_http": 403
+    }
+  },
+  {
+    "o7": [
+      {
+        "trace_id": "3accb8af7a5f46158de5ce6f617cf6a0",
+        "request_span": "7888d7986f4a00b5",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "r7fd68984",
+            "supporting_span": "108bbfb75e40fba4",
+            "evidence": "observed",
+            "competing_explanation": null
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "3accb8af7a5f46158de5ce6f617cf6a0",
+        "request_span": "f0f78adc0ceaa431",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "03a95a001f256efd",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "decision_sites": [
+      {
+        "trace_id": "3accb8af7a5f46158de5ce6f617cf6a0",
+        "request_span": "7888d7986f4a00b5",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "policy_denied",
+            "phase": "authorization",
+            "server": "gateway",
+            "supporting_span": "108bbfb75e40fba4",
+            "evidence": "observed",
+            "competing_explanation": null,
+            "target_server": "r7fd68984",
+            "decision_event": "mcp.security.inspect"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      },
+      {
+        "trace_id": "3accb8af7a5f46158de5ce6f617cf6a0",
+        "request_span": "f0f78adc0ceaa431",
+        "status": "LOCATED",
+        "candidates": [
+          {
+            "boundary": "tool_error",
+            "phase": "application",
+            "server": "rb143eeb6",
+            "supporting_span": "03a95a001f256efd",
+            "evidence": "observed",
+            "competing_explanation": "failure origin beyond the observed upstream boundary is unresolved"
+          }
+        ],
+        "observation_gaps": [],
+        "root_cause": "unresolved"
+      }
+    ],
+    "attribution": {
+      "trace": "3accb8af7a5f46158de5ce6f617cf6a0",
+      "status": "LOCATED",
+      "root_cause": "unresolved",
+      "linked_span": "7888d7986f4a00b5",
+      "decision_gateway": "g42ccdf10",
+      "protected_resource": [
+        "g42ccdf10",
+        "r7fd68984"
+      ],
+      "failure_location": "gateway",
+      "boundary": "policy_denied",
+      "inferred_cause": "catalog_gate",
+      "consequence": "propagated_tool_error",
+      "gateway_http": 403
+    }
+  }
+]

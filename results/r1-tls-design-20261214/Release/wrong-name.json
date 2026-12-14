@@ -1,0 +1,130 @@
+{
+  "condition": "wrong-name",
+  "http": 502,
+  "configured": {
+    "sha256": "641fcd40b02d03b70a5b6dc9aa11a6af27bac240d7c5d574d4c184eee7829955",
+    "inode": 375,
+    "device": 65,
+    "bytes": 1115,
+    "not_before_s": 1797222684,
+    "not_after_s": 1797395484,
+    "san": [],
+    "wall_ns": 1797222684293050697,
+    "mono_ns": 405380259768
+  },
+  "issuer": {
+    "sha256": "641fcd40b02d03b70a5b6dc9aa11a6af27bac240d7c5d574d4c184eee7829955",
+    "inode": 375,
+    "device": 65,
+    "bytes": 1115,
+    "not_before_s": 1797222684,
+    "not_after_s": 1797395484,
+    "san": [],
+    "wall_ns": 1797222684293174058,
+    "mono_ns": 405380383049
+  },
+  "leaf": {
+    "sha256": "73f9a7bc7b62a4d940a9eb81d321acc35706dc2e2df39cbb5c3646f04037e9a9",
+    "inode": 379,
+    "device": 65,
+    "bytes": 1164,
+    "not_before_s": 1797222684,
+    "not_after_s": 1797395484,
+    "san": [
+      [
+        "IP Address",
+        "127.0.0.1"
+      ]
+    ],
+    "wall_ns": 1797222684293283666,
+    "mono_ns": 405380492627
+  },
+  "gateway_transfers": [
+    {
+      "trace": "a105dd1bcff192d632e9ae69df931925",
+      "start_ns": 1797222684265006982,
+      "duration_us": 2247,
+      "method": "tools/list",
+      "server": "left",
+      "result": "tls_verification_failed",
+      "curl_code": 60,
+      "http": null
+    }
+  ],
+  "endpoint_observations": [
+    {
+      "event": "listening",
+      "peer": "left",
+      "port": 40705,
+      "wall_ns": 1797222684250605009,
+      "mono_ns": 405337814371
+    },
+    {
+      "peer": "left",
+      "port": 40705,
+      "client_port": 53394,
+      "wall_ns": 1797222684265248364,
+      "mono_ns": 405352457436,
+      "event": "handshake",
+      "version": "TLSv1.3",
+      "session_reused": false
+    },
+    {
+      "event": "stopped",
+      "peer": "left",
+      "port": 40705,
+      "wall_ns": 1797222684292629468,
+      "mono_ns": 405379838650
+    }
+  ],
+  "handles": [
+    {
+      "event": "init",
+      "handle": 1,
+      "valid": 1,
+      "wall_ns": 1797222684265030620,
+      "mono_ns": 405352239551,
+      "http": -1,
+      "tls_verify_result": -1,
+      "new_connections": -1,
+      "peer_port": -1,
+      "local_port": -1
+    },
+    {
+      "event": "add",
+      "handle": 1,
+      "valid": 1,
+      "wall_ns": 1797222684265059882,
+      "mono_ns": 405352268793,
+      "http": -1,
+      "tls_verify_result": -1,
+      "new_connections": -1,
+      "peer_port": -1,
+      "local_port": -1
+    },
+    {
+      "event": "remove",
+      "handle": 1,
+      "valid": 1,
+      "wall_ns": 1797222684267321924,
+      "mono_ns": 405354530885,
+      "http": 0,
+      "tls_verify_result": 1,
+      "new_connections": 1,
+      "peer_port": 40705,
+      "local_port": 53394
+    },
+    {
+      "event": "cleanup",
+      "handle": 1,
+      "valid": 1,
+      "wall_ns": 1797222684267334124,
+      "mono_ns": 405354543035,
+      "http": -1,
+      "tls_verify_result": -1,
+      "new_connections": -1,
+      "peer_port": -1,
+      "local_port": -1
+    }
+  ]
+}

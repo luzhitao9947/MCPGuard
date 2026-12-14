@@ -1,5 +1,5 @@
 {
-  "development_version": "2.4-research",
+  "development_version": "2.4",
   "inherited_release": {
     "version": "2.3",
     "gateway_sha256": "197d9da8ece4df714a8ba1f6f851c8ff8f77af447355893cf80e6da7480c930d",
@@ -7,10 +7,10 @@
     "scope": "Local WSL release with separately identified 4h and 8h binaries",
     "archive": "deliverables/MCPGuard-2.3-release.zip"
   },
-  "current_task": "L10",
-  "current_work_package": "L10",
-  "current_subtask": "L10.3 final offline packaging of independently qualified research candidate and completed research records",
-  "status": "IN_PROGRESS",
+  "current_task": "R10",
+  "current_work_package": "R10",
+  "current_subtask": "2.4 local delivery, short-window scope. Long windows stopped by user, no active measurement.",
+  "status": "VERIFIED",
   "verified_tasks": [
     "S1 local bounded spool and delivery",
     "S2 authenticated scope and hot publication",
@@ -92,10 +92,24 @@
     "L0.4 corrected Release 95/95 and ASan/UBSan 95/95, installed workflow, Web, SDK, SBOM and all formal gate steps",
     "L0 2.3 archive independently verified on Windows: 827 files, two raw windows, Release and installed identities",
     "L10.5 RQ1-RQ7 local evidence, 19 references and two scoped research directions",
-    "L10.6 2.4 local research candidate including same-binary TLS retest, full sanitizer gate, installed workflow, Web, SDK, SPDX"
+    "L10.6 2.4 local research candidate including same-binary TLS retest, full sanitizer gate, installed workflow, Web, SDK, SPDX",
+    "L10.3 final archive SHA256 matched the independently replayed external ZIP",
+    "R1 TLS lifetime diagnostics, original failure remains unknown",
+    "R3 adaptive branch equal-work triplets",
+    "R5/R6 external baselines and multi-cost holdout",
+    "R7 trusted delegation with missing-evidence controls",
+    "R2 independent pre-enqueue counters, assembly, storage, budget, reply bounds and v3 migration on both builds",
+    "R4 pre-send HTTP body budget functional check",
+    "R8 local Qwen2.5 held-out scoring, validation and diagnostic provenance",
+    "R4 frozen 4-arm comparison, six accounting stages and actual network cap",
+    "R9 new candidate 12s / 60s and 552-request pressure test, MRTR, control, subscriptions and revocation",
+    "R9 12s and 60s probes plus preflight on the new gateway",
+    "R9 offline prefix only: 3120 checkpointed, 2080 correct, 520 policy denials, 520 same-peer EOF",
+    "R10 offline raw ZIP replay of R1-R8, R9 probe and operator-stop prefix",
+    "R10 short-window local qualification; 122 Release and 122 ASan/UBSan including fixture and snapshot rechecks, Web 9, installed, SDK, 2 SPDX inventories and offline analysis"
   ],
-  "next_action": "Verify the separately named research results archive. Keep Qwen 0/4 raw scorability, L3 null criterion and the single unreplicated TLS failure visible. Do not restart any completed measurement.",
-  "next_verification_command": "python -B -m tools.l10_snapshot --verify deliverables/MCPGuard-Long-Horizon-research-results-20261213.zip",
+  "next_action": "No pending authorized measurement. Use the local ZIP checksums and offline replay. Do not resume waived windows. Remote publication was not performed.",
+  "next_verification_command": "python3 -B -m tools.r10_replay",
   "paired_capacity": {
     "status": "VERIFIED",
     "reason": "Supervisor exit=0 and primary.json validated; adverse pairs must be reported",
@@ -149,7 +163,7 @@
     }
   ],
   "running_experiments": [],
-  "active_checkpoint": "results/l10-qualified-20261213/checks.json",
+  "active_checkpoint": null,
   "active_supervisor": null,
   "queued_successor": null,
   "interrupted_batch": {
@@ -159,10 +173,11 @@
     "recorded": 714222
   },
   "long_horizon_program": {
-    "status": "IN_PROGRESS",
-    "requested_scope": "L0–L10",
+    "status": "VERIFIED",
+    "requested_scope": "L0-L10",
     "index": "docs/long-horizon-roadmap.md",
-    "progress": "docs/long-horizon-progress.md"
+    "progress": "docs/long-horizon-progress.md",
+    "handoff": "ff6806e09f4baee13ba1fa3eda9d14f6c05f290f"
   },
   "evidence_paths": [
     "results/v23-s1-mixed-20261204/manifest.json",
@@ -403,7 +418,35 @@
     "results/l10-research-gate-20261213/installed-smoke/manifest.json",
     "results/l10-research-gate-20261213/mcpguard.spdx.json",
     "results/l10-qualified-20261213/checks.json",
-    "results/l10-qualified-20261213/research-build.zip"
+    "results/l10-qualified-20261213/research-build.zip",
+    "results/r1-tls-design-20261214/summary.json",
+    "results/r3-analysis-20261214/verification.json",
+    "results/r5-holdout-20261214/manifest.json",
+    "results/r7-delegated-20261214-r2/replay.json",
+    "docs/r2-accounting.md",
+    "results/r2-build-20261214/Release-staging.log",
+    "results/r4-build-20261214/Release-r2_accounting/manifest.json",
+    "results/r4-build-20261214/Debug-r2_accounting/manifest.json",
+    "results/r4-build-20261214/Release-r4_wire/manifest.json",
+    "results/r4-build-20261214/Debug-r4_wire/manifest.json",
+    "docs/r5-holdout.md",
+    "docs/r7-findings.md",
+    "docs/r8-findings.md",
+    "results/r8-holdout-20261214/manifest.json",
+    "results/r10-index-20261214/manifest.json",
+    "results/r4-analysis-20261214/selected-check.json",
+    "results/r9-preflight-20261214/outcomes.txt",
+    "results/r9-preflight-20261214/pressure.log",
+    "results/r9-probes-20261214/supervision2-replay.json",
+    "results/r9-formal-20261214/live-initial.json",
+    "results/r9-formal-20261214/prefix.json",
+    "results/r9-formal-20261214/exit.json",
+    "results/r10-replay-20261214/offline.json",
+    "results/r10-web-20261214/manifest.json",
+    "results/r10-release-20261214/manifest.json",
+    "results/r10-release-20261214/checks.json",
+    "docs/release-2.4.md",
+    "docs/r10-data-index.md"
   ],
   "blocked_external": [
     "Docker Compose",
@@ -411,11 +454,11 @@
     "authorized cloud model"
   ],
   "verified_30min_binary_sha256": "bc260cf81ed7287db4ed6dcde5a72080447b5c5b101ede23346cd98696bb6924",
-  "candidate_binary_sha256": "197d9da8ece4df714a8ba1f6f851c8ff8f77af447355893cf80e6da7480c930d",
+  "candidate_binary_sha256": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d",
   "research_candidate_binary_sha256": "3721a139bc68533cc74a764342ec2c5535b2317095009b87a5e67311975eea57",
   "newer_incremental_binary_sha256": "71acc33266c7fc4a0a1c8a58c2c0e64ad83c255e074998c2eb7affd76079d52c",
   "verified_60min_binary_sha256": "67165cfed5b20b6eadae2751eb8dc22b87a0af073f37ef27fb2186c593b64331",
-  "active_experiment_binary_sha256": "5d25390a58a0e4fb453083cfdf9e9dfc56c5c28a97261380f964c5f30fd4e631",
+  "active_experiment_binary_sha256": null,
   "current_observations": {
     "s11_4h": "Host I/O pressure, concentrated client schedule and capacity misses in [7300,7600). Retain all offered indices. This window cannot establish sustained gateway capacity at 144/s.",
     "evidence": "results/l0-io-observation-20261213/observations.md"
@@ -504,5 +547,46 @@
     "source": "results/l10-research-gate-20261213/source.sha256",
     "installed_sha256": "ac3d0c249d358e9c149219f91fa7da9d72c70d6b642c99481e55c05dd2d8453a",
     "release_sha256": "0b289d0d66de0e11d6f7a449d943bbe4ca17c303fd5c42e9f7f8a3b403ca1ec1"
+  },
+  "r_program": {
+    "base": "ff6806e09f4baee13ba1fa3eda9d14f6c05f290f",
+    "handoff": "archive-20261213",
+    "L10_3": "VERIFIED external archive",
+    "R1": "VERIFIED diagnostics / UNKNOWN_ROOT_CAUSE",
+    "R2": "VERIFIED independent counters, real congestion and reboot",
+    "R3": "VERIFIED",
+    "R4": "VERIFIED 48 arms, 7488 sent, 262144B cap",
+    "R5": "VERIFIED local holdout, no superiority claim",
+    "R6": "VERIFIED local costs",
+    "R7": "VERIFIED 18 complete, 24 censored; linked control tied",
+    "R8": "VERIFIED 14 tasks, holdout 8/8 scorable, 2/8 fully correct with grammar",
+    "R9": "VERIFIED short tests only / endurance STOPPED_BY_USER, not passed",
+    "R10": "VERIFIED local qualified release with rechecks and no endurance claim",
+    "R4_addendum": "WAIVED_BY_USER no additional long window run"
+  },
+  "research_results": {
+    "status": "VERIFIED",
+    "storage": "external archive",
+    "file": "MCPGuard-Long-Horizon-research-results-20261213.zip",
+    "sha256": "f7aea811297e96c86918cdf852f4bd2ac24489b4edd1fc3ebfa36197a08a327e",
+    "bytes": 22229270
+  },
+  "release_24": {
+    "manifest": "results/r10-release-20261214/manifest.json",
+    "qualification": "results/r10-release-20261214/checks.json",
+    "gateway_sha256": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d",
+    "original_gate_exit": 1,
+    "first_pass": {
+      "Release": 121,
+      "Debug": 120
+    },
+    "verified_including_rechecks": {
+      "Release": 122,
+      "Debug": 122
+    },
+    "endurance_verified": false,
+    "stopped_prefix": "results/r9-formal-20261214/prefix.json",
+    "archive": "MCPGuard-2.4-local.zip",
+    "published": false
   }
 }

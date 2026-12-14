@@ -1,0 +1,103 @@
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+security=DENY reason=invalid_token
+telemetry=summary queue_dropped=32 export_failures=0 otlp_backoff_dropped=0
+telemetry=otlp_export_failed
+telemetry=summary queue_dropped=0 export_failures=2 otlp_backoff_dropped=0
+telemetry=summary queue_dropped=0 export_failures=0 otlp_backoff_dropped=0
+Traceback (most recent call last):
+  File "/home/lzt/.cache/mcpguard/r2-dUA9ND/tests/integration/m1.py", line 43, in gateway_process
+    raise RuntimeError("Gateway did not report its bound port")
+RuntimeError: Gateway did not report its bound port
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/lzt/.cache/mcpguard/r2-dUA9ND/tests/integration/r2_accounting.py", line 194, in <module>
+    report = {test.__name__:test(binary, peer, root, output) for test in
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzt/.cache/mcpguard/r2-dUA9ND/tests/integration/r2_accounting.py", line 135, in capacity
+    with gateway_process(str(binary), peer, env=env) as port:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/lzt/.cache/mcpguard/r2-dUA9ND/tests/integration/m1.py", line 57, in gateway_process
+    raise RuntimeError(f"Gateway exited with code {code}")
+RuntimeError: Gateway exited with code -15

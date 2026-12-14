@@ -1,0 +1,50 @@
+{
+  "gateway_sha256": "2da4b7a44b083a9d15c2ce110cfc2eac537e4e502634f0bc09a300f934d8335c",
+  "source_tree_sha256": "bab250a6fa64373bb1c97621d7389cdc147ed13a6612db8b9c038c24de2e2911",
+  "smoke": true,
+  "jobs": {
+    "smoke": {
+      "rates": [
+        10
+      ],
+      "seconds": 1,
+      "clients": 32,
+      "policies": [
+        "disjoint",
+        "branch",
+        "adaptive-branch"
+      ],
+      "seed": 614311,
+      "full": true,
+      "subscriptions": true,
+      "mix": [
+        "fast",
+        "catalog",
+        "slow",
+        "cancel",
+        "stream"
+      ],
+      "slow_slots": 1,
+      "fast_slots": 4,
+      "active": 5,
+      "queue": 16,
+      "queue_ms": 350,
+      "deadline_ms": 650,
+      "slow_ms": 80,
+      "fast_ms": 4,
+      "burst": 1,
+      "tail_ms": 0,
+      "actor_limit": 8,
+      "producer_ms": 12,
+      "consumer_ms": 18,
+      "fixed_concurrency": false,
+      "phase_audit": false,
+      "fault_delay_ms": 0,
+      "telemetry": "off",
+      "require_complete": true
+    }
+  },
+  "runner_sha256": "255023764b326bb0df1b0e8a917ee01b5f59bcf6bffae75beb085653ac851f4a",
+  "analysis_sha256": "c0d6d211c6de785934e4d54562159dad230ed3d49e1c78dcf46bd510767b86b6",
+  "rules_sha256": "eed296d8e5459b93881eadf8284445d898e3991325032063933c587616c5e54d"
+}

@@ -33,7 +33,9 @@ def resolve_package(path):
     raise RuntimeError(f"No unambiguous installed package owns {path}")
 
 
-def inventory(binary, output, research=False):
+def inventory(binary, output, research=False, release_24=False):
+    if research and release_24:
+        raise ValueError("Conflicting build identities")
     associations = defaultdict(dict)
     linked = run("ldd", str(binary))
     for line in linked.splitlines():
@@ -54,6 +56,8 @@ def inventory(binary, output, research=False):
     name = "MCPGuard-long-horizon-WSL-research" if research else "MCPGuard-2.3-WSL-candidate"
     binary_sha = digest(binary)
     version = "research-" + binary_sha[:12] if research else "2.3-candidate"
+    if release_24:
+        name, version = "MCPGuard-2.4-WSL", "2.4"
     binary_id = "SPDXRef-MCPGuard"
     packages = [{"name": name, "SPDXID": binary_id, "versionInfo": version,
                  "downloadLocation": "NOASSERTION", "filesAnalyzed": False, "licenseConcluded": "NOASSERTION",
@@ -89,10 +93,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--research", action="store_true", help="identify a non-release research executable by digest")
+    identity = parser.add_mutually_exclusive_group()
+    identity.add_argument("--research", action="store_true", help="identify a non-release research executable by digest")
+    identity.add_argument("--release-24", action="store_true", help="inventory the MCPGuard 2.4 WSL release")
     args = parser.parse_args()
     (args.output / "copyright").mkdir()
-    sbom, dependencies = inventory(args.binary.resolve(strict=True), args.output, args.research)
+    sbom, dependencies = inventory(args.binary.resolve(strict=True), args.output, args.research, args.release_24)
     for name, value in (("mcpguard.spdx.json", sbom), ("installed-packages.json", dependencies)):
         (args.output / name).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
     print(f"Recorded {len(dependencies)} installed Ubuntu packages")

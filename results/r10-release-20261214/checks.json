@@ -1,0 +1,163 @@
+{
+  "binaries": {
+    "Release/mcpguard": "0b139d254eb41e606eb381405d78f47c4b37f71801f28375942dcffc7706449d",
+    "Debug/mcpguard": "0677340b4054acfdb1f9eb64b9811e4f7a802b7b048f98d220ee15b8dbfa8861",
+    "installed/bin/mcpguard": "5e2838e9bef7894507281ff903f7f2263c40a1a429e0972dbf33d5bbfba5b6fb"
+  },
+  "tests": {
+    "Release": 122,
+    "Debug": 122
+  },
+  "writer_lock": {
+    "Release-sync-control": {
+      "acknowledged": 4,
+      "stopped": {
+        "status": "NO_OPEN_ROWS",
+        "pending_groups": 0,
+        "inflight_group_spans": 0,
+        "inflight_wire_spans": 0,
+        "spool_errors": 0
+      },
+      "recovered_unknown": 0
+    },
+    "Release-sync-locked": {
+      "acknowledged": 4,
+      "stopped": {
+        "status": "UNSETTLED",
+        "pending_groups": 0,
+        "inflight_group_spans": 4,
+        "inflight_wire_spans": 4,
+        "spool_errors": 1
+      },
+      "recovered_unknown": 4
+    },
+    "Release-async-control": {
+      "acknowledged": 4,
+      "stopped": {
+        "status": "NO_OPEN_ROWS",
+        "pending_groups": 0,
+        "inflight_group_spans": 0,
+        "inflight_wire_spans": 0,
+        "spool_errors": 0
+      },
+      "recovered_unknown": 0
+    },
+    "Release-async-locked": {
+      "acknowledged": 4,
+      "stopped": {
+        "status": "UNSETTLED",
+        "pending_groups": 0,
+        "inflight_group_spans": 4,
+        "inflight_wire_spans": 4,
+        "spool_errors": 1
+      },
+      "recovered_unknown": 4
+    },
+    "Debug-sync-control": {
+      "acknowledged": 4,
+      "stopped": {
+        "status": "NO_OPEN_ROWS",
+        "pending_groups": 0,
+        "inflight_group_spans": 0,
+        "inflight_wire_spans": 0,
+        "spool_errors": 0
+      },
+      "recovered_unknown": 0
+    },
+    "Debug-sync-locked": {
+      "acknowledged": 4,
+      "stopped": {
+        "status": "UNSETTLED",
+        "pending_groups": 0,
+        "inflight_group_spans": 4,
+        "inflight_wire_spans": 4,
+        "spool_errors": 1
+      },
+      "recovered_unknown": 4
+    },
+    "Debug-async-control": {
+      "acknowledged": 4,
+      "stopped": {
+        "status": "NO_OPEN_ROWS",
+        "pending_groups": 0,
+        "inflight_group_spans": 0,
+        "inflight_wire_spans": 0,
+        "spool_errors": 0
+      },
+      "recovered_unknown": 0
+    },
+    "Debug-async-locked": {
+      "acknowledged": 4,
+      "stopped": {
+        "status": "UNSETTLED",
+        "pending_groups": 0,
+        "inflight_group_spans": 4,
+        "inflight_wire_spans": 4,
+        "spool_errors": 1
+      },
+      "recovered_unknown": 4
+    }
+  },
+  "dependencies": {
+    "installed": 41,
+    "Release": 41
+  },
+  "first_run_nonzero": {
+    "Release-tests": "8",
+    "Debug-tests": "8"
+  },
+  "qualified_after_data_recheck": [
+    "Release/r5.sampling",
+    "Debug/l3.spool_stages",
+    "Debug/r5.sampling"
+  ],
+  "initial_passed": {
+    "Release": 121,
+    "Debug": 120
+  },
+  "p7_subscriptions": {
+    "sdk": "2.0.0",
+    "notification": "ToolsListChanged"
+  },
+  "p3_mrtr_registry": {
+    "sdk": "2.0.0",
+    "completions": [
+      "left__search",
+      "right__search"
+    ],
+    "left_business": [
+      [
+        3,
+        null
+      ],
+      [
+        4,
+        "left-1"
+      ]
+    ],
+    "right_business": [
+      [
+        3,
+        null
+      ],
+      [
+        4,
+        "right-1"
+      ]
+    ]
+  },
+  "installation": {
+    "binary_sha256": "5e2838e9bef7894507281ff903f7f2263c40a1a429e0972dbf33d5bbfba5b6fb",
+    "job_id": 1,
+    "terminal": "SUCCEEDED",
+    "workflow": {
+      "logs": 200,
+      "metrics": 200,
+      "active": 200
+    },
+    "independent_tool_call": 200,
+    "reader_submit": 403,
+    "extra_script_field": 400
+  },
+  "web_tests": 9
+}

@@ -8,7 +8,7 @@ struct spool_group {
     size_t bytes;
     unsigned observed;
     enum spool_loss_reason rejected;
-    bool important;
+    unsigned critical;
     json_object *spans;
 };
 
