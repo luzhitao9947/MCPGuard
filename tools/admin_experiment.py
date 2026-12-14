@@ -70,6 +70,11 @@ def main():
     if sys.argv[1] == "--workflow-worker":
         run_workflow(root, *sys.argv[2:])
         return 0
+    if sys.argv[1] == "--course-worker":
+        sys.path.insert(0, str(root))
+        from tools.course_probe import run
+        run(Path(sys.argv[2]), int(sys.argv[3]))
+        return 0
     parent, name, binary, output, count, baseline, raw_pattern = sys.argv[1:]
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024 * 1024,) * 2)
@@ -77,6 +82,8 @@ def main():
     common = ["--gateway", binary, "--output", output]
     if name == "workflow":
         arguments = ["-I", str(Path(__file__).resolve()), "--workflow-worker", binary, output]
+    elif name == "course" and count in ("1", "2", "3", "4", "5"):
+        arguments = ["-I", str(Path(__file__).resolve()), "--course-worker", output, count]
     elif name == "diagnosis":
         arguments = [str(root / "tests/integration/u9_diagnosis_holdout.py"), binary, "--output", output]
     else:

@@ -50,7 +50,7 @@ install(FILES CMakeLists.txt DESTINATION "${MCPGUARD_LAB_DIR}" COMPONENT Experim
 # The allow-listed experiments import integration fixtures and hash the C source tree.
 install(DIRECTORY src include DESTINATION "${MCPGUARD_LAB_DIR}" COMPONENT Experiments
     FILES_MATCHING PATTERN "*.c" PATTERN "*.h")
-install(FILES tools/admin_experiment.py tools/diagnosis_eval.py tools/fault_diagnosis.py tools/trace_report.py
+install(FILES tools/admin_experiment.py tools/course_probe.py tools/diagnosis_eval.py tools/fault_diagnosis.py tools/trace_report.py
     tools/v2_archive.py tools/v2_operations_experiment.py tools/v2_performance_experiment.py
     tools/v2_resilience_experiment.py tools/v2_security_experiment.py tools/v2_stream_experiment.py
     DESTINATION "${MCPGUARD_LAB_DIR}/tools" COMPONENT Experiments)

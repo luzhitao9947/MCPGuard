@@ -3,6 +3,7 @@ import argparse
 from contextlib import ExitStack, closing
 from http.server import ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import secrets
 import socket
@@ -11,6 +12,7 @@ import tempfile
 import time
 
 from tools.trace_report import propagation_graph, read_rows
+from tools.course_probe import catalog_call
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests" / "integration"))
@@ -31,52 +33,91 @@ def record(path, body):
     path.write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def catalog_call(port, token):
-    return exchange(port, message("tools/call", "course-fault", name="catalog__inspect", arguments={"label": "demo"}),
-                    {"Authorization": "Bearer " + token})
-
-
-def control(admin, token, path, body=None):
+def control(admin, token, epoch, path, body=None):
     def submit():
         status, receipt = post(admin, path, body, token)
         assert status in (202, 409), (path, status)
-        return receipt
-    ticket = until(submit)["ticket"]
-    until(lambda: request(admin, "/state", token=token)[1]["completed"] == ticket)
-    assert request(admin, "/state", token=token)[1]["result"] == "published", path
+        return receipt if status == 202 else None
+    receipt = until(submit)
+    assert receipt["control_epoch"] == epoch
+    def applied():
+        code, state = request(admin, "/state", token=token)
+        assert code == 200 and state["control_epoch"] == epoch and state["completed"] <= receipt["ticket"]
+        if state["completed"] == receipt["ticket"]:
+            assert state["result"] == "published", state
+            return state
+    return receipt, until(applied)
 
 
-def verify(admin, data, token, admin_token, variant, database):
-    baseline, _ = catalog_call(data, token)
-    variant.write_text("schema\n", encoding="ascii")
-    quarantined, _ = catalog_call(data, token)
-    current = pins(database, "@registry/catalog__inspect", 0)[1]
-    control(admin, admin_token, "/approve", {"tool": "catalog__inspect", "digest": current})
-    approved, _ = catalog_call(data, token)
-    control(admin, admin_token, "/reload")
-    fault, _ = catalog_call(data, token)
-    control(admin, admin_token, "/faults/stop")
-    restored, _ = catalog_call(data, token)
-    states = [baseline, quarantined, approved, fault, restored]
-    assert states == [200, 403, 200, 503, 200], states
+def verify(admin, token, reader, epoch):
+    assert post(admin, "/experiments/run", {"experiment_id": "course", "step": 2}, reader)[0] == 403
+    for bad in ({"step": 0}, {"step": 6}, {"step": "2"}, {"step": 1, "tool": "other"}):
+        assert post(admin, "/experiments/run", {"experiment_id": "course", **bad}, token)[0] == 400
+    def run(step):
+        spec = {"experiment_id": "course", "step": step} if step else {"experiment_id": "workflow"}
+        receipt, _ = control(admin, token, epoch, "/experiments/run", spec)
+        job_id = receipt["job_id"]
+        def completed():
+            status, job = request(admin, f"/experiments/jobs/{job_id}", token=reader)
+            return job if status == 200 and job["finished_at"] else None
+        job = until(completed)
+        assert job["state"] == "SUCCEEDED" and job["experiment_id"] == spec["experiment_id"], job
+        status, payload = request(admin, f"/experiments/jobs/{job_id}/results", token=reader)
+        assert status == 200 and payload["job_id"] == job_id
+        graph = json.loads(payload["files"]["trace.json"])
+        assert graph["nodes"] and graph["edges"]
+        report = json.loads(payload["files"]["report.json" if step else "workflow.json"])
+        if step:
+            assert report["step"] == job["step"] == step and report["control_epoch"] == epoch
+            assert report["request_id"] == report["reply"]["id"] == "course-fault"
+            assert {n["id"][0] for n in graph["nodes"]} == {report["trace_id"]}
+        return job_id, report, len(graph["nodes"])
 
-    def submit_workflow():
-        status, receipt = post(admin, "/experiments/run", {"experiment_id": "workflow"}, admin_token)
-        assert status in (202, 409), status
-        return receipt
-    job_id = until(submit_workflow)["job_id"]
-    def completed():
-        status, job = request(admin, f"/experiments/jobs/{job_id}", token=admin_token)
-        return job if status == 200 and job["finished_at"] else None
-    job = until(completed)
-    assert job["state"] == "SUCCEEDED", job
-    status, payload = request(admin, f"/experiments/jobs/{job_id}/results", token=admin_token)
-    graph = json.loads(payload["files"]["trace.json"])
-    assert status == 200 and len(graph["nodes"]) > 0
-    return {"catalog_http_sequence": states, "job_id": job_id, "job_state": job["state"], "trace_spans": len(graph["nodes"])}
+    job, workflow_result, count = run(0)
+    assert workflow_result["tcp_status"] == "connected" and workflow_result["outcome"] == "complete"
+    assert all(workflow_result["steps"][k]["attempts"][-1]["status"] == 200 for k in ("logs","metrics","active"))
+    calls, tickets = [], []
+    for step in range(1, 6):
+        if step >= 3:
+            path = ("/approve", "/reload", "/faults/stop")[step-3]
+            payload = {"tool": "catalog__inspect", "digest": calls[1]["pending"]} if step == 3 else None
+            assert post(admin, path, payload, reader)[0] == 403
+            receipt, state = control(admin, token, epoch, path, payload)
+            tickets.append(receipt["ticket"])
+            if step >= 4:
+                assert state["config_version"] == "fault" and state["faults_stopped"] == (step == 5)
+        job_id, row, _ = run(step)
+        print("course", step, row["status"], flush=True)
+        assert row["status"] == [200,403,200,503,200][step-1], row
+        assert row["definition"]["inputSchema"]["properties"]["label"]["maxLength"] == (32 if step == 1 else 8)
+        if step == 2:
+            assert row["approved"] == calls[0]["approved"] and row["pending"] and row["pending"] != row["approved"]
+            assert row["reply"]["error"]["data"]["reason"] == "definition_quarantined"
+            assert any(s["attributes"].get("mcp.security.reason") == "definition_quarantined" for s in row["spans"]), row
+        elif step == 4:
+            assert row["reply"]["error"]["code"] == -32603
+            assert any(s["event"] == "mcp.fault.evaluate" and s["attributes"].get("fault.injected")
+                       and s["attributes"]["fault.rule_id"] == "course-fault"
+                       and s["attributes"]["fault.injection_point"] == "pre_request"
+                       and s["attributes"]["fault.value"] == 503 and s["attributes"]["fault.outcome"] == "applied"
+                       for s in row["spans"]), row
+        else:
+            assert not row["pending"] and row["approved"]
+            assert "error" not in row["reply"] and not row["reply"]["result"].get("isError")
+            assert row["reply"]["result"]["resultType"] == "complete"
+            assert row["reply"]["result"]["structuredContent"] == {
+                "provenance":"synthetic_fixture", "variant":"stable" if step == 1 else "schema"}
+            if step >= 3:
+                assert row["approved"] == calls[1]["pending"]
+        calls.append({k: row[k] for k in ("status", "trace_id", "approved", "pending")} | {"job": job_id})
+    assert len({r["trace_id"] for r in calls}) == 5
+    return {"catalog_http_sequence": [row["status"] for row in calls], "job_id": job,
+            "job_state": "SUCCEEDED", "trace_spans": count, "control_epoch": epoch, "controls": tickets, "calls": calls}
 
 
-def demo(binary, assets, root, *, check=False, otlp_port=None):
+def demo(binary, assets, root, *, check=False, otlp_port=None, wait_for_exit=None):
+    # A cold WSL mount can take longer than the integration fixture's five seconds.
+    os.environ.setdefault("MCPGUARD_TEST_STARTUP_SECONDS", "30")
     token, admin_token, reader_token = (secrets.token_hex(32) for _ in range(3))
     initial, next_config, variant, log, approvals, policy = (root / name for name in
         ("initial.json", "candidate.json", "catalog.txt", "logs.json", "pins.sqlite", "policy.json"))
@@ -109,7 +150,8 @@ def demo(binary, assets, root, *, check=False, otlp_port=None):
                "MCPGUARD_ROUTE_STATE": str(root / "routes.sqlite"), "MCPGUARD_BASELINES": str(approvals),
                "MCPGUARD_POLICY": str(policy), "MCPGUARD_ADMIN_PORT": str(admin), "MCPGUARD_ADMIN_TOKEN": admin_token,
                "MCPGUARD_ADMIN_READ_TOKEN": reader_token, "MCPGUARD_ADMIN_WEB_ROOT": str(assets),
-               "MCPGUARD_EXPERIMENT_ROOT": str(jobs), "MCPGUARD_TRACE_LOG": str(root / "gateway.jsonl"), "MCPGUARD_METRICS": "on"}
+               "MCPGUARD_EXPERIMENT_ROOT": str(jobs), "MCPGUARD_COURSE_DEMO": "on",
+               "MCPGUARD_TRACE_LOG": str(root / "gateway.jsonl"), "MCPGUARD_METRICS": "on"}
         env.pop("MCPGUARD_FAULT_CONFIG")
         if otlp_port:
             env["MCPGUARD_OTLP_PORT"] = str(otlp_port)
@@ -122,16 +164,23 @@ def demo(binary, assets, root, *, check=False, otlp_port=None):
         result = workflow(data, "demo_node", token=token, task_id="course-demo")
         assert result["outcome"] == "complete", result
         record(root / "workflow.json", result)
+        epoch = request(admin, "/state", token=reader_token)[1]["control_epoch"]
+        session = root / "session.json"
+        with os.fdopen(os.open(session, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
+            json.dump({"data_port": data, "token": token, "catalog_port": catalog.server_port, "control_epoch": epoch}, f)
+        stack.callback(session.unlink, missing_ok=True)
         if check:
-            report = verify(admin, data, token, admin_token, variant, approvals)
+            report = verify(admin, admin_token, reader_token, epoch)
             record(root / "report.json", report)
             print(json.dumps(report), flush=True)
         else:
-            record(root / "session.json", {"data_port": data, "token": token})
             print(f"Console http://127.0.0.1:{admin}/\nAdministrator {admin_token}\nReader {reader_token}\nRun directory {root}", flush=True)
             try:
-                while True:
-                    time.sleep(1)
+                if wait_for_exit:
+                    wait_for_exit()
+                else:
+                    while True:
+                        time.sleep(1)
             except KeyboardInterrupt:
                 pass
     record(root / "trace.json", propagation_graph(read_rows([root / "gateway.jsonl"])))

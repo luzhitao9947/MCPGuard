@@ -990,6 +990,7 @@ static void serve_admin(struct evhttp_request *request, void *context)
     if (state) {
         const struct route_config *config = control->proxy->routing;
         json_object_object_add(body, "role", json_object_new_string(administrator ? "administrator" : "reader"));
+        json_object_object_add(body, "evidence_available", json_object_new_boolean(control->evidence != NULL));
         if (control->proxy->instance_id) {
             json_object_object_add(body, "instance_id", json_object_new_string(control->proxy->instance_id));
         }

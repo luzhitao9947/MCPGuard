@@ -113,6 +113,11 @@ bool admin_web_serve(const struct admin_web *web, struct evhttp_request *request
     static const char *const paths[] = {"/", "/assets/main.js", "/assets/main.css"};
     static const char *const types[] = {"text/html; charset=utf-8", "text/javascript", "text/css"};
     const char *uri = evhttp_request_get_uri(request);
+    /* Browsers request this automatically, without management credentials. */
+    if (!strcmp(uri, "/favicon.ico") && evhttp_request_get_command(request) == EVHTTP_REQ_GET) {
+        evhttp_send_reply(request, 204, NULL, NULL);
+        return true;
+    }
     size_t index = 0;
     while (index < ASSET_COUNT && strcmp(paths[index], uri)) {
         index++;

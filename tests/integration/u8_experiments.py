@@ -30,11 +30,11 @@ def until(predicate, limit=25):
 
 
 @contextmanager
-def fixture(binary, root, assets):
+def fixture(binary, root, assets, *, course=False):
     with closing(socket.socket()) as port:
         port.bind(("127.0.0.1", 0))
         admin = port.getsockname()[1]
-    directory = root / "runs"
+    directory = root / ("jobs" if course else "runs")
     directory.mkdir(mode=0o700)
     startup = root / "routes.json"
     with documents_server(HeldCatalog) as upstream:
@@ -46,6 +46,8 @@ def fixture(binary, root, assets):
                "MCPGUARD_ROUTE_STATE": str(root / "routes.sqlite")}
         if assets:
             env["MCPGUARD_ADMIN_WEB_ROOT"] = str(assets)
+        if course:
+            env["MCPGUARD_COURSE_DEMO"] = "on"
         with gateway_process(binary, env=env) as data:
             yield admin, data, directory
 
@@ -96,6 +98,7 @@ def scenario(admin, data, directory, has_web):
     status, specs = request(admin, "/experiments", token=READER)
     assert status == 200 and {item["experiment_id"] for item in specs} == {
         "workflow", "diagnosis", "stream", "security", "resilience", "performance", "operations"}
+    assert post(admin, "/experiments/run", {"experiment_id": "course", "step": 1})[0] == 400
     run_path = "/experiments/run"
     allowed = {"experiment_id": "workflow"}
     assert post(admin, run_path, allowed, READER)[0] == 403

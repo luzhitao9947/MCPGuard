@@ -59,6 +59,10 @@ def scenario(binary, root, upstream, assets, chrome=None, profile=None):
         for path in ("/assets/main.js", "/assets/main.css"):
             assert read(admin, path)[2] == (assets / path[1:]).read_bytes()
         assert read(admin, "/assets/unknown.js")[0] == 401
+        status, _, icon = read(admin, "/favicon.ico")
+        assert status == 204 and not icon
+        assert read(admin, "/favicon.ico", host="invalid.local")[0] == 403
+        assert read(admin, "/favicon.ico", method="POST")[0] == 401
         assert read(admin, "/", host="invalid.local")[0] == 403
         assert read(data, "/")[0] == 404
         assert read(admin, "/state")[0] == 401
@@ -72,6 +76,7 @@ def scenario(binary, root, upstream, assets, chrome=None, profile=None):
         wait_for(lambda: request(admin, "/state", token=READER)[1]["config_version"] == "B")
         state = request(admin, "/state", token=READER)[1]
         assert state["role"] == "reader" and state["fault_rule_version"] == "F2"
+        assert state["evidence_available"] is True
         assert rpc(data, "tools/call", "demo", TOKEN)[:2] == (503, "B")
         assert rpc(data, "tools/call", "other", TOKEN)[:2] == (200, "B")
         assert read(admin, "/faults/stop", origin=local, token=ADMIN, method="POST")[0] == 202

@@ -29,6 +29,7 @@ static const struct experiment {
     {"resilience", NULL, 0, 0, 120}, {"workflow", NULL, 0, 0, 60},
     {"performance", "count", 4, 8, 180}, {"diagnosis", NULL, 0, 0, 60},
     {"operations", NULL, 0, 0, 90},
+    {"course", "step", 1, 5, 15},
 };
 
 struct experiment_job {
@@ -44,6 +45,7 @@ struct experiment_job {
 
 struct admin_experiments {
     char *directory, *binary, *baseline, *raw_pattern;
+    bool course;
     unsigned used;
     struct experiment_job jobs[EXPERIMENT_JOB_MAX];
 };
@@ -73,6 +75,8 @@ struct admin_experiments *admin_experiments_open(const char *directory)
         return NULL;
     }
     runner->directory = realpath(directory, NULL);
+    const char *course = getenv("MCPGUARD_COURSE_DEMO");
+    runner->course = course && !strcmp(course, "on");
     runner->binary = realpath("/proc/self/exe", NULL);
     runner->raw_pattern = optional_binary("MCPGUARD_EXPERIMENT_RAW_GATEWAY");
     runner->baseline = optional_binary("MCPGUARD_EXPERIMENT_BASELINE");
@@ -87,7 +91,8 @@ struct admin_experiments *admin_experiments_open(const char *directory)
 
 static bool available(const struct admin_experiments *runner, const struct experiment *spec)
 {
-    return (strcmp(spec->id, "security") || runner->raw_pattern) &&
+    return (strcmp(spec->id, "course") || runner->course) &&
+           (strcmp(spec->id, "security") || runner->raw_pattern) &&
            (strcmp(spec->id, "performance") || runner->baseline);
 }
 
@@ -96,6 +101,9 @@ json_object *admin_experiments_catalog(const struct admin_experiments *runner)
     json_object *array = json_object_new_array();
     for (size_t i = 0; array && i < sizeof(catalog) / sizeof(*catalog); i++) {
         const struct experiment *spec = &catalog[i];
+        if (!runner->course && !strcmp(spec->id, "course")) {
+            continue;
+        }
         json_object *entry = json_object_new_object();
         if (!entry) {
             json_object_put(array);
