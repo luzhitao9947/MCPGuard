@@ -1,0 +1,19 @@
+{
+  "features": {
+    "mcp": true
+  },
+  "mcp": {
+    "servers": {
+      "mcpguard": {
+        "type": "http",
+        "url": "http://127.0.0.1:18787/mcp",
+        "headers": {
+          "Authorization": "Bearer <LOCAL_DATA_TOKEN>"
+        },
+        "protocolVersion": "2026-07-28",
+        "enabled": true,
+        "timeoutMs": 30000
+      }
+    }
+  }
+}

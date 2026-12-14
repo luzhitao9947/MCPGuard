@@ -18,7 +18,7 @@ run: build
 demo: build
 	PYTHONDONTWRITEBYTECODE=1 python3 tests/integration/m1.py "$(BUILD_DIR)/mcpguard" --demo
 
-.PHONY: web-check web-build
+.PHONY: web-check web-build live
 web-check:
 	@command -v node >/dev/null && command -v npm >/dev/null || { \
 	    echo '找不到 node 或 npm。请在 WSL 中启用 Node 22.21.1（含 npm），再执行 make web-check。详见 docs/course-environment.md。' >&2; exit 1; }
@@ -34,6 +34,9 @@ demo-v2: web-build build
 
 demo-v2-check: DEMO_V2_MODE := --check
 demo-v2-check: demo-v2
+
+live: web-build build
+	python3 -B -m tools.live --gateway "$(BUILD_DIR)/mcpguard" $(LIVE_ARGS)
 
 security-test: build
 	ctest --test-dir "$(BUILD_DIR)" --output-on-failure -R '^m3\.'
