@@ -26,8 +26,8 @@ export function Icon({name}: {name: string}) {
     strokeLinecap="round" strokeLinejoin="round"><path d={drawings[name]}/></svg>;
 }
 export function Mark() {
-  return <div className="brand"><span className="brand-icon"><Icon name="pins"/></span>
-    <div><strong>MCPGuard</strong><small>网关控制台</small></div></div>;
+  return <div className="brand"><span className="brand-icon" aria-hidden="true">守</span>
+    <div><strong>MCPGuard</strong><small>智能体网关</small></div></div>;
 }
 
 const phases = [

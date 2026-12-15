@@ -7,8 +7,10 @@ import { CanvasRenderer } from "echarts/renderers";
 import { TraceGraph } from "./TraceGraph";
 import { Experiments } from "./Experiments";
 import { Scene, Mark, Icon } from "./Scene";
-import { LiveCalls } from "./LiveCalls";
-import type { Pin } from "./liveData";
+import { LiveCalls, Pending } from "./LiveCalls";
+import { Landscape } from "./Landscape";
+import "./landscape.css";
+import { approvalEvidence, readPins, type Pin, type PinRead } from "./liveData";
 export type { Pin } from "./liveData";
 import { auditOutcome, controlBusy, receiptMessage, receiptOutcome, type ControlView, type Receipt } from "./controlReceipt";
 
@@ -85,7 +87,9 @@ function App() {
   const [token, setToken] = useState("");
   const [state, setState] = useState<State | null>(null);
   const [audit, setAudit] = useState<Journal[]>([]);
-  const [pins, setPins] = useState<Pin[] | null>(null);
+  const [pinRead, setPinRead] = useState<PinRead>({kind:"loading"});
+  const pins = pinRead.kind === "ready" ? pinRead.rows : null;
+  const [evidenceRequest, setEvidenceRequest] = useState(0);
   const [evidence, setEvidence] = useState<Evidence | null>(null);
   const [traceOpen, setTraceOpen] = useState(false);
   const [metrics, setMetrics] = useState<Metrics | null>(null);
@@ -117,15 +121,17 @@ function App() {
   useEffect(() => {
     if (!token) return;
     let closed = false;
+    const controller = new AbortController();
+    const read = (path:string) => getData(path,token,"GET",undefined,controller.signal);
     let timer: ReturnType<typeof setTimeout>;
     async function refresh() {
       const poll = ++lastPoll.current;
       try {
         const [current, journal, stats, pins] = await Promise.all([
-          getData("/state", token).then((reply) => reply.json() as Promise<State>),
-          getData("/audit", token).then((reply) => reply.json() as Promise<Journal[]>),
-          getData("/metrics", token).then((reply) => reply.text()).then(parseMetrics).catch(() => null),
-          getData("/pins", token).then((reply) => reply.json() as Promise<Pin[]>).catch(() => null),
+          read("/state").then((reply) => reply.json() as Promise<State>),
+          read("/audit").then((reply) => reply.json() as Promise<Journal[]>),
+          read("/metrics").then((reply) => reply.text()).then(parseMetrics).catch(() => null),
+          read("/pins").then(readPins).catch(():PinRead => ({kind:"unavailable"})),
         ]);
         if (!closed) {
           if (epoch.current && epoch.current !== current.control_epoch) {
@@ -135,7 +141,7 @@ function App() {
           }
           epoch.current = current.control_epoch;
           setConnecting(false); setConnectionError(""); setUpdated(new Date().toLocaleTimeString("zh-CN", {hour12:false}));
-          setState({...current, poll}); setAudit(journal); setMetrics(stats); setPins(pins);
+          setState({...current, poll}); setAudit(journal); setMetrics(stats); setPinRead(pins);
         }
       } catch (error) {
         if (!closed) {
@@ -144,14 +150,15 @@ function App() {
             setStatus(error instanceof Error && error.message === "令牌无效" ? error.message : "无法连接管理端口，请检查服务后重试。");
             return;
           }
+          setPinRead({kind:"unavailable"});
           setConnectionError("连接中断 · 已暂停操作，保留下方最后一次读数。正在尝试重连。");
         }
       }
       if (!closed) timer = setTimeout(refresh, 1300);
     }
     void refresh();
-    return () => { closed = true; clearTimeout(timer); };
-  }, [token]);
+    return () => { closed = true; controller.abort(); clearTimeout(timer); };
+  }, [token,evidenceRequest]);
 
   useEffect(() => {
     if (!token || !state || state.evidence_available === false) return;
@@ -161,7 +168,12 @@ function App() {
         if (!controller.signal.aborted) setEvidence(record);
       }).catch(() => { if (!controller.signal.aborted) setEvidence(null); });
     return () => controller.abort();
-  }, [token, state?.control_epoch, state?.evidence_available]);
+  }, [token, state?.control_epoch, state?.evidence_available, evidenceRequest]);
+
+  function retryEvidence() {
+    setPinRead({kind:"loading"}); setEvidence(null);
+    setEvidenceRequest(value=>value+1);
+  }
 
   useEffect(() => {
     if (!pending || !state) return;
@@ -187,7 +199,7 @@ function App() {
     epoch.current = undefined;
     setUpdated(""); setConnectionError(""); setCourse(null); setSceneBusy(false); setConnecting(!!value);
     setToken(value); setState(null); setStatus(""); setPending(null); setSending(false);
-    setAudit([]); setMetrics(null); setPins(null); setEvidence(null);
+    setAudit([]); setMetrics(null); setPinRead({kind:"loading"}); setEvidence(null);
   }
 
   function connect(event: FormEvent) {
@@ -218,13 +230,21 @@ function App() {
     } finally { if (generation === session.current) setSending(false); }
   }
 
-  if (!state) return <div className="entry"><section className="login">
+  if (!state) return <div className="entry"><Landscape/><section className="login">
     <Mark/><h1>连接管理端口</h1><p>请使用管理员或只读令牌，不使用数据面令牌。</p>
     <form onSubmit={connect}><label htmlFor="token">管理令牌</label><input id="token" type="password" placeholder="粘贴本次会话令牌" autoComplete="off" value={input} onChange={(event) => setInput(event.target.value)} required/>
       <button disabled={connecting}>{connecting ? "正在连接…" : "连接"} <Icon name="arrow"/></button></form>
     {status && <p className="error" role="alert">{status}</p>}<small>仅限本机 · 令牌仅保留在当前页面</small></section></div>;
+  const definitions = evidence?.experiments?.live_definitions;
+  const disabled = sending || !!pending || !!connectionError || controlBusy(state) || sceneBusy;
+  const review = {pinRead,definitions,disabled,retryEvidence,
+    approve:state.role === "administrator" ? (pin:Pin) => {
+      if (disabled || !pins?.includes(pin) || !approvalEvidence(pin,definitions)) return;
+      void operate("/approve",{tool:pin.tool,digest:pin.pending});
+    } : undefined};
   return <>
     <aside className="rail">
+      <Landscape night/>
       <Mark/>
       <nav aria-label="页面章节">{[...(state.live_calls ? [["live","实时调用"]] : []),
         ...(course ? [["scene","场景演示"]] : []), ["overview","运行概览"], ["upstreams","上游与工具"],
@@ -232,7 +252,8 @@ function App() {
         <a key={id} aria-current={(showLive ? id === "live" : showScene ? id === "scene" : (route || "#overview") === "#" + id) ? "page" : undefined} href={"#" + id}><Icon name={id}/>{label}</a>)}</nav>
       <div className="rail-foot">MCPGuard 2.4<span>本机控制台</span></div>
     </aside>
-    <main>
+    <main className={showLive ? "show-live" : ""}>
+      <Landscape/>
       <header id={showLive ? "live" : showScene ? "scene" : "overview"}><div><h1>{showLive ? "实时调用" : showScene ? "场景演示" : "运行概览"}</h1>
         {!showLive && !showScene && <p>当前管理网关 · 指标不含独立实验子网关</p>}</div>
         <div className="session"><span className={connectionError ? "error" : "connected"}>{connectionError ? "连接中断" : "已连接"}</span>
@@ -241,10 +262,7 @@ function App() {
       </header>
       {connectionError && <p role="alert" className="error">{connectionError}</p>}
       {showLive && state.control_epoch && <LiveCalls key={state.control_epoch} token={token} get={getData}
-        epoch={state.control_epoch} instance={state.instance_id} pins={pins} status={status}
-        definitions={evidence?.experiments.live_definitions}
-        disabled={sending || !!pending || !!connectionError || controlBusy(state) || sceneBusy}
-        approve={state.role === "administrator" ? pin => void operate("/approve",{tool:pin.tool,digest:pin.pending}) : undefined}/>}
+        epoch={state.control_epoch} instance={state.instance_id} status={status} {...review}/>}
       {course && <div hidden={!showScene}><Scene key={state.control_epoch} state={state} audit={audit} pins={pins}
         updated={updated} blocked={!!connectionError || sending || !!pending} submit={submitControl} busyChanged={setSceneBusy}
         read={async (path, signal) => (await getData(path, token, "GET", undefined, signal)).json()}/></div>}
@@ -275,13 +293,18 @@ function App() {
             {status && <p className="notice" aria-live="polite">{status}</p>}
           </section>
           <section className="panel" id="pins"><h2>工具指纹</h2>
-            {pins && pins.length ? <div className="table-scroll"><table><thead><tr><th>工具</th><th>已批准</th><th>待审</th><th>操作</th></tr></thead>
+            {state.live_calls && !showLive && <>
+              {status && <p className="live-confirm" data-testid="live-confirm" role="status">{status}</p>}
+              <Pending {...review}/>
+            </>}
+            {pins && pins.length ? <div className="table-scroll"><table><thead><tr><th>工具</th><th>已批准</th><th>待审</th>{!state.live_calls && <th>操作</th>}</tr></thead>
               <tbody>{pins.map((pin) => <tr key={pin.tool}><td>{pin.tool}</td>
                 <td className="digest">{pin.approved || "—"}</td><td className="digest">{pin.pending || "—"}</td>
-                <td>{state.role === "administrator" && pin.pending && /^[a-f0-9]{64}$/.test(pin.pending) &&
+                {!state.live_calls && <td>{state.role === "administrator" && pin.pending && /^[a-f0-9]{64}$/.test(pin.pending) &&
                   <button className="secondary" disabled={sending || pending !== null || controlBusy(state)}
-                          onClick={() => void operate("/approve", { tool: pin.tool, digest: pin.pending })}>批准待审指纹</button>}</td></tr>)}</tbody></table></div>
-            : <p>暂无可读的工具指纹。</p>}
+                          onClick={() => void operate("/approve", { tool: pin.tool, digest: pin.pending })}>批准待审指纹</button>}</td>}</tr>)}</tbody></table></div>
+            : !state.live_calls && <p>{pinRead.kind === "loading" ? "正在读取工具指纹…" :
+                pinRead.kind === "unavailable" ? "指纹信息暂时不可用" : "当前没有登记的工具指纹"}</p>}
           </section>
           <section className="panel" id="audit"><h2>操作审计</h2>
             {audit.length ? <div className="table-scroll"><table><thead><tr><th>时间 UTC</th><th>操作</th><th>来源</th><th>结果</th></tr></thead>
@@ -294,7 +317,7 @@ function App() {
             <Experiments key={token} token={token} administrator={state.role === "administrator"} request={getData}
                          control={state} submitControl={submitControl} onCourse={setCourse}/>}
           <section className="panel" id="evidence"><h2>历史记录</h2><p>仅显示服务启动时载入的历史归档，与当前运行分开。</p>
-            {evidence && !evidence.experiments.live_definitions ? <div className="evidence">{([["Agent 诊断报告", evidence.workflow], ["Trace 传播图", evidence.trace],
+            {evidence && !evidence.experiments?.live_definitions ? <div className="evidence">{([["Agent 诊断报告", evidence.workflow], ["Trace 传播图", evidence.trace],
                 ["实验对照", evidence.experiments]] as const).map(([title, record]) =>
                 <details key={title} onToggle={title === "Trace 传播图" ? (event) => setTraceOpen(event.currentTarget.open) : undefined}>
                   <summary>{title}</summary>

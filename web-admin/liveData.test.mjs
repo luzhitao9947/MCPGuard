@@ -1,6 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cursor, decision, definitionPair, emptyFeed, tone, updateFeed, verdict } from "./src/liveData.ts";
+import { approvalEvidence, cursor, decision, definitionPair, emptyFeed, matchesFilter, readPins, tone, updateFeed, verdict } from "./src/liveData.ts";
+
+test("filters keep hidden catalog decisions, tool failures and TCP timeouts visible",()=>{
+  const list = {method:"tools/list",outcome:"success",decision:"DENY",http_status:200};
+  const ok = {method:"tools/call",outcome:"success",decision:"ALLOW"};
+  const rows = [list,ok,{...ok,summary:{tcp_status:"timeout"}},{...ok,outcome:"tool_error"},
+    {method:null,outcome:"auth_error"},{method:"server/discover",outcome:"success"}];
+  const index = name => rows.flatMap((r,i)=>matchesFilter(r,name)?[i]:[]);
+  assert.deepEqual(index("全部"),[0,1,2,3,4,5]);
+  assert.deepEqual(index("工具调用"),[1,2,3]);
+  assert.deepEqual(index("工具目录"),[0]);
+  assert.deepEqual(index("关键事件"),[0,2,3,4]);
+});
 
 const epoch = "a".repeat(32);
 const other = "b".repeat(32);
@@ -79,4 +91,51 @@ test("definition diff is shown only when approved and pending digests both match
     assert.equal(definitionPair({...pin,...change},evidence),null);
   assert.equal(definitionPair({...pin,changed_sections:null},evidence).limits,null);
   assert.equal(definitionPair(pin,undefined),null);
+});
+
+test("the empty 202 pin cache cannot be presented as the empty 200 inventory",async()=>{
+  assert.deepEqual(await readPins(Response.json([], {status:202})),{kind:"loading"});
+  assert.deepEqual(await readPins(Response.json([], {status:200})),{kind:"ready", rows:[]});
+  assert.deepEqual(await readPins(Response.json([], {status:503})),{kind:"unavailable"});
+  assert.deepEqual(await readPins(new Response("bad JSON")),{kind:"unavailable"});
+});
+
+const pending = {tool:"diagnostics__probe",approved:"a".repeat(64),pending:"b".repeat(64),
+  changed_sections:["description","inputSchema"]};
+const definition = maxLength => ({name:"probe",description:"Registered node length limit "+maxLength,
+  inputSchema:{type:"object",properties:{node:{type:"string",maxLength}}}});
+const previous = {digest:pending.approved,definition:definition(48)};
+const revision = {baseline:previous,current:definition(16),current_digest:pending.pending};
+const review = (pin, snapshot)=>approvalEvidence(pin,{[pending.tool]:snapshot});
+
+test("pin reads reject duplicate tools, omitted approval state and malformed digests",async()=>{
+  assert.deepEqual(await readPins(Response.json([pending])),{kind:"ready",rows:[pending]});
+  for(const invalid of [[pending,pending],[{...pending,approved:undefined}],[{...pending,approved:""}],
+    [{...pending,changed_sections:"description"}],[{...pending,pending:"0"}],null,{}]) {
+    assert.equal((await readPins(Response.json(invalid))).kind,"unavailable");
+  }
+});
+
+test("live approval needs both real definitions and cannot reuse old or mismatched material",()=>{
+  assert.deepEqual(review(pending,revision),{before:previous.definition,after:revision.current,limits:[48,16]});
+  for(const incomplete of [{baseline:null},{baseline:{digest:pending.approved}},
+      {baseline:{...previous,digest:pending.pending}},{current_digest:pending.approved},
+      {current:undefined},{current:{}},{current:{...revision.current,name:"other"}},
+      {current:{...revision.current,inputSchema:{type:"object"}}}]) {
+    assert.equal(review(pending,{...revision,...incomplete}),null);
+  }
+  assert.equal(review({...pending,pending:"c".repeat(64)},revision),null);
+  assert.equal(review({...pending,pending:null},revision),null);
+  assert.equal(review({...pending,tool:"other__probe"},revision),null);
+  assert.equal(approvalEvidence(pending,null),null);
+});
+
+test("first registration requires explicit absence of an approval and a matching current snapshot",()=>{
+  const pin={...pending,approved:null};
+  const first={...revision,baseline:null};
+  assert.deepEqual(review(pin,first),{before:null,after:revision.current,limits:null});
+  assert.equal(review(pin,revision),null);
+  assert.equal(review({...pin,approved:undefined},first),null);
+  assert.equal(review(pin,{...first,current_digest:pending.approved}),null);
+  assert.equal(review(pin,{...first,current:null}),null);
 });
