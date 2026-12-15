@@ -1,0 +1,94 @@
+{
+  "file": "course-preview.zip",
+  "entries": 100,
+  "bytes": 899020,
+  "sha256": "b1bdd634d9f9a73ddd86cc30209255f3ca4b0daa4a65422e855caa174ee1aef1",
+  "runtime": "f40920ca8b2f358de55269f21c7d1b96e972766bab9a45b3f7ab52b9d4cf6822",
+  "checked": 99,
+  "preview": true,
+  "built": "2d368f6524fb133a22ba228ea06ec6d57864b682cb1e7510fad655da97b12dd2",
+  "gateway": "f8fa15661a431a5019bf3c3e2c2f0d5bdb200889d93ca4317dfedd2b2cc27dca",
+  "runs": [
+    {
+      "gateway": "build/mcpguard",
+      "initial_enrollment": true,
+      "assets": {
+        "/": "98517d790429653a15a87f13e1b0c4c7eb3fdb47cc055fa7e8bef00464e66b42",
+        "/assets/main.js": "866864b17cacf640079649b928c5a63788e70e62412a64c845c26978e792a771",
+        "/assets/main.css": "a0a3c3e3fc597261ea207703208e3e06408e818ea5924026498d470584897638"
+      },
+      "trace_ids": [
+        "998488dd747d76553b632c0f4bcad2a3",
+        "d9885757221b14dae8f353702246376e"
+      ],
+      "observations": {
+        "metrics__sample": {
+          "node": "gateway",
+          "provenance": "observed",
+          "metrics": {
+            "mcpguard_proxy_active_requests": 1,
+            "mcpguard_proxy_queued_requests": 0,
+            "mcpguard_upstream_requests": 1,
+            "mcpguard_reactor_timer_lag_peak_us": 0
+          },
+          "observed_at_ms": 1797323875097
+        },
+        "diagnostics__probe": {
+          "node": "gateway",
+          "provenance": "observed",
+          "tcp_status": "connected",
+          "elapsed_us": 117,
+          "observed_at_ms": 1797323875102
+        }
+      },
+      "matched_upstream": true
+    },
+    {
+      "gateway": "bin/mcpguard",
+      "initial_enrollment": false,
+      "assets": {
+        "/": "98517d790429653a15a87f13e1b0c4c7eb3fdb47cc055fa7e8bef00464e66b42",
+        "/assets/main.js": "866864b17cacf640079649b928c5a63788e70e62412a64c845c26978e792a771",
+        "/assets/main.css": "a0a3c3e3fc597261ea207703208e3e06408e818ea5924026498d470584897638"
+      },
+      "trace_ids": [
+        "ae850df60f301dc0a3472e49daed7f74",
+        "5fbf31f4e5357464c10673f5c59fe740"
+      ],
+      "observations": {
+        "metrics__sample": {
+          "node": "gateway",
+          "provenance": "observed",
+          "metrics": {
+            "mcpguard_proxy_active_requests": 1,
+            "mcpguard_proxy_queued_requests": 0,
+            "mcpguard_upstream_requests": 1,
+            "mcpguard_reactor_timer_lag_peak_us": 0
+          },
+          "observed_at_ms": 1797323875765
+        },
+        "diagnostics__probe": {
+          "node": "gateway",
+          "provenance": "observed",
+          "tcp_status": "connected",
+          "elapsed_us": 149,
+          "observed_at_ms": 1797323875769
+        }
+      },
+      "matched_upstream": true
+    }
+  ],
+  "private_state_removed": true,
+  "web": {
+    "browser": "159.0.8154.59",
+    "gateway_svg_paths": 8,
+    "assets": {
+      "/": "98517d790429653a15a87f13e1b0c4c7eb3fdb47cc055fa7e8bef00464e66b42",
+      "/assets/main.css": "a0a3c3e3fc597261ea207703208e3e06408e818ea5924026498d470584897638",
+      "/assets/main.js": "866864b17cacf640079649b928c5a63788e70e62412a64c845c26978e792a771"
+    },
+    "errors": [],
+    "matched_traces": 2
+  },
+  "verified": true
+}

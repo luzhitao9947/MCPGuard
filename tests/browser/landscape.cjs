@@ -32,6 +32,14 @@ const save=(name,body)=>writeFileSync(join(out,name),JSON.stringify(body,null,2)
     await page.waitForTimeout(250);
     const scroll=await page.evaluate(()=>document.documentElement.scrollWidth);
     assert(scroll<=width, name+" overflow "+scroll);
+    const brand=page.locator(".brand-icon");
+    assert.equal(await brand.innerText(),"",name+" text logo");
+    const mark=await brand.locator("svg").boundingBox();
+    assert(mark && mark.width>=32 && Math.abs(mark.width-mark.height)<1,name+" brand size");
+    if(name!=="login"){
+      const sun=await page.locator("main .river-scroll > g > circle").boundingBox();
+      assert(sun && Math.abs(sun.width-sun.height)<1,name+" stretched sun");
+    }
     if (width>=1200 && await test("list").isVisible()) {
       assert(await page.locator(".live-stamp,.live-time").evaluateAll(items=>items.every(el=>{
         const r=document.createRange(); r.selectNodeContents(el.firstChild);

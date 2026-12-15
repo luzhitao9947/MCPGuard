@@ -20,6 +20,7 @@ export const Landscape = memo(function Landscape({night=false}: {night?:boolean}
       </linearGradient>
       <linearGradient id={prefix+"fade"}>
         <stop stopColor="white" stopOpacity={night?1:0}/><stop offset=".23" stopColor="white" stopOpacity={night?1:.06}/>
+        <stop offset=".36" stopColor="white" stopOpacity={night?1:.30}/>
         <stop offset=".51" stopColor="white"/>
       </linearGradient>
       <linearGradient id={prefix+"fog"} x2="0" y2="1">

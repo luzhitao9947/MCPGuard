@@ -1,0 +1,393 @@
+{
+  "mode": "read",
+  "errors": [],
+  "writes": [],
+  "views": [
+    {
+      "name": "login",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "initial",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "all",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "diagnostics__probe",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "metrics__sample",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    },
+    {
+      "name": "full-hd",
+      "width": 1920,
+      "height": 1080,
+      "scroll": 1920
+    },
+    {
+      "name": "split",
+      "width": 920,
+      "height": 860,
+      "scroll": 920
+    },
+    {
+      "name": "phone",
+      "width": 420,
+      "height": 820,
+      "scroll": 420
+    },
+    {
+      "name": "overview",
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366
+    }
+  ],
+  "assets": {
+    "/": {
+      "status": 200,
+      "sha256": "98517d790429653a15a87f13e1b0c4c7eb3fdb47cc055fa7e8bef00464e66b42"
+    },
+    "/assets/main.css": {
+      "status": 200,
+      "sha256": "a0a3c3e3fc597261ea207703208e3e06408e818ea5924026498d470584897638"
+    },
+    "/assets/main.js": {
+      "status": 200,
+      "sha256": "866864b17cacf640079649b928c5a63788e70e62412a64c845c26978e792a771"
+    }
+  },
+  "browser": "159.0.8154.59",
+  "observations": [
+    {
+      "node": "gateway",
+      "provenance": "observed",
+      "metrics": {
+        "mcpguard_proxy_active_requests": 1,
+        "mcpguard_proxy_queued_requests": 0,
+        "mcpguard_upstream_requests": 1,
+        "mcpguard_reactor_timer_lag_peak_us": 2022
+      },
+      "observed_at_ms": 1797323715319
+    },
+    {
+      "node": "gateway",
+      "provenance": "observed",
+      "tcp_status": "connected",
+      "elapsed_us": 179,
+      "observed_at_ms": 1797323715324
+    }
+  ],
+  "scope": "Isolated HTTP clients, actual C gateway and HTTPS tools",
+  "epoch": "4aaf3c4fc9d5f9f1a67ddfe311e3eba8",
+  "before": {
+    "epoch": "4aaf3c4fc9d5f9f1a67ddfe311e3eba8",
+    "capacity": 128,
+    "oldest": 1,
+    "latest": 3,
+    "next": 3,
+    "more": false,
+    "reset": false,
+    "lost": 0,
+    "dropped": 0,
+    "calls": [
+      {
+        "protocol": "modern",
+        "request_id": "live-initial-enrollment",
+        "reason": "definition_quarantined",
+        "summary": {
+          "names": [],
+          "tool_count": 0
+        },
+        "id_type": "string",
+        "decision_tool": "diagnostics__probe",
+        "method": "tools/list",
+        "tool": null,
+        "trace_id": "fad257b3c81930f117f0d1e487329f91",
+        "span_id": "64c3b98fad19a0c6",
+        "parent_span_id": null,
+        "decision": "DENY",
+        "outcome": "success",
+        "at_ms": 1797323715245,
+        "duration_us": 41233,
+        "http_status": 200,
+        "rpc_code": null,
+        "upstreams": [
+          {
+            "name": "diagnostics",
+            "method": "tools/list",
+            "span_id": "d5205a604062dfd6",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 3954
+          },
+          {
+            "name": "metrics",
+            "method": "tools/list",
+            "span_id": "e714cdabb7810eed",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 4323
+          }
+        ],
+        "upstreams_omitted": 0,
+        "seq": 1
+      },
+      {
+        "protocol": "modern",
+        "request_id": "1",
+        "reason": null,
+        "summary": {
+          "metrics": {
+            "mcpguard_proxy_active_requests": 1,
+            "mcpguard_proxy_queued_requests": 0,
+            "mcpguard_upstream_requests": 1,
+            "mcpguard_reactor_timer_lag_peak_us": 2022
+          }
+        },
+        "id_type": "number",
+        "method": "tools/call",
+        "tool": "metrics__sample",
+        "trace_id": "52f4cefbd5d52c7d92267f05d1ad9dd4",
+        "span_id": "b1952a6633c52772",
+        "parent_span_id": null,
+        "decision": "ALLOW",
+        "outcome": "success",
+        "at_ms": 1797323715319,
+        "duration_us": 5537,
+        "http_status": 200,
+        "rpc_code": null,
+        "upstreams": [
+          {
+            "name": "metrics",
+            "method": "tools/list",
+            "span_id": "09450e00a9dda182",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 2661
+          },
+          {
+            "name": "metrics",
+            "method": "tools/call",
+            "span_id": "21aa04c6f539bd15",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 2173
+          }
+        ],
+        "upstreams_omitted": 0,
+        "seq": 2
+      },
+      {
+        "protocol": "modern",
+        "request_id": "2",
+        "reason": null,
+        "summary": {
+          "tcp_status": "connected",
+          "elapsed_us": 179
+        },
+        "id_type": "number",
+        "method": "tools/call",
+        "tool": "diagnostics__probe",
+        "trace_id": "6baf7d21ddc34964572de9bcc9c7305d",
+        "span_id": "d2c9b1308e88c5e9",
+        "parent_span_id": null,
+        "decision": "ALLOW",
+        "outcome": "success",
+        "at_ms": 1797323715324,
+        "duration_us": 4110,
+        "http_status": 200,
+        "rpc_code": null,
+        "upstreams": [
+          {
+            "name": "diagnostics",
+            "method": "tools/list",
+            "span_id": "befd16b57dea6f4e",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 2144
+          },
+          {
+            "name": "diagnostics",
+            "method": "tools/call",
+            "span_id": "0ff90b74d127bba7",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 1564
+          }
+        ],
+        "upstreams_omitted": 0,
+        "seq": 3
+      }
+    ]
+  },
+  "after": {
+    "epoch": "4aaf3c4fc9d5f9f1a67ddfe311e3eba8",
+    "capacity": 128,
+    "oldest": 1,
+    "latest": 3,
+    "next": 3,
+    "more": false,
+    "reset": false,
+    "lost": 0,
+    "dropped": 0,
+    "calls": [
+      {
+        "protocol": "modern",
+        "request_id": "live-initial-enrollment",
+        "reason": "definition_quarantined",
+        "summary": {
+          "names": [],
+          "tool_count": 0
+        },
+        "id_type": "string",
+        "decision_tool": "diagnostics__probe",
+        "method": "tools/list",
+        "tool": null,
+        "trace_id": "fad257b3c81930f117f0d1e487329f91",
+        "span_id": "64c3b98fad19a0c6",
+        "parent_span_id": null,
+        "decision": "DENY",
+        "outcome": "success",
+        "at_ms": 1797323715245,
+        "duration_us": 41233,
+        "http_status": 200,
+        "rpc_code": null,
+        "upstreams": [
+          {
+            "name": "diagnostics",
+            "method": "tools/list",
+            "span_id": "d5205a604062dfd6",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 3954
+          },
+          {
+            "name": "metrics",
+            "method": "tools/list",
+            "span_id": "e714cdabb7810eed",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 4323
+          }
+        ],
+        "upstreams_omitted": 0,
+        "seq": 1
+      },
+      {
+        "protocol": "modern",
+        "request_id": "1",
+        "reason": null,
+        "summary": {
+          "metrics": {
+            "mcpguard_proxy_active_requests": 1,
+            "mcpguard_proxy_queued_requests": 0,
+            "mcpguard_upstream_requests": 1,
+            "mcpguard_reactor_timer_lag_peak_us": 2022
+          }
+        },
+        "id_type": "number",
+        "method": "tools/call",
+        "tool": "metrics__sample",
+        "trace_id": "52f4cefbd5d52c7d92267f05d1ad9dd4",
+        "span_id": "b1952a6633c52772",
+        "parent_span_id": null,
+        "decision": "ALLOW",
+        "outcome": "success",
+        "at_ms": 1797323715319,
+        "duration_us": 5537,
+        "http_status": 200,
+        "rpc_code": null,
+        "upstreams": [
+          {
+            "name": "metrics",
+            "method": "tools/list",
+            "span_id": "09450e00a9dda182",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 2661
+          },
+          {
+            "name": "metrics",
+            "method": "tools/call",
+            "span_id": "21aa04c6f539bd15",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 2173
+          }
+        ],
+        "upstreams_omitted": 0,
+        "seq": 2
+      },
+      {
+        "protocol": "modern",
+        "request_id": "2",
+        "reason": null,
+        "summary": {
+          "tcp_status": "connected",
+          "elapsed_us": 179
+        },
+        "id_type": "number",
+        "method": "tools/call",
+        "tool": "diagnostics__probe",
+        "trace_id": "6baf7d21ddc34964572de9bcc9c7305d",
+        "span_id": "d2c9b1308e88c5e9",
+        "parent_span_id": null,
+        "decision": "ALLOW",
+        "outcome": "success",
+        "at_ms": 1797323715324,
+        "duration_us": 4110,
+        "http_status": 200,
+        "rpc_code": null,
+        "upstreams": [
+          {
+            "name": "diagnostics",
+            "method": "tools/list",
+            "span_id": "befd16b57dea6f4e",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 2144
+          },
+          {
+            "name": "diagnostics",
+            "method": "tools/call",
+            "span_id": "0ff90b74d127bba7",
+            "result": "ok",
+            "submitted": true,
+            "http_status": 200,
+            "duration_us": 1564
+          }
+        ],
+        "upstreams_omitted": 0,
+        "seq": 3
+      }
+    ]
+  },
+  "verified": true
+}

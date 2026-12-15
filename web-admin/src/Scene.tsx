@@ -26,7 +26,17 @@ export function Icon({name}: {name: string}) {
     strokeLinecap="round" strokeLinejoin="round"><path d={drawings[name]}/></svg>;
 }
 export function Mark() {
-  return <div className="brand"><span className="brand-icon" aria-hidden="true">守</span>
+  return <div className="brand"><span className="brand-icon" aria-hidden="true">
+    <svg viewBox="0 0 48 48" focusable="false" fill="currentColor">
+      <path d="M8 1h32l7 7v32l-7 7H8l-7-7V8Z" fill="#a53426" stroke="#e6c782" strokeWidth="1.6"/>
+      <path d="M10 4h28l6 6v28l-6 6H10l-6-6V10Z" fill="none" stroke="#f3d89d" opacity=".7"/>
+      <path d="M9 14q6 2 13-5l2-3 2 3q7 7 13 5l-4 4H13Z"/>
+      <path d="M16 19h16v3H16Z" fill="#efc476"/>
+      <path d="M19 19v3m5-3v3m5-3v3" stroke="#a53426" strokeWidth="2"/>
+      <path d="M6 22q6 3 12-1h12q6 4 12 1l-5 5H11Z"/>
+      <path d="M12 28h24l2 11h-9v-4a5 5 0 0 0-10 0v4h-9Z"/>
+      <path d="M8 39h11m10 0h11" stroke="#efc476" strokeWidth="2" strokeLinecap="round"/>
+    </svg></span>
     <div><strong>MCPGuard</strong><small>智能体网关</small></div></div>;
 }
 
