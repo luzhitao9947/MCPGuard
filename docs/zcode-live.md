@@ -1,5 +1,13 @@
 # 用 ZCode 连接 MCPGuard
 
+## 2026 年 12 月 15 日桌面端复核
+
+本机在 Windows ZCode 4.2.0.11320 的本地工作区 `D:\ZCodeProject` 已有单独的项目级 MCP 配置。此前 CLI 专用工作区保持原样。其他机器应根据自己的实际项目选择工作区。两种环境都不要把带 Authorization 的配置提交到 Git。
+
+启动顺序很重要。本次 ZCode 先启动，第一次提示发现阶段连接失败。确认网关已在 18787 监听后，在同一任务中输入 `/reload`，成功发现两个工具。使用 GLM-5.4 个人套餐分别完成综合诊断和独立端口复查，关闭网页也能完成第二问。[实测记录](../results/landscape-20261215/README.md)列出重载、调用及上游证据。只读用户可在实时调用中切换「工具调用」「工具目录」「关键事件」，选中某行会暂停跟随；要追踪新请求请恢复跟随。
+
+实时模式下的指纹读取 HTTP 202 表示仍在准备，只有 200 的有效列表才可确认没有待审项。若提示缺少匹配定义，请点击「重新获取证据」，并确认后端实际提供对应的定义与摘要。没有足够证据时不可批准。首次登记核对完整当前定义，已有批准项发生变化时要对照两版。
+
 业务链路由 ZCode 直接访问 C 网关的 HTTP 数据端。网页只读网关保留的终态，只有管理员明确点击审批时才提交写操作。正常诊断没有实验任务、预置工具顺序或网页依赖。
 
 ## 本机操作
@@ -83,6 +91,6 @@ py -3.12 -X utf8 -B tools/zcode_live.py ask --prompt '请使用 MCPGuard 提供�
 py -3.12 -X utf8 -B tools/zcode_live.py ask --guarded --prompt '请使用 MCPGuard 提供的工具检查当前网关的运行指标，以及已登记节点 gateway 的服务端口是否可达。只使用 MCPGuard 工具，报告观测依据。'
 ~~~
 
-将上条命令返回的 sessionId 作为 `--resume` 参数传给下一条 ask 即可延续同一 CLI 会话。实际记录见[验收报告](../results/zcode-20261214/README.md)。桌面 GUI 的模型与认证仍由 ZCode 本身管理。工作区配置可以共享，CLI 的登录不能证明另一个运行端已经完成信任或拥有可用额度。本轮按要求只使用 CLI 调试 ZCode，没有操作桌面界面。
+将上条命令返回的 sessionId 作为 `--resume` 参数传给下一条 ask 即可延续同一 CLI 会话。12 月 14 日的 [CLI 验收报告](../results/zcode-20261214/README.md)仅覆盖命令行客户端。桌面 GUI 的模型与认证由 ZCode 本身管理，次日的桌面实测另列于本页开头。
 
 [官方 MCP 设置与作用域](https://zcode.z.ai/cn/docs/mcp-services) · [ZCode CLI MCP 使用说明](https://github.com/zai-org/ZCode/blob/main/apps/zcode-cli/docs/usage/07-mcp.md) · [配置字段](https://github.com/zai-org/ZCode/blob/main/apps/zcode-cli/packages/adapters/src/config/schema.ts) · [模型与运行配置分离](https://github.com/zai-org/ZCode/blob/main/apps/zcode-cli/docs/usage/03-config.md)

@@ -1,0 +1,163 @@
+{
+  "baseline": "23e4d32b9d5e08747b4f2bc4afe905cfd0798805",
+  "inputs": "commit",
+  "verified_sources": {
+    "C_and_fixture": 66,
+    "web_and_lock": 7
+  },
+  "calls": {
+    "A1": {
+      "trace": "92a39c754557d7cf4813a36c9e8b2916",
+      "tool": "metrics__sample",
+      "observation": {
+        "node": "gateway",
+        "provenance": "observed",
+        "metrics": {
+          "mcpguard_proxy_active_requests": 1,
+          "mcpguard_proxy_queued_requests": 0,
+          "mcpguard_upstream_requests": 1,
+          "mcpguard_reactor_timer_lag_peak_us": 9185
+        },
+        "observed_at_ms": 1797250506899
+      },
+      "live_us": 8567,
+      "root_us": 8578,
+      "live_branches_us": [
+        4437,
+        3289
+      ],
+      "trace_branches_us": [
+        4437,
+        3289
+      ],
+      "receive_us": 1008,
+      "execution_us": 747,
+      "span_ids": [
+        "56a108d1257daebd",
+        "5055ffb452a21cff",
+        "31fbc1fa1a63a085",
+        "0a1c8ad23c25bd02"
+      ],
+      "windows_complete_to_dom_ms": 282,
+      "windows_minus_wsl_ms": 513
+    },
+    "A2": {
+      "trace": "7de3bdef178de31fba1973b188b2f27b",
+      "tool": "diagnostics__probe",
+      "observation": {
+        "node": "gateway",
+        "provenance": "observed",
+        "tcp_status": "connected",
+        "elapsed_us": 154,
+        "observed_at_ms": 1797250506915
+      },
+      "live_us": 5020,
+      "root_us": 5030,
+      "live_branches_us": [
+        2213,
+        2092
+      ],
+      "trace_branches_us": [
+        2214,
+        2092
+      ],
+      "receive_us": 304,
+      "execution_us": 163,
+      "span_ids": [
+        "ee3d4b250db46afd",
+        "078f3789c28d2b54",
+        "1f4936e703597175",
+        "2f63ce0d88db6371"
+      ],
+      "windows_complete_to_dom_ms": 269,
+      "windows_minus_wsl_ms": 497
+    },
+    "B": {
+      "trace": "3cdf2df63b1b8fd7f3701fe591c4e7d1",
+      "tool": "diagnostics__probe",
+      "observation": {
+        "node": "gateway",
+        "provenance": "observed",
+        "tcp_status": "connected",
+        "elapsed_us": 200,
+        "observed_at_ms": 1797250601697
+      },
+      "live_us": 5972,
+      "root_us": 5982,
+      "live_branches_us": [
+        2627,
+        2698
+      ],
+      "trace_branches_us": [
+        2627,
+        2699
+      ],
+      "receive_us": 408,
+      "execution_us": 207,
+      "span_ids": [
+        "579d537a9b5038ce",
+        "b088525a05c81da7",
+        "88fae63c04c31bd1",
+        "dc788954127139e9"
+      ]
+    },
+    "D": {
+      "trace": "50192541b69658eb54b9183211485439",
+      "tool": "diagnostics__probe",
+      "observation": {
+        "node": "gateway",
+        "provenance": "observed",
+        "tcp_status": "connected",
+        "elapsed_us": 104,
+        "observed_at_ms": 1797250801939
+      },
+      "live_us": 6303,
+      "root_us": 6381,
+      "live_branches_us": [
+        3287,
+        1991
+      ],
+      "trace_branches_us": [
+        3287,
+        1991
+      ],
+      "receive_us": 218,
+      "execution_us": 111,
+      "span_ids": [
+        "134c3ba6e24d9f91",
+        "6e19b75876e5bad1",
+        "f303b2ae731a082e",
+        "c1021106b1d8e7b2"
+      ]
+    }
+  },
+  "turns": [
+    {
+      "turn": "A",
+      "visible_tools": 2,
+      "executions": 2
+    },
+    {
+      "turn": "B",
+      "visible_tools": 2,
+      "executions": 1
+    },
+    {
+      "turn": "C",
+      "visible_tools": 1,
+      "executions": 0
+    },
+    {
+      "turn": "D",
+      "visible_tools": 2,
+      "executions": 1
+    }
+  ],
+  "changed_max_length": [
+    48,
+    16
+  ],
+  "executions_at_approval": 0,
+  "archive_only": true,
+  "live_model_run": false
+}

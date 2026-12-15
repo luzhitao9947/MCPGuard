@@ -1,5 +1,9 @@
 # MCPGuard
 
+**青绿山水控制台与桌面实测**　[本轮结果与截图](results/landscape-20261215/README.md) · [ZCode 演示](docs/zcode-live.md) · [网络函数速查](docs/course-network.md)
+
+实时调用页支持全部、工具调用、工具目录、关键事件四种筛选。指纹仍在读取、暂时不可用、已就绪三种状态分开显示。两处实时审批入口都要先核对当前定义与摘要，缺失时可重新获取证据。桌面端如在网关启动前打开，请先确认网关监听，再在 ZCode 输入 `/reload`。
+
 **实时调用**　[ZCode 与个人 GLM 接入](docs/zcode-live.md) · [持续服务](docs/live-serve.md) · [实际 CLI 验收和网页截图](results/zcode-20261214/README.md)
 
 在已登记工具的本机 WSL2 源码目录执行 `export PATH="$HOME/node22/bin:$PATH"`、`export BUILD_DIR="$HOME/.cache/mcpguard/zcode-20261214-build"` 和 `make live`。首次安装、只读登录、ZCode 专用工作区及审批过程见上方说明。ZCode 连接数据端 18787，浏览器连接管理端 18788。实时服务等待客户端请求，不运行课程脚本。原有六阶段教学入口仍用 `make demo-v2`。

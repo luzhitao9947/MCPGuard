@@ -1,0 +1,81 @@
+{
+  "scope": "Real loopback gateway and Chromium. Client-side injections explicitly listed. No ZCode.",
+  "real": [
+    {
+      "approval": "metrics__sample",
+      "revision": 1,
+      "epoch": "779791ca08b5d4ecf72da1789bb899f9",
+      "digest": "4893c52364abf322429d48a0981facf20e4aca8f82692c66a9ee2294a31f528f",
+      "http": 202,
+      "ticket": 1,
+      "hash": "#live",
+      "applied": true
+    },
+    {
+      "approval": "diagnostics__probe",
+      "revision": 1,
+      "epoch": "779791ca08b5d4ecf72da1789bb899f9",
+      "digest": "e691bc5bf3799df0e0d78fed8868d9666784754a274e64bfa4247d318160579f",
+      "http": 202,
+      "ticket": 2,
+      "hash": "#live",
+      "applied": true
+    },
+    {
+      "epoch": "779791ca08b5d4ecf72da1789bb899f9",
+      "revision": 1,
+      "gateway": "f8fa15661a431a5019bf3c3e2c2f0d5bdb200889d93ca4317dfedd2b2cc27dca",
+      "before": [],
+      "after": [
+        "diagnostics__probe",
+        "metrics__sample"
+      ]
+    },
+    {
+      "reader": "no approval button on either surface",
+      "http": 403
+    },
+    {
+      "approval": "diagnostics__probe",
+      "revision": 2,
+      "epoch": "81c260350d9b8ce2a7c87974e48c115b",
+      "digest": "75aec3e740897e5de59b1ca5e1c033bef32d4b86dbe3eb068cdb7d9c3b96b195",
+      "http": 202,
+      "ticket": 3,
+      "hash": "#pins",
+      "applied": true
+    },
+    {
+      "epoch": "81c260350d9b8ce2a7c87974e48c115b",
+      "revision": 2,
+      "gateway": "f8fa15661a431a5019bf3c3e2c2f0d5bdb200889d93ca4317dfedd2b2cc27dca",
+      "before": [
+        "metrics__sample"
+      ],
+      "after": [
+        "diagnostics__probe",
+        "metrics__sample"
+      ]
+    }
+  ],
+  "injected": [
+    "GET /pins 202 [] loading",
+    "200 [] ready",
+    "503 unavailable",
+    "missing startup definitions blocked first registration",
+    "mismatched approved digest blocked live and pins surfaces",
+    "same-ticket stale poll ignored",
+    "fresh rejected receipt never promoted to applied",
+    "a receipt from another control epoch was not accepted"
+  ],
+  "pageErrors": 0,
+  "expected503": 1,
+  "consoleErrors": 0,
+  "browser": "158.0.8127.108",
+  "assets": {
+    "index.html": "98517d790429653a15a87f13e1b0c4c7eb3fdb47cc055fa7e8bef00464e66b42",
+    "assets/main.js": "6ecf2bceb0d919e4defcbe38da8bd16c220b50ec93ea51c5d9232eb0c91d68cc",
+    "assets/main.css": "49ba7cd0b653b607d6553bbd7c34b7cd5da3e64b77d9bd55adba81369059c36f"
+  },
+  "verified": true
+}

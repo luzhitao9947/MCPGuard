@@ -7,9 +7,9 @@
     "scope": "Local WSL release with separately identified 4h and 8h binaries",
     "archive": "deliverables/MCPGuard-2.3-release.zip"
   },
-  "current_task": "zcode-live",
-  "current_work_package": "zcode-live",
-  "current_subtask": "ZCode CLI + GLM personal plan and headless MCPGuard monitor verified. GUI demonstration guide prepared.",
+  "current_task": "course-landscape",
+  "current_work_package": "course-landscape",
+  "current_subtask": "Verified real desktop calls, filtered live console, pin evidence and school report (personal fields intentionally blank)",
   "status": "VERIFIED",
   "verified_tasks": [
     "S1 local bounded spool and delivery",
@@ -108,10 +108,11 @@
     "R10 offline raw ZIP replay of R1-R8, R9 probe and operator-stop prefix",
     "R10 short-window local qualification; 122 Release and 122 ASan/UBSan including fixture and snapshot rechecks, Web 9, installed, SDK, 2 SPDX inventories and offline analysis",
     "Course demo: bounded replay readiness, WSL build preflight, real workflow and catalog web controls, two isolated Chrome rounds",
-    "ZCode CLI real natural tasks, independent HTTPS observations, bounded live terminal records, explicit approval and fresh retry, browser close and reconnect"
+    "ZCode CLI real natural tasks, independent HTTPS observations, bounded live terminal records, explicit approval and fresh retry, browser close and reconnect",
+    "20261215 desktop GLM diagnostic and followup + landscape console + pin read/approval + course regression"
   ],
-  "next_action": "Run make live, open the Windows MCPGuard-Live workspace in ZCode Desktop, confirm the active individual plan and workspace trust, and send a new task. GUI client operation is user-led, not verified by CLI.",
-  "next_verification_command": "python3 -B results/zcode-20261214/reconcile.py",
+  "next_action": "For another demonstration start make live, reload the desktop task after gateway startup, then issue a fresh question. No automatic experiments.",
+  "next_verification_command": "python3 -B results/landscape-20261215/verify.py",
   "paired_capacity": {
     "status": "VERIFIED",
     "reason": "Supervisor exit=0 and primary.json validated; adverse pairs must be reported",
@@ -456,7 +457,10 @@
     "docs/zcode-live.md",
     "docs/live-serve.md",
     "results/zcode-20261214/README.md",
-    "results/zcode-20261214/verification.json"
+    "results/zcode-20261214/verification.json",
+    "results/landscape-20261215/README.md",
+    "results/landscape-20261215/verification.json",
+    "results/landscape-20261215/pin-tests/trial-2/checks.json"
   ],
   "blocked_external": [
     "Docker Compose",
@@ -662,5 +666,21 @@
     "guide": "docs/zcode-live.md",
     "evidence": "results/zcode-20261214/README.md",
     "notes": "One incorrect retrospective model assertion about tool availability. The previous catalog had only the metrics tool."
+  },
+  "landscape_20261215": {
+    "code": "e2be76373c8a034318df9f641da79562ef23b2fe",
+    "base": "23e4d32b9d5e08747b4f2bc4afe905cfd0798805",
+    "desktop_verified": true,
+    "client": "Windows ZCode 4.2.0.11320",
+    "provider": "account:bigmodel-individual-coding-plan",
+    "model": "GLM-5.4",
+    "web_tests": 30,
+    "tools_per_turn": [
+      0,
+      2,
+      1
+    ],
+    "first_failure": "connection failure before reload",
+    "guide": "results/landscape-20261215/README.md"
   }
 }

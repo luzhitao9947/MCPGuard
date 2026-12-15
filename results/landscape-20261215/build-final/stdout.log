@@ -1,0 +1,227 @@
+v22.21.1
+10.9.4
+
+> mcpguard-admin@0.1.0 pretest
+> node check-env.mjs
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: restored durable high-water mark is idle and permits new submissions
+ok 1 - restored durable high-water mark is idle and permits new submissions
+  ---
+  duration_ms: 0.638544
+  type: 'test'
+  ...
+# Subtest: ignore all state fetches started before the receipt was read
+ok 2 - ignore all state fetches started before the receipt was read
+  ---
+  duration_ms: 0.176937
+  type: 'test'
+  ...
+# Subtest: match ticket and epoch before reporting the control result
+ok 3 - match ticket and epoch before reporting the control result
+  ---
+  duration_ms: 0.124601
+  type: 'test'
+  ...
+# Subtest: legacy gateways fall back to the counter comparison and label missing epoch evidence
+ok 4 - legacy gateways fall back to the counter comparison and label missing epoch evidence
+  ---
+  duration_ms: 0.141299
+  type: 'test'
+  ...
+# Subtest: a durable publication audit does not claim application by the running gateway
+ok 5 - a durable publication audit does not claim application by the running gateway
+  ---
+  duration_ms: 0.148183
+  type: 'test'
+  ...
+# Subtest: each stage links its own job and trace, then carries the pending fingerprint to recovery
+ok 6 - each stage links its own job and trace, then carries the pending fingerprint to recovery
+  ---
+  duration_ms: 1.503909
+  type: 'test'
+  ...
+# Subtest: discard stale session, job, result, stage, unfinished task and malformed output
+ok 7 - discard stale session, job, result, stage, unfinished task and malformed output
+  ---
+  duration_ms: 1.061012
+  type: 'test'
+  ...
+# Subtest: matching fingerprints alone cannot bind an earlier session or different step
+ok 8 - matching fingerprints alone cannot bind an earlier session or different step
+  ---
+  duration_ms: 0.211324
+  type: 'test'
+  ...
+# Subtest: trace from a different probe, a previous job or without parent evidence cannot be attached
+ok 9 - trace from a different probe, a previous job or without parent evidence cannot be attached
+  ---
+  duration_ms: 0.313184
+  type: 'test'
+  ...
+# Subtest: HTTP 200 requires a matching RPC, successful tool result, real call and approved version
+ok 10 - HTTP 200 requires a matching RPC, successful tool result, real call and approved version
+  ---
+  duration_ms: 0.30437
+  type: 'test'
+  ...
+# Subtest: authentication errors and uncorroborated HTTP 403 do not prove definition quarantine
+ok 11 - authentication errors and uncorroborated HTTP 403 do not prove definition quarantine
+  ---
+  duration_ms: 0.172605
+  type: 'test'
+  ...
+# Subtest: HTTP 503 must be linked to an applied preset rule for this request
+ok 12 - HTTP 503 must be linked to an applied preset rule for this request
+  ---
+  duration_ms: 0.943233
+  type: 'test'
+  ...
+# Subtest: diagnosis requires successful final attempts, fixture logs and observed TCP connectivity
+ok 13 - diagnosis requires successful final attempts, fixture logs and observed TCP connectivity
+  ---
+  duration_ms: 0.329142
+  type: 'test'
+  ...
+# Subtest: missing data cannot produce a verified but empty diagnostic card
+ok 14 - missing data cannot produce a verified but empty diagnostic card
+  ---
+  duration_ms: 0.352994
+  type: 'test'
+  ...
+# Subtest: reader preserves failed attempts and can still observe a valid retry
+ok 15 - reader preserves failed attempts and can still observe a valid retry
+  ---
+  duration_ms: 0.424679
+  type: 'test'
+  ...
+# Subtest: chart uses recorded denominators and preserves zero outcomes
+ok 16 - chart uses recorded denominators and preserves zero outcomes
+  ---
+  duration_ms: 2.152918
+  type: 'test'
+  ...
+# Subtest: performance keeps the measured values on a common axis
+ok 17 - performance keeps the measured values on a common axis
+  ---
+  duration_ms: 0.223529
+  type: 'test'
+  ...
+# Subtest: filters keep hidden catalog decisions, tool failures and TCP timeouts visible
+ok 18 - filters keep hidden catalog decisions, tool failures and TCP timeouts visible
+  ---
+  duration_ms: 1.092557
+  type: 'test'
+  ...
+# Subtest: reopen without a cursor and read all retained pages, then advance within capacity
+ok 19 - reopen without a cursor and read all retained pages, then advance within capacity
+  ---
+  duration_ms: 0.566629
+  type: 'test'
+  ...
+# Subtest: reconnected consumer detects overwritten entries without inventing missing identities
+ok 20 - reconnected consumer detects overwritten entries without inventing missing identities
+  ---
+  duration_ms: 0.16218
+  type: 'test'
+  ...
+# Subtest: late poll and reset cannot overwrite or join a newer gateway epoch
+ok 21 - late poll and reset cannot overwrite or join a newer gateway epoch
+  ---
+  duration_ms: 0.186111
+  type: 'test'
+  ...
+# Subtest: reject out-of-order pages, missing records, bad cursors and implausible drop counts
+ok 22 - reject out-of-order pages, missing records, bad cursors and implausible drop counts
+  ---
+  duration_ms: 0.247241
+  type: 'test'
+  ...
+# Subtest: distinguish a filtered catalog from denial, HTTP errors, authentication and tool errors
+ok 23 - distinguish a filtered catalog from denial, HTTP errors, authentication and tool errors
+  ---
+  duration_ms: 0.18281
+  type: 'test'
+  ...
+# Subtest: definition diff is shown only when approved and pending digests both match snapshots
+ok 24 - definition diff is shown only when approved and pending digests both match snapshots
+  ---
+  duration_ms: 0.195036
+  type: 'test'
+  ...
+# Subtest: the empty 202 pin cache cannot be presented as the empty 200 inventory
+ok 25 - the empty 202 pin cache cannot be presented as the empty 200 inventory
+  ---
+  duration_ms: 14.749658
+  type: 'test'
+  ...
+# Subtest: pin reads reject duplicate tools, omitted approval state and malformed digests
+ok 26 - pin reads reject duplicate tools, omitted approval state and malformed digests
+  ---
+  duration_ms: 2.175489
+  type: 'test'
+  ...
+# Subtest: live approval needs both real definitions and cannot reuse old or mismatched material
+ok 27 - live approval needs both real definitions and cannot reuse old or mismatched material
+  ---
+  duration_ms: 0.418875
+  type: 'test'
+  ...
+# Subtest: first registration requires explicit absence of an approval and a matching current snapshot
+ok 28 - first registration requires explicit absence of an approval and a matching current snapshot
+  ---
+  duration_ms: 0.134826
+  type: 'test'
+  ...
+# Subtest: keeps recorded relation types and leaves unresolved edges out of the graph
+ok 29 - keeps recorded relation types and leaves unresolved edges out of the graph
+  ---
+  duration_ms: 2.302101
+  type: 'test'
+  ...
+# Subtest: bounds the rendered graph without silently dropping the omission counts
+ok 30 - bounds the rendered graph without silently dropping the omission counts
+  ---
+  duration_ms: 1.814432
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 233.513912
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+npm --prefix web-admin run build
+
+> mcpguard-admin@0.1.0 prebuild
+> node check-env.mjs --build
+
+控制台环境可用 · Node v22.21.1 · npm 10.9.4 · TypeScript 模块导入成功
+
+> mcpguard-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 591 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html         0.38 kB │ gzip:   0.27 kB
+dist/assets/main.css   29.82 kB │ gzip:   7.97 kB
+dist/assets/main.js   715.19 kB │ gzip: 238.93 kB
+✓ built in 7.59s
+f8fa15661a431a5019bf3c3e2c2f0d5bdb200889d93ca4317dfedd2b2cc27dca  /home/lzt/.cache/mcpguard/zcode-20261214-build/mcpguard
+9fd4c163a49e9e6496d108cac9f3e0f6d9a45eddf9ccfc02350c74b4c82447b6  web-admin/package-lock.json
+98517d790429653a15a87f13e1b0c4c7eb3fdb47cc055fa7e8bef00464e66b42  web-admin/dist/index.html
+6ecf2bceb0d919e4defcbe38da8bd16c220b50ec93ea51c5d9232eb0c91d68cc  web-admin/dist/assets/main.js
+d4f1ebbd294506196b53b21e29d8d894c31eacea4317d9a591d085f22c67354d  web-admin/dist/assets/main.css
+Preloaded assets, read-only roles, Host and same-origin management passed

@@ -1,0 +1,52 @@
+{
+  "verified": true,
+  "tools_per_turn": [
+    0,
+    2,
+    1
+  ],
+  "epoch": "11249202a39a01d79e953754acfcb545",
+  "business": [
+    {
+      "tool": "metrics__sample",
+      "trace_id": "8aa69027f9e96b787a551f3f7a29c90f",
+      "http_status": 200,
+      "observed": {
+        "node": "gateway",
+        "provenance": "observed",
+        "metrics": {
+          "mcpguard_proxy_active_requests": 1,
+          "mcpguard_proxy_queued_requests": 0,
+          "mcpguard_upstream_requests": 1,
+          "mcpguard_reactor_timer_lag_peak_us": 68956
+        },
+        "observed_at_ms": 1797304425817
+      }
+    },
+    {
+      "tool": "diagnostics__probe",
+      "trace_id": "b5047e594811f7c442c188d19dbacad1",
+      "http_status": 200,
+      "observed": {
+        "node": "gateway",
+        "provenance": "observed",
+        "tcp_status": "connected",
+        "elapsed_us": 403,
+        "observed_at_ms": 1797304425839
+      }
+    },
+    {
+      "tool": "diagnostics__probe",
+      "trace_id": "2249d02f9bd51b99be654a75e816a584",
+      "http_status": 200,
+      "observed": {
+        "node": "gateway",
+        "provenance": "observed",
+        "tcp_status": "connected",
+        "elapsed_us": 432,
+        "observed_at_ms": 1797304588628
+      }
+    }
+  ],
+  "scope": "ZCode desktop, full desktop screenshots manually checked, local HTTP and HTTPS observations"
+}
