@@ -108,14 +108,18 @@ def check(binary, base):
         assert matches[0]["parent_span_id"] in {s["span_id"] for s in item["upstreams"]}
     repeat = subprocess.run(command + ["--enroll"], cwd=ROOT, capture_output=True, timeout=15)
     assert repeat.returncode != 0 and b"first setup" in repeat.stderr
-    with closing(socket.socket()) as blocked:
-        blocked.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        blocked.bind(("127.0.0.1", port))
-        blocked.listen()
-        conflict = subprocess.run(command, cwd=ROOT, capture_output=True, timeout=35)
-        assert conflict.returncode != 0 and b"Unable to bind loopback listener" in conflict.stderr, conflict.stderr
-        assert not conflict.stdout and not (base/"current.json").exists()
-    result["startup_rejections"] = ["duplicate-owner", "repeat-enrollment", "occupied-data-port"]
+    result["startup_rejections"] = ["duplicate-owner", "repeat-enrollment"]
+    for role, endpoint in (("data", port), ("admin", admin), ("metrics", metrics), ("diagnostics", probe)):
+        with closing(socket.socket()) as blocked:
+            blocked.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            blocked.bind(("127.0.0.1", endpoint))
+            blocked.listen()
+            conflict = subprocess.run(command, cwd=ROOT, capture_output=True, timeout=35)
+            message_part = f"Unable to bind loopback listener ({role}) 127.0.0.1:{endpoint}"
+            assert conflict.returncode != 0 and message_part.encode() in conflict.stderr, conflict.stderr
+            assert not conflict.stdout and not (base/"current.json").exists()
+            assert blocked.getsockopt(socket.SOL_SOCKET, socket.SO_ACCEPTCONN)
+        result["startup_rejections"].append(f"occupied-{role}-port")
     with running(command + ["--legacy", "--revision", "2"], base) as (second, run2):
         assert first["epoch"] != second["epoch"]
         assert [p.read_text().strip() for p in tokens] == [data, writer, reader]

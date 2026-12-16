@@ -311,3 +311,22 @@ Windows ZCode 4.2.0.11320 桌面端通过个人套餐 GLM-5.4 实测。初问未
 学校模板报告只呈现当前实现。移除页底注释、脚注标号和对话过程，改按通信结构、访问控制、分段时延和并发结果组织。17 页、6 图、4 表，封面四项个人信息留空。随包和从源码编译的网关均通过隔离启动及双工具调用。见[本轮复核与本机交付位置](../results/course-report-20261215/README.md)。
 
 运行 `python3 -B results/course-report-20261215/check.py results/course-report-20261215/trial-1` 可离线核对并发数据。
+
+## 2026-12-16 · 现场启动恢复与 Windows 桌面入口 VERIFIED
+
+默认实例的启动器已退出，网关仍占用 18787、18788，两个上游已停止。核实会话、可执行文件、父子关系、锁与在用连接后，通过 pidfd 向该残留实例发送 SIGTERM，确认端口释放。旧版在隔离环境中复现了父进程退出 10 秒后网关仍然监听的问题。具体触发启动器退出的操作未知。
+
+`tools/live.py` 增加监听端口诊断，处理挂断，并在独立进程中设置 Linux 父进程退出信号后执行网关。启动器突然消失时，回归测试要求网关退出并能重新绑定四个端口。曾观察到退出状态 -SIGTERM，最终一次为 0。正常停止仍要求启动器返回 0。`tools/live_session.py` 在读取状态和请求停止前校验服务归属。
+
+Windows [桌面入口](zcode-live.md)使用独立 Chrome 或 Edge 窗口，默认只读。实际点击审批不属于启动过程。已在本机执行桌面 BAT 的 check 模式，验证默认实例、Windows 端口转发、三个构建产物和无界面 Chrome 登录。真实 ZCode 目录查询返回两个工具，未代替用户调用业务工具。管理员登录和切换使用隔离端口验证。未替用户进行可见桌面演示。
+
+定向验证命令如下。WSL 在工程根目录执行，输出目录使用新名称。
+
+```bash
+binary="$HOME/.cache/mcpguard/zcode-20261214-build/mcpguard"
+PYTHONPATH="$PWD" python3 -B tests/integration/live_service.py "$binary" "deliverables/Live-Recovery-20261216/service-check"
+python3 -B tests/integration/live_parent_exit.py "$binary"
+python3 -B tests/integration/live_session.py "$binary"
+```
+
+三项通过。Windows 的 `node tests/browser/desktop-launcher.cjs` 通过独立状态目录启动、复用、两种角色登录、退出、切换、恢复及停止。桌面入口依赖本机工程路径、已登记状态、已编译程序及 Windows 的 WSL 转发。脚本自测及复现结果保存在本机 `deliverables/Live-Recovery-20261216/`。

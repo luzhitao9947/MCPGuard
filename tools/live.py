@@ -1,6 +1,7 @@
 """Serve the two registered loopback observations, independently of the browser."""
 import argparse
 from contextlib import ExitStack, closing, contextmanager
+import ctypes
 import fcntl
 from hashlib import sha256
 from http.client import HTTPConnection
@@ -11,6 +12,7 @@ import re
 import secrets
 import select
 import signal
+import socket
 import sqlite3
 import ssl
 import stat
@@ -147,9 +149,37 @@ def certificates(folder):
     return cert, ctx
 
 
+def exec_gateway(parent, binary, port):
+    """Run in a fresh, single-threaded process, never in a threaded preexec_fn."""
+    # Linux/WSL2 preserves this signal across exec of our unprivileged C binary.
+    pr_set_pdeathsig = 1
+    prctl = ctypes.CDLL(None, use_errno=True).prctl
+    if prctl(pr_set_pdeathsig, ctypes.c_ulong(signal.SIGTERM), ctypes.c_ulong(0),
+             ctypes.c_ulong(0), ctypes.c_ulong(0)) != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+    # The launcher may have exited before the kernel registered the signal.
+    if os.getppid() != parent:
+        raise SystemExit("Live launcher exited before gateway startup")
+    os.execv(binary, [binary, port])
+
+
+def check_ports(ports):
+    # Only a diagnostic. The actual listeners still have to bind successfully.
+    for role, port in zip(("data", "admin", "metrics", "diagnostics"), ports, strict=True):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                probe.bind(("127.0.0.1", port))
+            except OSError as exc:
+                raise RuntimeError(f"Unable to bind loopback listener ({role}) 127.0.0.1:{port}: "
+                                   f"{exc}. Check in WSL: ss -ltnp 'sport = :{port}'") from None
+
+
 @contextmanager
 def gateway(binary, port, env):
-    with subprocess.Popen([binary, str(port)], stdout=subprocess.PIPE, text=True, env=env) as proc:
+    command = [sys.executable, "-B", "-m", "tools.live", "--exec-gateway", str(os.getpid()), str(binary), str(port)]
+    with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, text=True, env=env) as proc:
         try:
             if not select.select([proc.stdout], [], [], 30)[0] or proc.stdout.readline().strip() != (
                     f"MCPGuard listening on 127.0.0.1:{port}"):
@@ -203,7 +233,9 @@ def serve(args):
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise RuntimeError("Live state directory already in use") from None
+            raise RuntimeError("Live state directory already in use. Use the running instance or stop "
+                               "its launcher with Ctrl+C before starting another one.") from None
+        check_ports(ports)
         current = folder / "current.json"
         current.unlink(missing_ok=True)
         pins = folder / "pins.sqlite"
@@ -268,6 +300,9 @@ def serve(args):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--exec-gateway"] and len(sys.argv) == 5:
+        exec_gateway(int(sys.argv[2]), sys.argv[3], sys.argv[4])
+
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--gateway", type=Path, required=True)
     cli.add_argument("--assets", type=Path, default=ROOT / "web-admin/dist")
@@ -283,6 +318,7 @@ if __name__ == "__main__":
         raise KeyboardInterrupt
 
     signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGHUP, stop)
     try:
         serve(cli.parse_args())
     except KeyboardInterrupt:

@@ -1,5 +1,9 @@
 # 持续运行与本机授权工具
 
+本机演示优先使用 [Windows 桌面启动器](zcode-live.md)。若出现 `Unable to bind loopback listener`，先确认报错中的端口和用途。18787、18788 属于 C 网关，18789、18790 属于启动器内的诊断服务。仅管理页可打开不足以证明整套服务就绪。
+
+在 WSL 工程根目录运行 `python3 -B -m tools.live_session status` 可查看状态。处于 ready 时复用实例，starting 时等待。conflict 表示无法确认服务归属或端口冲突，应先核对占用方。stop 仅向已验证的本项目启动器发送退出信号，拒绝按端口杀进程。启动器收到终端挂断会清理子进程。Linux/WSL2 在启动器突然退出时也会向受管网关发送 SIGTERM。异常中断后若残留 current.json，启动判断仍以实际文件锁、进程和监听状态为准。
+
 在 WSL2 Ubuntu 24.04 的普通用户终端进入仓库根目录。首次部署先用 [安装脚本](../deploy/install-deps.sh) 准备 C 依赖和 OpenSSL 命令，再按[前端环境](course-environment.md)准备 Linux 版 Node 和 npm。以下命令中的 Node 路径适用于本机。
 
 ~~~bash
